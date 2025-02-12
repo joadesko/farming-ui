@@ -1,0 +1,24 @@
+<header>
+  <div class="right-menu">
+    <a class="menu-item" mat-button>
+      <span>Agents</span>
+    </a>
+    <a class="menu-item" mat-button>
+      <span>Campagnes</span>
+    </a>
+    <a class="menu-item" mat-button [matMenuTriggerFor]="dropdown">
+      <span>Enrergistrement</span>
+    </a>
+    <mat-menu #dropdown>
+      <a mat-menu-item>Producteurs</a>
+    </mat-menu>
+  </div>
+  <div class="left-menu">
+    <a class="menu-item" mat-button>
+      <span>Profil</span>
+    </a>
+    <a class="menu-item" mat-button routerLink="/account" routerLinkActive="menu-item-active">
+      <span>Login</span>
+    </a>
+  </div>
+</header>

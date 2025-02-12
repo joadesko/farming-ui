@@ -1,0 +1,15 @@
+.sign-up-page {
+  max-width: 500px;
+  .sign-up-fields {
+    margin-top: 10px;
+    width: 100%;
+  }
+  .sign-up-actions {
+    display: flex;
+    justify-content: flex-end;
+    :first-child {
+      margin-right: auto;
+    }
+  }
+}
+

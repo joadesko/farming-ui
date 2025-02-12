@@ -1,0 +1,44 @@
+<mat-card class="course-card">
+  <mat-card-content class="sign-up-page">
+    <form [formGroup]="signUpForm">
+      <mat-form-field class="sign-up-fields">
+        <mat-label>Numéro de Téléphone principal</mat-label>
+        <span matTextPrefix>(+221) &nbsp;</span>
+        <input type="tel" matInput placeholder="80 835 17 34" formControlName="mainMobilePhone">
+        <mat-icon matSuffix>mode_edit</mat-icon>
+      </mat-form-field>
+      <mat-form-field class="sign-up-fields">
+        <mat-label>Numéro de la carte d'identité</mat-label>
+        <input matInput formControlName="cni"/>
+      </mat-form-field>
+      <mat-form-field class="sign-up-fields">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput [type]="hide() ? 'password' : 'text'"  formControlName="newPassword"/>
+        <button
+          mat-icon-button
+          matSuffix
+          (click)="clickEvent($event)"
+          [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hide()">
+          <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+      </mat-form-field>
+      <mat-form-field class="sign-up-fields">
+        <mat-label>Confirmer mot de passe</mat-label>
+        <input matInput [type]="hide() ? 'password' : 'text'" />
+        <button
+          mat-icon-button
+          matSuffix
+          (click)="clickEvent($event)"
+          [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hide()">
+          <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+      </mat-form-field>
+      <div class="sign-up-actions">
+        <button mat-raised-button color="primary" (click)="signUp()">Activer</button>
+        <button mat-raised-button color="basic">Annuler</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

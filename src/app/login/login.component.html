@@ -1,0 +1,26 @@
+<mat-card>
+  <mat-card-content class="login-page">
+    <form [formGroup]="loginForm">
+      <mat-form-field class="login-fields">
+        <mat-label>Nom d'utilisateur</mat-label>
+        <input type="email" matInput formControlName="username"/>
+      </mat-form-field>
+      <mat-form-field class="login-fields">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput [type]="hide() ? 'password' : 'text'"  formControlName="password"/>
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="clickEvent($event)"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hide()">
+            <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+      </mat-form-field>
+      <div class="login-actions">
+        <button mat-raised-button color="primary" (click)="login()">Connexion</button>
+        <button mat-raised-button color="basic">Annuler</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
