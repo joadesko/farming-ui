@@ -1,10 +1,10 @@
-<mat-card class="course-card">
+<mat-card class="course-card" appearance="outlined">
   <mat-card-content class="sign-up-page">
     <form [formGroup]="signUpForm">
       <mat-form-field class="sign-up-fields">
         <mat-label>Numéro de Téléphone principal</mat-label>
-        <span matTextPrefix>(+221) &nbsp;</span>
-        <input type="tel" matInput placeholder="80 835 17 34" formControlName="mainMobilePhone">
+<!--        <span matTextPrefix>(+221) &nbsp;</span>-->
+        <input type="tel" matInput placeholder="80 835 17 34" formControlName="mainMobilePhone"/>
         <mat-icon matSuffix>mode_edit</mat-icon>
       </mat-form-field>
       <mat-form-field class="sign-up-fields">
@@ -25,7 +25,7 @@
       </mat-form-field>
       <mat-form-field class="sign-up-fields">
         <mat-label>Confirmer mot de passe</mat-label>
-        <input matInput [type]="hide() ? 'password' : 'text'" />
+        <input matInput [type]="hide() ? 'password' : 'text'" formControlName="confirmPassword"/>
         <button
           mat-icon-button
           matSuffix
@@ -36,8 +36,8 @@
         </button>
       </mat-form-field>
       <div class="sign-up-actions">
+        <button mat-raised-button color="basic" (click)="onCancel()">Annuler</button>
         <button mat-raised-button color="primary" (click)="signUp()">Activer</button>
-        <button mat-raised-button color="basic">Annuler</button>
       </div>
     </form>
   </mat-card-content>

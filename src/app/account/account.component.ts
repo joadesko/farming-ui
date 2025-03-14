@@ -16,5 +16,9 @@ import {SignUpComponent} from '../sign-up/sign-up.component';
   styleUrl: './account.component.scss'
 })
 export class AccountComponent {
+  selectedIndex : number | null = null;
 
+  onChangeTab() {
+    this.selectedIndex = 0;
+  }
 }

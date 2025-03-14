@@ -1,0 +1,21 @@
+.alert-error{
+  background-color: #fee6e3;
+  border: 1px solid #c6252a;
+  border-radius: 4px;
+  padding: 0.865rem 1rem;
+  color: #404040;
+
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  line-height: 1.25;
+}
+
+.icon-error {
+  color: #c6252a;
+}
+ul {
+  list-style-type: none;
+}

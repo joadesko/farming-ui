@@ -1,10 +1,10 @@
 <div class="account-container">
-  <mat-tab-group>
+  <mat-tab-group [(selectedIndex)]="selectedIndex">
     <mat-tab label="Login">
       <app-login></app-login>
     </mat-tab>
     <mat-tab label="Activer compte">
-      <app-sign-up></app-sign-up>
+      <app-sign-up (changeTab)="onChangeTab()"></app-sign-up>
     </mat-tab>
   </mat-tab-group>
 </div>

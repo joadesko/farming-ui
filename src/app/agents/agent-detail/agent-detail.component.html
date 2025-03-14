@@ -1,0 +1,46 @@
+<div class="agent-detail-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Agent</mat-card-title>
+    </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="form">
+          <div class="agent-detail-form-fields">
+            <div class="agent-identity-container">
+              <mat-form-field>
+                <mat-label>Nom de famille</mat-label>
+                <input matInput formControlName="lastName"/>
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>Prénom</mat-label>
+                <input matInput formControlName="firstName"/>
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>Second Prénom</mat-label>
+                <input matInput formControlName="middleName"/>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>Date de naissance</mat-label>
+                <input matInput formControlName="dateOfBirth" [matDatepicker]="dateOfBirthPicker">
+                <mat-datepicker-toggle matSuffix [for]="dateOfBirthPicker"></mat-datepicker-toggle>
+                <mat-datepicker  #dateOfBirthPicker></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field>
+                <mat-label>Lieu de naissance</mat-label>
+                <input matInput formControlName="placeOfBirth"/>
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>Numéro de la carte d'identité</mat-label>
+                <input matInput formControlName="cni"/>
+              </mat-form-field>
+            </div>
+            <div class="agent-address-contact-container">
+
+            </div>
+          </div>
+        </form>
+      </mat-card-content>
+  </mat-card>
+
+</div>

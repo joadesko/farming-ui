@@ -6,9 +6,13 @@ import {MatIcon} from '@angular/material/icon';
 import {MatTab, MatTabGroup} from '@angular/material/tabs';
 import {MatInputModule} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
+import {LoginModel} from '../models/account/login.model';
+import {MessagesService} from '../messages/messages.service';
+import {AccountService} from '../shared/services/account/account.service';
+import {Router} from '@angular/router';
 
 
-interface Login {
+type Login = {
   username: FormControl<string | null>;
   password: FormControl<string | null>;
 }
@@ -19,12 +23,9 @@ interface Login {
     MatCardContent,
     MatFormField,
     MatCard,
-    MatCardTitle,
     ReactiveFormsModule,
     MatCardModule,
     MatIcon,
-    MatTabGroup,
-    MatTab,
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
@@ -36,20 +37,35 @@ interface Login {
 })
 export class LoginComponent {
   private formBuilder = inject(FormBuilder);
+  messageService = inject(MessagesService);
+  accountService = inject(AccountService);
+  private router = inject(Router);
+
 
   loginForm: FormGroup<Login> = this.createLoginForm();
 
 
-  login() {
-
-    const val = this.loginForm.value;
-    console.log(val);
-
+  async login() {
+    try {
+      const login = this.loginForm.value as LoginModel;
+      if (!login.username || !login.password) {
+        this.messageService.showMessage(
+          "Enter an email and password",
+          "error"
+        )
+        return;
+      }
+      await this.accountService.login(login);
+      await this.router.navigate(['/profile']);
+    } catch (error) {
+      console.log(error);
+      this.messageService.showMessage(
+        "Login failed, please try again.",
+        "error"
+      )
+    }
   }
 
-  onSelectTab($event: number) {
-    alert($event)
-  }
   hide = signal(true);
   clickEvent(event: MouseEvent) {
     this.hide.set(!this.hide());
@@ -63,7 +79,8 @@ export class LoginComponent {
     });
   }
 
-
-
+  async onCancel() {
+    await this.router.navigate(['/home']);
+  }
 }
 

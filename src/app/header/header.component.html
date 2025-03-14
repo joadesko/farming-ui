@@ -1,24 +1,35 @@
 <header>
   <div class="right-menu">
-    <a class="menu-item" mat-button>
+    <a class="menu-item" mat-button routerLink="/">
+      <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="home"></mat-icon>
+    </a>
+    <a class="menu-item" mat-button routerLink="/agents">
       <span>Agents</span>
     </a>
-    <a class="menu-item" mat-button>
+    <a class="menu-item" mat-button routerLink="/campaigns">
       <span>Campagnes</span>
     </a>
     <a class="menu-item" mat-button [matMenuTriggerFor]="dropdown">
       <span>Enrergistrement</span>
     </a>
     <mat-menu #dropdown>
-      <a mat-menu-item>Producteurs</a>
+      <a mat-menu-item routerLink="/producers">Producteurs</a>
     </mat-menu>
   </div>
   <div class="left-menu">
-    <a class="menu-item" mat-button>
+    <a class="menu-item" mat-button routerLink="/profile">
       <span>Profil</span>
     </a>
-    <a class="menu-item" mat-button routerLink="/account" routerLinkActive="menu-item-active">
-      <span>Login</span>
-    </a>
+    @if (isLoggedIn()) {
+      <a class="menu-item" mat-button (click)="onLogout()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>Logout</span>
+      </a>
+    } @else {
+      <a class="menu-item" mat-button routerLink="/login" routerLinkActive="menu-item-active">
+        <mat-icon>account_circle</mat-icon>
+        <span>Login</span>
+      </a>
+    }
   </div>
 </header>

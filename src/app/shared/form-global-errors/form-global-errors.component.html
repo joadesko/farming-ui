@@ -1,0 +1,9 @@
+<div *ngIf="errors().length > 0" class="alert-error">
+  <mat-icon class="icon-error">error</mat-icon>
+  <ul>
+    @for (error of errors(); track error.error){
+      <li>{{error}}</li>
+    }
+  </ul>
+
+</div>
