@@ -56,7 +56,7 @@ export class LoginComponent {
         return;
       }
       await this.accountService.login(login);
-      await this.router.navigate(['/profile']);
+      await this.router.navigate(['/home']);
     } catch (error) {
       console.log(error);
       this.messageService.showMessage(

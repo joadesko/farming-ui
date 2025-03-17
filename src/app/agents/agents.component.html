@@ -10,12 +10,12 @@
     </mat-card-header>
     <mat-card-content>
       <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
-        <ng-container matColumnDef="lastName">
-          <mat-header-cell *matHeaderCellDef>Nom</mat-header-cell>
+        <ng-container matColumnDef="LAST_NAME">
+          <mat-header-cell  mat-sort-header *matHeaderCellDef>Nom</mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.lastName}} </mat-cell>
         </ng-container>
-        <ng-container matColumnDef="firstName">
-          <mat-header-cell *matHeaderCellDef>Prénom</mat-header-cell>
+        <ng-container matColumnDef="FIRST_NAME">
+          <mat-header-cell mat-sort-header *matHeaderCellDef>Prénom</mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.firstName}} </mat-cell>
         </ng-container>
         <ng-container matColumnDef="dateOfBirth">
@@ -31,7 +31,7 @@
           <td colspan="9999">Aucune donnée</td>
         </tr>
         <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>
       </mat-table>
     </mat-card-content>
     <mat-card-footer>

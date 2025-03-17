@@ -1,1 +1,31 @@
-<p>contact works!</p>
+<ng-container [formGroup]="parentFormGroup">
+<fieldset formGroupName="contact" class="contact-fields">
+  <legend>Contact</legend>
+  <mat-form-field appearance="fill">
+    <mat-label>Numéro de Téléphone principal</mat-label>
+    <span matTextPrefix>(+221) &nbsp;</span>
+    <input type="tel" matInput placeholder="80 835 17 34" formControlName="mainMobilePhone"/>
+    <mat-error>
+      @for (error of getErrors(mainMobilePhone); track error){
+        <div>{{error}}</div>
+      }
+    </mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Numéro de Téléphone secondaire</mat-label>
+    <span matTextPrefix>(+221) &nbsp;</span>
+    <input type="tel" matInput placeholder="80 835 17 34" formControlName="secondMobilePhone"/>
+  </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Numéro de Téléphone</mat-label>
+    <span matTextPrefix>(+221) &nbsp;</span>
+    <input type="tel" matInput placeholder="80 835 17 34" formControlName="phone"/>
+  </mat-form-field>
+  <mat-form-field class="example-full-width">
+    <mat-label>Email</mat-label>
+    <input type="email" matInput formControlName="email">
+  </mat-form-field>
+</fieldset>
+</ng-container>
+
+

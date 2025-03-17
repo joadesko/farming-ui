@@ -7,13 +7,23 @@
         <form [formGroup]="form">
           <div class="agent-detail-form-fields">
             <div class="agent-identity-container">
-              <mat-form-field>
+              <mat-form-field appearance="fill">
                 <mat-label>Nom de famille</mat-label>
                 <input matInput formControlName="lastName"/>
+                <mat-error>
+                  @for (error of getErrors(lastName); track error){
+                    <div>{{error}}</div>
+                  }
+                </mat-error>
               </mat-form-field>
               <mat-form-field>
                 <mat-label>Prénom</mat-label>
                 <input matInput formControlName="firstName"/>
+                <mat-error>
+                  @for (error of getErrors(firstName); track error){
+                    <div>{{error}}</div>
+                  }
+                </mat-error>
               </mat-form-field>
               <mat-form-field>
                 <mat-label>Second Prénom</mat-label>
@@ -33,14 +43,28 @@
               <mat-form-field>
                 <mat-label>Numéro de la carte d'identité</mat-label>
                 <input matInput formControlName="cni"/>
+                <mat-error>
+                  @for (error of getErrors(cni); track error){
+                    <div>{{error}}</div>
+                  }
+                </mat-error>
               </mat-form-field>
             </div>
             <div class="agent-address-contact-container">
-
+              <div class="contact-container">
+                <app-contact #contact></app-contact>
+              </div>
+               <div class="address-container">
+                 <app-address #address></app-address>
+               </div>
             </div>
           </div>
         </form>
       </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="basic" (click)="onCancel()">Annuler</button>
+      <button mat-raised-button color="primary" (click)="save()">Enregistrer</button>
+    </mat-card-actions>
   </mat-card>
 
 </div>

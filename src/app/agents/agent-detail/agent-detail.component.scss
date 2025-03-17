@@ -1,12 +1,37 @@
 .agent-detail-container {
+  mat-card{
+    mat-card-header{
+      mat-card-title{
+        margin-bottom: 2rem;
+      }
+    }
+    mat-card-actions {
+      display: flex;
+      justify-content: center;
+      :first-child {
+        margin-right: 2rem;
+      }
+    }
+  }
   .agent-detail-form-fields{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     .agent-identity-container {
+      mat-form-field {
+        width: 48%;
+        padding: 5px;
+        margin-bottom: 0.5rem;
+      }
+    }
+    .agent-address-contact-container {
+      display: flex;
+      justify-content: flex-end;
+      :first-child {
+        margin-right: 2rem;
+      }
+    }
 
-    }
-    mat-form-field{
-      width: 48%;
-      padding: 5px;
-    }
   }
 
 }

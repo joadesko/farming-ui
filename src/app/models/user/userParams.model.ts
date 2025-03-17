@@ -4,6 +4,12 @@ export enum UserColumnEnum {
   FIRST_NAME = 'FIRST_NAME',
   LAST_NAME = 'LAST_NAME'
 }
+export enum UserTypeEnum {
+    ADMIN = 100,
+    AGENT = 200,
+    PRODUCER = 300,
+    CONTROLLER = 400,
+}
 
 export class UserParamsModel {
   constructor(

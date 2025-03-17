@@ -4,12 +4,10 @@ import {inject} from '@angular/core';
 import {USER_STORAGE_KEY} from '../../models/account/login.model';
 import {SessionModel} from '../../models/account/session.model';
 import {catchError, throwError} from 'rxjs';
-import {AccountService} from '../services/account/account.service';
 
 export const authenticationInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const session = loadUserFromStorage();
-  const accountService = inject(AccountService);
 
   if (session) {
     req = req.clone({
@@ -17,7 +15,6 @@ export const authenticationInterceptor: HttpInterceptorFn = (req, next) => {
         Authorization: `Bearer ${session.accessToken}`
       }
     });
-    console.log("clone Request", req);
   }
   return next(req).pipe(
     catchError((error) => {

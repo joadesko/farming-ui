@@ -1,7 +1,5 @@
-export type Contact = {
-  phone: string | null;
-  email: string | null;
-  webSite: string | null;
-  mainMobilePhone: string | null;
-  secondMobilePhone: string | null;
+export class  Contact  {
+
+  constructor(public phone: string | null = null, public email: string | null = null, public mainMobilePhone: string | null = null, public secondMobilePhone: string | null = null) {}
+
 }

@@ -1,11 +1,12 @@
 import {inject, Injectable} from '@angular/core';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {UserModel} from '../../../models/user/user.model';
 import {environment} from '../../../../environments/environment';
 import {firstValueFrom, map, Observable} from 'rxjs';
-import {UserParamsModel} from '../../../models/user/userParams.model';
+import {UserParamsModel, UserTypeEnum} from '../../../models/user/userParams.model';
 import {PageResponse} from '../../../models/tableDatasource/page-response.model';
 import {plainToInstance} from 'class-transformer';
+import {SignUpModel} from '../../../models/account/sign-up.model';
 
 @Injectable({
   providedIn: 'root'
@@ -15,6 +16,7 @@ export class UserService {
 
   search(queryParams: UserParamsModel): Observable<PageResponse<UserModel>> {
     const url = `${environment.apiRoot}/agents`;
+    console.log(queryParams);
     return this.http
       .get<PageResponse<UserModel>>(url, {
         params: new HttpParams()
@@ -30,6 +32,24 @@ export class UserService {
         })
       )
 
+  }
+
+  async saveUser(userModel: UserModel ) : Promise<UserModel> {
+    let userType = UserTypeEnum.AGENT
+    const headers = new HttpHeaders({'userType': userType});
+    const user$ = this.http.post<UserModel>(`${environment.apiRoot}/users`, userModel, {headers: headers});
+    return firstValueFrom(user$);
+  }
+
+  async updateUser(userModel: UserModel) : Promise<UserModel> {
+    const user$ = this.http.put<UserModel>(`${environment.apiRoot}/users/${userModel.userId}`, userModel);
+    return firstValueFrom(user$);
+  }
+
+  async getUserById(userId: string): Promise<UserModel> {
+    const user$ = this.http.get<UserModel>(
+      `${environment.apiRoot}/users/${userId}`);
+    return  await firstValueFrom(user$);
   }
 
 }

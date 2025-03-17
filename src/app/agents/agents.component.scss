@@ -13,6 +13,9 @@
     mat-card-content {
       mat-table {
         margin-bottom: 2rem;
+        .selectable-row{
+          cursor: pointer;
+        }
       }
     }
   }

@@ -2,8 +2,9 @@ import {Component, input} from '@angular/core';
 import {NgIf} from '@angular/common';
 import {MatIcon} from '@angular/material/icon';
 
-export class FormGlobalError {
-  constructor(public error: string) {}
+export class IFormGlobalError {
+  constructor(public error: string) {
+  }
 }
 
 @Component({
@@ -17,5 +18,5 @@ export class FormGlobalError {
   styleUrl: './form-global-errors.component.scss'
 })
 export class FormGlobalErrorsComponent {
- readonly errors = input<FormGlobalError[]>([]);
+ readonly errors = input<IFormGlobalError[]>([]);
 }

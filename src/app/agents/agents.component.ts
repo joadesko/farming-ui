@@ -32,7 +32,7 @@ import {
   MatRow, MatRowDef,
   MatTable
 } from '@angular/material/table';
-import {MatSort, Sort} from '@angular/material/sort';
+import {MatSort, MatSortHeader, Sort} from '@angular/material/sort';
 import {UserColumnEnum, UserParamsModel} from '../models/user/userParams.model';
 import {TableDatasourceModel} from '../models/tableDatasource/table-datasource.model';
 import {map, Observable, Subscription} from 'rxjs';
@@ -69,7 +69,8 @@ import {DatePipe} from '@angular/common';
     MatSort,
     MatCardFooter,
     MatPaginator,
-    DatePipe
+    DatePipe,
+    MatSortHeader
   ],
   templateUrl: './agents.component.html',
   styleUrl: './agents.component.scss'
@@ -79,7 +80,7 @@ export class AgentsComponent implements OnInit, AfterViewInit, OnDestroy {
   private errorHandler = inject(ErrorHandlerService)
   private router = inject(Router);
   private messageService = inject(MessagesService);
-  displayedColumns = ['lastName', 'firstName', 'dateOfBirth', 'mainMobilePhone'];
+  displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'dateOfBirth', 'mainMobilePhone'];
   pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
   showFirstLastButton = true;
   queryParams: UserParamsModel = new UserParamsModel();
@@ -140,4 +141,9 @@ export class AgentsComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
 
+  onRowClicked(row: UserModel) {
+   const agentId = row.userId;
+   this.router.navigate(['/agents', agentId]);
+
+  }
 }
