@@ -79,7 +79,6 @@ export class AgentsComponent implements OnInit, AfterViewInit, OnDestroy {
   private userService = inject(UserService);
   private errorHandler = inject(ErrorHandlerService)
   private router = inject(Router);
-  private messageService = inject(MessagesService);
   displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'dateOfBirth', 'mainMobilePhone'];
   pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
   showFirstLastButton = true;
@@ -142,8 +141,7 @@ export class AgentsComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   onRowClicked(row: UserModel) {
-   const agentId = row.userId;
-   this.router.navigate(['/agents', agentId]);
+   this.router.navigate(['/agents', row.userId]);
 
   }
 }

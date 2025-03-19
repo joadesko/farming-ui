@@ -1,7 +1,7 @@
-import {AfterViewInit, Component, ErrorHandler, inject, OnInit, viewChild} from '@angular/core';
+import {Component, ErrorHandler, inject, OnInit, viewChild} from '@angular/core';
 import {UserModel} from '../../models/user/user.model';
 import {ActivatedRoute, Router} from '@angular/router';
-import {AbstractControl, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {AbstractControl, FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {UserService} from '../../shared/services/user/user.service';
 import {MessagesService} from '../../messages/messages.service';
 import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
@@ -18,43 +18,11 @@ import {Contact} from '../../models/contact.model';
 import {Address} from '../../models/address.model';
 import {USER_STORAGE_KEY} from '../../models/account/login.model';
 import {SessionModel} from '../../models/account/session.model';
-import {SignUpModel} from '../../models/account/sign-up.model';
 import {CountryService} from '../../shared/services/country/country.service';
-
-
-interface ContactForm {
-  phone: FormControl<string | null>;
-  email: FormControl<string | null>;
-  mainMobilePhone: FormControl<string | null>;
-  secondMobilePhone: FormControl<string | null>;
-}
-
-interface AddressForm {
-  countryCode: FormControl<string | null>;
-  country: FormControl<string | null>;
-  regionCode: FormControl<number | null>;
-  region: FormControl<string | null>;
-  departmentCode: FormControl<number | null>;
-  department: FormControl<string | null>;
-  cityCode: FormControl<number | null>;
-  city: FormControl<string | null>;
-  streetDistrict: FormControl<string | null>;
-}
-
-interface UserForm {
-  userId: FormControl<string | null>;
-  firstName: FormControl<string | null>;
-  middleName: FormControl<number | null>;
-  lastName: FormControl<string | null>;
-  dateOfBirth: FormControl<Date | null>;
-  placeOfBirth: FormControl<string | null>;
-  cni: FormControl<string | null>;
-  contact: FormGroup<ContactForm>;
-  address: FormGroup<AddressForm>;
-}
+import {UserTypeEnum} from '../../models/user/userParams.model';
 
 @Component({
-  selector: 'app-user-detail',
+  selector: 'app-agent-detail',
   imports: [
     CustomDateFnsModule,
     MatCard,
@@ -136,13 +104,12 @@ export class AgentDetailComponent implements OnInit {
     //this.errors = [];
     this.setValidators();
     if (this.form.valid) {
-      console.log('form =>',this.form.value);
       try {
         const agent = this.convertFormToModel();
         if (agent.userId != null) {
          await this.userService.updateUser(agent);
         } else {
-          await this.userService.saveUser(agent);
+          await this.userService.saveUser(agent, UserTypeEnum.AGENT);
         }
         await this.router.navigate(['/agents']);
       } catch (error) {

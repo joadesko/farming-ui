@@ -15,7 +15,7 @@ export const agentManagementRoutes: Routes = [
     canActivate: [isUserAuthenticated],
   },
   {
-    path: ':agentId',
+    path: ':userId',
     loadComponent: () => import('./agent-detail/agent-detail.component').then(mod =>mod.AgentDetailComponent),
     canActivate: [isUserAuthenticated],
     resolve: {

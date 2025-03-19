@@ -6,7 +6,7 @@ import {UserService} from './user.service';
 export const userResolver: ResolveFn<UserModel | null> =
   (route: ActivatedRouteSnapshot,
    state: RouterStateSnapshot) => {
-  const userId = route.paramMap.get("agentId");
+  const userId = route.paramMap.get("userId");
   if (!userId) {
     return null;
   }

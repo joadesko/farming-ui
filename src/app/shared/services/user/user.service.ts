@@ -16,7 +16,42 @@ export class UserService {
 
   search(queryParams: UserParamsModel): Observable<PageResponse<UserModel>> {
     const url = `${environment.apiRoot}/agents`;
-    console.log(queryParams);
+    return this.http
+      .get<PageResponse<UserModel>>(url, {
+        params: new HttpParams()
+          .set('sortColumn', queryParams.sortColumn)
+          .set('order', queryParams.order.toString().toLocaleUpperCase())
+          .set('pageIndex', queryParams.pageIndex.toString())
+          .set('pageSize', queryParams.pageSize.toString()),
+      })
+      .pipe(
+        map((response: PageResponse<UserModel>) => {
+          response.results = plainToInstance(UserModel, response.results);
+          return response;
+        })
+      )
+  }
+
+  getControllers(queryParams: UserParamsModel): Observable<PageResponse<UserModel>> {
+    const url = `${environment.apiRoot}/controllers`;
+    return this.http
+      .get<PageResponse<UserModel>>(url, {
+        params: new HttpParams()
+          .set('sortColumn', queryParams.sortColumn)
+          .set('order', queryParams.order.toString().toLocaleUpperCase())
+          .set('pageIndex', queryParams.pageIndex.toString())
+          .set('pageSize', queryParams.pageSize.toString()),
+      })
+      .pipe(
+        map((response: PageResponse<UserModel>) => {
+          response.results = plainToInstance(UserModel, response.results);
+          return response;
+        })
+      )
+  }
+
+  getProducers(queryParams: UserParamsModel): Observable<PageResponse<UserModel>> {
+    const url = `${environment.apiRoot}/producers`;
     return this.http
       .get<PageResponse<UserModel>>(url, {
         params: new HttpParams()
@@ -34,8 +69,7 @@ export class UserService {
 
   }
 
-  async saveUser(userModel: UserModel ) : Promise<UserModel> {
-    let userType = UserTypeEnum.AGENT
+  async saveUser(userModel: UserModel, userType: UserTypeEnum) : Promise<UserModel> {
     const headers = new HttpHeaders({'userType': userType});
     const user$ = this.http.post<UserModel>(`${environment.apiRoot}/users`, userModel, {headers: headers});
     return firstValueFrom(user$);

@@ -1,0 +1,70 @@
+<div class="controller-detail-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Contrôleur</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form">
+        <div class="controller-detail-form-fields">
+          <div class="controller-identity-container">
+            <mat-form-field appearance="fill">
+              <mat-label>Nom de famille</mat-label>
+              <input matInput formControlName="lastName"/>
+              <mat-error>
+                @for (error of getErrors(lastName); track error){
+                  <div>{{error}}</div>
+                }
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Prénom</mat-label>
+              <input matInput formControlName="firstName"/>
+              <mat-error>
+                @for (error of getErrors(firstName); track error){
+                  <div>{{error}}</div>
+                }
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Second Prénom</mat-label>
+              <input matInput formControlName="middleName"/>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Date de naissance</mat-label>
+              <input matInput formControlName="dateOfBirth" [matDatepicker]="dateOfBirthPicker">
+              <mat-datepicker-toggle matSuffix [for]="dateOfBirthPicker"></mat-datepicker-toggle>
+              <mat-datepicker  #dateOfBirthPicker></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Lieu de naissance</mat-label>
+              <input matInput formControlName="placeOfBirth"/>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Numéro de la carte d'identité</mat-label>
+              <input matInput formControlName="cni"/>
+              <mat-error>
+                @for (error of getErrors(cni); track error){
+                  <div>{{error}}</div>
+                }
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <div class="controller-address-contact-container">
+            <div class="contact-container">
+              <app-contact #contact></app-contact>
+            </div>
+            <div class="address-container">
+              <app-address #address></app-address>
+            </div>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="basic" (click)="onCancel()">Annuler</button>
+      <button mat-raised-button color="primary" (click)="save()">Enregistrer</button>
+    </mat-card-actions>
+  </mat-card>
+
+</div>
