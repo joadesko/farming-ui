@@ -1,9 +1,8 @@
 import {Component, inject, signal} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {MatCard, MatCardContent, MatCardModule, MatCardTitle} from '@angular/material/card';
+import {MatCard, MatCardContent, MatCardModule} from '@angular/material/card';
 import {MatFormField, MatFormFieldModule} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
-import {MatTab, MatTabGroup} from '@angular/material/tabs';
 import {MatInputModule} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
 import {LoginModel} from '../models/account/login.model';
@@ -47,6 +46,7 @@ export class LoginComponent {
 
   async login() {
     try {
+      this.messageService.clearMessage();
       const login = this.loginForm.value as LoginModel;
       if (!login.username || !login.password) {
         this.messageService.showMessage(

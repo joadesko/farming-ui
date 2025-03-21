@@ -54,6 +54,7 @@ export class ControllerDetailComponent implements OnInit {
   contactForm = viewChild<ContactComponent>("contact");
   addressForm = viewChild<AddressComponent>("address");
   private createdBy: string | null = null;
+  private updatedBy: string | null = null;
   private organizationId: number | null = null;
   private userData!: UserModel;
 
@@ -68,6 +69,7 @@ export class ControllerDetailComponent implements OnInit {
     this.getUserSessionData();
     this.userData = this.route.snapshot.data["user"];
     if (this.userData) {
+      this.createdBy = this.userData.createdBy;
       this.populateForm(this.userData);
     }
   }
@@ -101,6 +103,7 @@ export class ControllerDetailComponent implements OnInit {
 
   async save() {
     //this.errors = [];
+    this.messageService.clearMessage();
     this.setValidators();
     if (this.form.valid) {
       try {
@@ -172,7 +175,7 @@ export class ControllerDetailComponent implements OnInit {
       this.convertAddressToAddressModel(),
       null,
       this.createdBy,
-      this.createdBy,
+      this.updatedBy,
       null,
       this.organizationId
     );
@@ -203,6 +206,7 @@ export class ControllerDetailComponent implements OnInit {
     if(json){
       const sessionModel =  JSON.parse(json) as SessionModel;
       this.createdBy = sessionModel.userId;
+      this.updatedBy = sessionModel.userId;
       this.organizationId = sessionModel.organizationId;
     }
   }

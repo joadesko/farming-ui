@@ -1,3 +1,3 @@
 export const environment = {
-  apiRoot: "http://localhost:8081/api"
+  apiRoot: "https://adi-authorization-service-d7f214176d45.herokuapp.com/api"
 };

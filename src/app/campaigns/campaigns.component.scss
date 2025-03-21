@@ -1,0 +1,23 @@
+.campaigns-container {
+  mat-card{
+    mat-card-header {
+      justify-content: center;
+      mat-card-title{
+        margin-top: 1rem;
+      }
+      mat-card-actions {
+        margin-left: 5rem;
+      }
+      margin-bottom: 2rem;
+    }
+    mat-card-content {
+      mat-table {
+        margin-bottom: 2rem;
+        .selectable-row{
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+}

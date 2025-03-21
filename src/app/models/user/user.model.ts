@@ -15,9 +15,13 @@ export class UserModel {
   public cni: string | null;
   public contact: Contact | null;
   public address: Address | null;
+  @Transform(parseISODateFn, {toClassOnly: true})
+  @Transform(formatToLocalDateFn, {toPlainOnly: true})
   public created: Date | null;
   public createdBy: string | null;
   public updatedBy: string | null;
+  @Transform(parseISODateFn, {toClassOnly: true})
+  @Transform(formatToLocalDateFn, {toPlainOnly: true})
   public lastModified: Date | null;
   public organizationId: number | null;
 

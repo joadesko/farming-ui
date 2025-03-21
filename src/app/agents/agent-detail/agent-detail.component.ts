@@ -55,6 +55,7 @@ export class AgentDetailComponent implements OnInit {
   contactForm = viewChild<ContactComponent>("contact");
   addressForm = viewChild<AddressComponent>("address");
   private createdBy: string | null = null;
+  private updatedBy: string | null = null;
   private organizationId: number | null = null;
   private userData!: UserModel;
 
@@ -67,8 +68,11 @@ export class AgentDetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.getUserSessionData();
+    this.countryService.setContact(null);
+    this.countryService.setAddress(null);
     this.userData = this.route.snapshot.data["user"];
     if (this.userData) {
+      this.createdBy = this.userData.createdBy;
       this.populateForm(this.userData);
     }
   }
@@ -102,6 +106,7 @@ export class AgentDetailComponent implements OnInit {
 
   async save() {
     //this.errors = [];
+    this.messageService.clearMessage();
     this.setValidators();
     if (this.form.valid) {
       try {
@@ -173,7 +178,7 @@ private createForm() {
       this.convertAddressToAddressModel(),
       null,
       this.createdBy,
-      this.createdBy,
+      this.updatedBy,
       null,
       this.organizationId
     );
@@ -204,6 +209,7 @@ private createForm() {
     if(json){
       const sessionModel =  JSON.parse(json) as SessionModel;
       this.createdBy = sessionModel.userId;
+      this.updatedBy = sessionModel.userId;
       this.organizationId = sessionModel.organizationId;
     }
   }
