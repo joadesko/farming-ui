@@ -2,45 +2,51 @@
   <mat-card appearance="outlined">
     <form [formGroup]="form" (ngSubmit)="save()">
       <mat-card-header>
-        <mat-card-title>Campagne</mat-card-title>
+        <mat-card-title>{{'app.campaign.form.title'| translate}}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
+          <app-loading-container [loadingStatus$]="loadingStatus$" [templateRef]="content"/>
+          <ng-template #content>
+            @if (errors.length != 0) {
+              <app-form-global-errors class="adi-global-error" [errors]="errors" />
+            }
+          </ng-template>
           <div class="campaign-detail-form-fields">
             <mat-form-field appearance="fill">
-              <mat-label>Nom de la campagne</mat-label>
+              <mat-label>{{'app.campaign.form.label.name'| translate}}</mat-label>
               <input matInput formControlName="name"/>
               <mat-error>
                 @for (error of getErrors(name); track error){
-                  <div>{{error}}</div>
+                  <div>{{error | translate}}</div>
                 }
               </mat-error>
             </mat-form-field>
             <div class="campaign-date-ranges" formGroupName="dateRanges">
               <mat-form-field appearance="fill">
-                <mat-label>Date de début</mat-label>
+                <mat-label>{{'app.campaign.form.label.startedDate'| translate}}</mat-label>
                 <input matInput formControlName="startedOn" [matDatepicker]="startDatePicker">
                 <mat-datepicker-toggle matSuffix [for]="startDatePicker"></mat-datepicker-toggle>
                 <mat-datepicker  #startDatePicker></mat-datepicker>
                 <mat-error>
                   @for (error of getErrors(startedOn); track error){
-                    <div>{{error}}</div>
+                    <div>{{error | translate}}</div>
                   }
                 </mat-error>
               </mat-form-field>
               <mat-form-field appearance="fill">
-                <mat-label>Date de fin</mat-label>
+                <mat-label>{{'app.campaign.form.label.endedDate'| translate}}</mat-label>
                 <input matInput formControlName="endedOn" [matDatepicker]="endDatePicker">
                 <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
                 <mat-datepicker  #endDatePicker></mat-datepicker>
                 <mat-error>
                   @for (error of getErrors(endedOn); track error){
-                    <div>{{error}}</div>
+                    <div>{{error | translate}}</div>
                   }
                 </mat-error>
               </mat-form-field>
             </div>
             <mat-form-field  appearance="fill">
-              <mat-label>Description</mat-label>
+              <mat-label>{{'app.campaign.form.label.description'| translate}}</mat-label>
               <textarea matInput formControlName="description"
                         cdkTextareaAutosize [cdkAutosizeMaxRows]="2"
                         [cdkAutosizeMinRows]="3">
@@ -50,8 +56,8 @@
           </div>
       </mat-card-content>
       <mat-card-actions>
-        <button mat-raised-button color="basic" (click)="onCancel()">Annuler</button>
-        <button mat-raised-button color="primary" type="submit">Enregistrer</button>
+        <button mat-raised-button color="basic" (click)="onCancel()">{{'app.campaign.form.button.cancel'| translate}}</button>
+        <button mat-raised-button color="primary" type="submit">{{'app.campaign.form.button.save'| translate}}</button>
       </mat-card-actions>
     </form>
   </mat-card>

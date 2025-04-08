@@ -1,28 +1,28 @@
 <ng-container [formGroup]="parentFormGroup">
 <fieldset formGroupName="contact" class="contact-fields">
-  <legend>Contact</legend>
+  <legend>{{'app.user.form.contact.legend' | translate}}</legend>
   <mat-form-field appearance="fill">
-    <mat-label>Numéro de Téléphone principal</mat-label>
+    <mat-label>{{'app.user.form.contact.mainMobilePhone' | translate}}</mat-label>
     <span matTextPrefix>(+221) &nbsp;</span>
     <input type="tel" matInput placeholder="80 835 17 34" formControlName="mainMobilePhone"/>
     <mat-error>
       @for (error of getErrors(mainMobilePhone); track error){
-        <div>{{error}}</div>
+        <div>{{error | translate}}</div>
       }
     </mat-error>
   </mat-form-field>
   <mat-form-field appearance="fill">
-    <mat-label>Numéro de Téléphone secondaire</mat-label>
+    <mat-label>{{'app.user.form.contact.secondMobilePhone' | translate}}</mat-label>
     <span matTextPrefix>(+221) &nbsp;</span>
     <input type="tel" matInput placeholder="80 835 17 34" formControlName="secondMobilePhone"/>
   </mat-form-field>
   <mat-form-field appearance="fill">
-    <mat-label>Numéro de Téléphone</mat-label>
+    <mat-label>{{'app.user.form.contact.phone' | translate}}</mat-label>
     <span matTextPrefix>(+221) &nbsp;</span>
     <input type="tel" matInput placeholder="80 835 17 34" formControlName="phone"/>
   </mat-form-field>
-  <mat-form-field class="example-full-width">
-    <mat-label>Email</mat-label>
+  <mat-form-field appearance="fill">
+    <mat-label>{{'app.user.form.contact.email' | translate}}</mat-label>
     <input type="email" matInput formControlName="email">
   </mat-form-field>
 </fieldset>

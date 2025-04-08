@@ -1,0 +1,15 @@
+@if (loadingStatus$() | async; as loadingStatus) {
+  @if (loadingStatus === 'success') {
+    @if (templateRef()) {
+      <ng-container *ngTemplateOutlet="templateRef()" />
+    } @else {
+      <ng-content />
+    }
+  } @else {
+    <app-non-available-content></app-non-available-content>
+  }
+} @else {
+  <div class="spinner-container">
+    <mat-spinner/>
+  </div>
+}

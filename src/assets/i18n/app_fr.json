@@ -1,0 +1,157 @@
+{
+  "app": {
+    "title": "Agriculture - Application",
+    "header": {
+      "agent": "Agents",
+      "campaign": "Campagnes",
+      "producer": "Producteurs",
+      "supplier": "Fournisseurs"
+    },
+    "account" : {
+      "login" : {
+        "form": {
+          "errors": {
+            "required": "Ce champ est obligatoire.",
+            "LOG0001": "Données de connexion invalides"
+          },
+          "title": "Login",
+          "label": {
+            "username": "Nom d'utilisateur",
+            "password": "Mot de passe"
+          },
+          "button" : {
+            "cancel": "Annuler",
+            "connexion": "Connexion"
+          }
+        }
+      },
+      "signUp": {
+        "form": {
+          "errors": {
+            "required": "Ce champ est obligatoire.",
+            "ACCOUNT001": "Les deux mots de passe ne sont pas identiques",
+            "ACCOUNT002": "Le compte n'existe pas.",
+            "ACCOUNT003": "Compte déjà activé"
+          },
+          "title" : "Activer le compte",
+          "label": {
+            "mainMobilePhone": "Numéro de téléphone principal",
+            "cni": "Numéro de la carte d'identité",
+            "newPassword" : "Mot de passe",
+            "confirmPassword": "Confirmer mot de passe"
+          },
+          "button" : {
+            "cancel": "Annuler",
+            "activate": "Activer"
+          }
+        }
+      },
+      "changePassword": {
+        "form": {
+          "errors": {
+            "required": "Ce champ est obligatoire.",
+            "PASSWORD001": "Les deux mots de passe ne sont pas identiques"
+          },
+          "title" : "Modifier votre mot de passe",
+          "label": {
+            "newPassword" : "Nouveau mot de passe",
+            "confirmPassword": "Confirmer mot de passe"
+          },
+          "button" : {
+            "cancel": "Annuler",
+            "save": "Enregistrer"
+          }
+        }
+      }
+    },
+    "user": {
+      "profile": "Vos informations personnelles",
+      "form": {
+        "errors": {
+          "required": "Ce champ est obligatoire.",
+          "USER00001": "Le numéro de la carte d'identité existe déjà."
+        },
+        "agent": {
+          "title": "Création / Modification de l'agent"
+        },
+        "supplier": {
+          "title": "Création / Modification du fournisseur"
+        },
+        "label": {
+          "lastName": "Nom de famille",
+          "firstName": "Prénom",
+          "middleName": "Second Prénom",
+          "dateOfBirth": "Date de naissance",
+          "placeOfBirth": "Lieu de naissance",
+          "cni": "Numéro de la carte d'identité nationale"
+        },
+        "contact" : {
+          "legend": "Contact",
+          "mainMobilePhone": "Numéro de téléphone principal",
+          "secondMobilePhone": "Numéro de téléphone secondaire",
+          "phone": "Numéro de téléphone",
+          "email": "Email"
+        },
+        "address": {
+          "legend": "Adresse",
+          "country": "Pays",
+          "region": "Région",
+          "department": "Département",
+          "city": "Ville",
+          "streetDistrict": "rue"
+        },
+        "button": {
+          "cancel": "Annuler",
+          "save": "Enregistrer"
+        }
+      },
+      "table": {
+        "agent": {
+          "add": "Ajouter un agent",
+          "title": "Liste des agents"
+        },
+        "supplier": {
+          "add": "Ajouter un fournisseur",
+          "title": "Liste des fournisseurs"
+        },
+        "column": {
+          "lastName": "Nom",
+          "firstName": "Prénom(s)",
+          "dateOfBirth": "Date de naissance",
+          "contact": "Contact"
+        }
+      }
+    },
+    "campaign": {
+      "form": {
+        "errors": {
+          "required": "Ce champ est obligatoire.",
+          "invalidPeriod": "La date de début doit être antérieure à la date de fin.",
+          "CAMP00001": "Une campagne est en cours. Veuillez la clôturer.",
+          "CAMP00002": "La date de fin de campagne ne doit pas être antérieure à la date de début."
+        },
+        "title": "Création / Modification de Campagne",
+        "label" : {
+          "name": "Nom",
+          "startedDate" : "Date de début",
+          "endedDate" : "Date de fin",
+          "description" : "Description"
+        },
+        "button": {
+          "cancel": "Annuler",
+          "save": "Enregistrer"
+        }
+      },
+      "table": {
+        "title": "Liste des campagnes",
+        "add": "Créer une campagne",
+        "column": {
+          "name": "Nom",
+          "startedDate": "Date de début",
+          "endedDate": "Date de fin"
+        }
+      }
+    }
+  }
+
+}

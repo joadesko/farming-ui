@@ -1,3 +1,4 @@
 export enum CountryEnum {
-  SENEGAL = 'SEN',
+  CODE = 'SEN',
+  NAME = "SENEGAL"
 }

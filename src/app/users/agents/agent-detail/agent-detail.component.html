@@ -1,0 +1,87 @@
+<div class="agent-detail-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>{{'app.user.form.agent.title' | translate}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <app-loading-container [loadingStatus$]="loadingStatus$" [templateRef]="content"/>
+        <ng-template #content>
+          @if (errors.length != 0) {
+            <app-form-global-errors class="adi-global-error" [errors]="errors" />
+          }
+        </ng-template>
+        <form [formGroup]="form">
+          <div class="agent-detail-form-fields">
+            <div class="agent-identity-container">
+              <div class="identity-container-1">
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.user.form.label.lastName' | translate}}</mat-label>
+                  <input matInput formControlName="lastName"/>
+                  <mat-error>
+                    @for (error of getErrors(lastName); track error){
+                      <div>{{error | translate}}</div>
+                    }
+                  </mat-error>
+                </mat-form-field>
+                <mat-form-field>
+                  <mat-label>{{'app.user.form.label.firstName'| translate}}</mat-label>
+                  <input matInput formControlName="firstName"/>
+                  <mat-error>
+                    @for (error of getErrors(firstName); track error){
+                      <div>{{error | translate}}</div>
+                    }
+                  </mat-error>
+                </mat-form-field>
+                <mat-form-field>
+                  <mat-label>{{'app.user.form.label.middleName'| translate }}</mat-label>
+                  <input matInput formControlName="middleName"/>
+                </mat-form-field>
+              </div>
+              <div class="separator"></div>
+              <div class="identity-container-2">
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.user.form.label.dateOfBirth'| translate }}</mat-label>
+                  <input matInput formControlName="dateOfBirth" [matDatepicker]="dateOfBirthPicker">
+                  <mat-datepicker-toggle matSuffix [for]="dateOfBirthPicker"></mat-datepicker-toggle>
+                  <mat-datepicker  #dateOfBirthPicker></mat-datepicker>
+                  <mat-error>
+                    @for (error of getErrors(dateOfBirth); track error){
+                      <div>{{error | translate}}</div>
+                    }
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field>
+                  <mat-label>{{'app.user.form.label.placeOfBirth'| translate }}</mat-label>
+                  <input matInput formControlName="placeOfBirth"/>
+                </mat-form-field>
+                <mat-form-field>
+                  <mat-label>{{'app.user.form.label.cni'| translate }}</mat-label>
+                  <input matInput formControlName="cni"/>
+                  <mat-error>
+                    @for (error of getErrors(cni); track error){
+                      <div>{{error | translate}}</div>
+                    }
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="agent-address-contact-container">
+              <div class="contact-container">
+                <app-contact #contact></app-contact>
+              </div>
+              <div class="separator"></div>
+              <div class="address-container">
+                 <app-address #address></app-address>
+               </div>
+            </div>
+          </div>
+        </form>
+      </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="basic" (click)="onCancel()">{{'app.user.form.button.cancel' | translate}}</button>
+      <button mat-raised-button color="primary" (click)="save()">{{'app.user.form.button.save' | translate}}</button>
+    </mat-card-actions>
+  </mat-card>
+
+</div>

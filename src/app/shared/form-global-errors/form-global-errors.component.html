@@ -2,8 +2,7 @@
   <mat-icon class="icon-error">error</mat-icon>
   <ul>
     @for (error of errors(); track error.error){
-<!--      <li>{{error.error | translate: error.translateParam}}</li>-->
-      <li>{{error.error}}</li>
+      <li>{{error.error | translate: error.translateParam}}</li>
     }
   </ul>
 

@@ -1,9 +1,15 @@
 import {Component, input} from '@angular/core';
 import {NgIf} from '@angular/common';
 import {MatIcon} from '@angular/material/icon';
+import {TranslateModule, TranslatePipe, TranslateService} from '@ngx-translate/core';
+import {MatCardModule} from '@angular/material/card';
 
 export class IFormGlobalError {
-  constructor(public error: string) {
+  public error: string;
+  public translateParam: {};
+  constructor(error: string, translateParam: {} = {}) {
+    this.error = error;
+    this.translateParam = translateParam;
   }
 }
 
@@ -11,7 +17,9 @@ export class IFormGlobalError {
   selector: 'app-form-global-errors',
   imports: [
     NgIf,
-    MatIcon
+    MatIcon,
+    MatCardModule,
+    TranslateModule
   ],
   templateUrl: './form-global-errors.component.html',
   standalone: true,

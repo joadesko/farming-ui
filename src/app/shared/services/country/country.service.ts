@@ -7,6 +7,7 @@ import {CountryModel} from '../../../models/country/country.model';
 import {HttpClient} from '@angular/common/http';
 import {Contact} from '../../../models/contact.model';
 import {Address} from '../../../models/address.model';
+import {RegionModel} from '../../../models/country/region.model';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,6 @@ export class CountryService {
   private http = inject(HttpClient);
   private contactData: Contact | null = null;
   private addressData: Address | null = null;
-
 
   constructor() {}
 
@@ -36,4 +36,5 @@ export class CountryService {
   getAddress(): Address | null {
     return this.addressData;
   }
+
 }

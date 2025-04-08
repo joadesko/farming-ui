@@ -8,7 +8,7 @@ export enum UserTypeEnum {
     ADMIN = 100,
     AGENT = 200,
     PRODUCER = 300,
-    CONTROLLER = 400,
+    SUPPLIER = 400,
 }
 
 export class UserParamsModel {

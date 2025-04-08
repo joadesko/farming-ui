@@ -1,28 +1,25 @@
 <header>
   <div class="right-menu">
-    <a class="menu-item" mat-button routerLink="/">
-      <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="home"></mat-icon>
-    </a>
-    <a class="menu-item" mat-button routerLink="/agents">
-      <span>Agents</span>
-    </a>
-    <a class="menu-item" mat-button routerLink="/campaigns">
-      <span>Campagnes</span>
-    </a>
-    <a class="menu-item" mat-button [matMenuTriggerFor]="dropdown">
-      <span>Enrergistrement</span>
-    </a>
-    <mat-menu #dropdown>
-      <a mat-menu-item routerLink="/producers">Producteurs</a>
-      <a mat-menu-item routerLink="/controllers">Contrôleurs</a>
-    </mat-menu>
-
+    @if (isLoggedIn()) {
+      <a class="menu-item" mat-button routerLink="/agents">
+        <span>{{'app.header.agent' | translate}}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/campaigns">
+        <span>{{'app.header.campaign' | translate}}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/producers">
+        <span>{{'app.header.producer' | translate}}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/suppliers">
+        <span>{{'app.header.supplier' | translate}}</span>
+      </a>
+    }
   </div>
   <div class="left-menu">
-    <a class="menu-item" mat-button routerLink="/profile">
-      <span>Profil</span>
-    </a>
     @if (isLoggedIn()) {
+      <a class="menu-item" mat-button routerLink="/profile">
+        <span>Profil</span>
+      </a>
       <a class="menu-item" mat-button (click)="onLogout()">
         <mat-icon>exit_to_app</mat-icon>
         <span>Logout</span>

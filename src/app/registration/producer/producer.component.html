@@ -23,7 +23,9 @@
           <mat-cell *matCellDef="let row"> {{row.contact?.mainMobilePhone}} </mat-cell>
         </ng-container>
         <tr *matNoDataRow>
-          <td colspan="9999">Aucune donnée</td>
+          <app-loading-container [loadingStatus$]="loadingStatus$">
+            <td colspan="9999">{{'common.table.empty'| translate}}</td>
+          </app-loading-container>
         </tr>
         <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
         <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>

@@ -1,9 +1,9 @@
 <div class="account-container">
   <mat-tab-group [(selectedIndex)]="selectedIndex">
-    <mat-tab label="Login">
+    <mat-tab label="{{'app.account.login.form.title' | translate}}">
       <app-login></app-login>
     </mat-tab>
-    <mat-tab label="Activer compte">
+    <mat-tab label="{{'app.account.signUp.form.title' | translate}}">
       <app-sign-up (changeTab)="onChangeTab()"></app-sign-up>
     </mat-tab>
   </mat-tab-group>

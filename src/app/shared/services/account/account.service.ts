@@ -8,6 +8,7 @@ import {environment} from '../../../../environments/environment';
 import {SessionModel} from '../../../models/account/session.model';
 import {LoginModel, USER_STORAGE_KEY} from '../../../models/account/login.model';
 import {SignUpModel} from '../../../models/account/sign-up.model';
+import {ChangePasswordModel} from '../../../models/account/changePassword.model';
 
 
 @Injectable({
@@ -30,7 +31,7 @@ export class AccountService {
     });
   }
 
-  async login(loginData: LoginModel ) : Promise<SessionModel> {
+  async login(loginData: LoginModel): Promise<SessionModel> {
     const login$ = this.http.post<LoginModel>(`${environment.apiRoot}/login`, loginData);
     const response = await firstValueFrom(login$) as object;
     // @ts-ignore
@@ -51,14 +52,20 @@ export class AccountService {
     this.#sessionSignal.set(null);
     await this.router.navigateByUrl('/home');
   }
-async signUp(signupData: SignUpModel ) : Promise<void> {
-  const signUp$ = this.http.post<SignUpModel>(`${environment.apiRoot}/sign-up`, signupData);
-  await firstValueFrom(signUp$);
-}
+
+  async signUp(signupData: SignUpModel): Promise<void> {
+    const signUp$ = this.http.post<SignUpModel>(`${environment.apiRoot}/sign-up`, signupData);
+    await firstValueFrom(signUp$);
+  }
+
+  async changePassword(changePasswordData: ChangePasswordModel): Promise<void> {
+    const changePassword$ = this.http.put<ChangePasswordModel>(`${environment.apiRoot}/account/new-password`, changePasswordData);
+    await firstValueFrom(changePassword$);
+  }
 
   loadUserFromStorage() {
     const json = localStorage.getItem(USER_STORAGE_KEY);
-    if(json){
+    if (json) {
       const user = JSON.parse(json);
       this.#sessionSignal.set(user);
     }

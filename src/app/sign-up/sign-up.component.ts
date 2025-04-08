@@ -5,11 +5,17 @@ import {MatFormField, MatFormFieldModule} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
-import {MessagesService} from '../messages/messages.service';
 import {triggerValidation} from '../shared/utils/formUtils';
 import {AccountService} from '../shared/services/account/account.service';
 import {SignUpModel} from '../models/account/sign-up.model';
 import {Router} from '@angular/router';
+import {TranslateModule} from '@ngx-translate/core';
+import {FormGlobalErrorsComponent, IFormGlobalError} from '../shared/form-global-errors/form-global-errors.component';
+import {LoadingContainerComponent} from '../shared/loading-container/loading-container/loading-container.component';
+import {LoadingService} from '../shared/services/loading/loading.service';
+import {Observable} from 'rxjs';
+import {LoadingStatusEnum} from '../shared/enum/loadingStatus.enum';
+import {ErrorHandlerService} from '../shared/services/errorHandler/errorHandler.service';
 
 type SignUp = {
   mainMobilePhone: FormControl<string | null>;
@@ -20,7 +26,7 @@ type SignUp = {
 
 @Component({
   selector: 'app-sign-up',
-  imports: [    MatCardContent,
+  imports: [MatCardContent,
     MatFormField,
     MatCard,
     ReactiveFormsModule,
@@ -29,19 +35,23 @@ type SignUp = {
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
-    MatButton
+    MatButton,
+    TranslateModule, FormGlobalErrorsComponent, LoadingContainerComponent
   ],
   templateUrl: './sign-up.component.html',
   standalone: true,
-  styleUrl: './sign-up.component.scss'
+  styleUrl: './sign-up.component.scss',
+  providers: [LoadingService]
 })
 export class SignUpComponent {
   private formBuilder = inject(FormBuilder);
-  private messageService = inject(MessagesService);
   private router = inject(Router);
-
+  private loadingService = inject(LoadingService);
+  private errorHandler = inject(ErrorHandlerService);
+  private  _prefix: string = "app.account.signUp.form.errors.";
+  loadingStatus$: Observable<LoadingStatusEnum> = this.loadingService.loadingStatusSub.asObservable();
   accountService = inject(AccountService);
-
+  errors: IFormGlobalError[] = [];
   signUpForm: FormGroup<SignUp> = this.createActivateSignUpForm();
   changeTab = output<number>();
 
@@ -66,40 +76,36 @@ export class SignUpComponent {
   }
 
  async signUp() {
+    this.errors = [];
     this.setValidators();
     if (this.signUpForm.valid) {
       if ( this.newPassword.value !== this.confirmPassword.value) {
-        this.messageService.showMessage(
-          "Mot de passe n'est pas identique",
-          "error"
-        );
+        this.errors.push(new IFormGlobalError(`${this._prefix}ACCOUNT001`));
       } else {
+        this.loadingService.initLoadingCount();
         try {
           const signUp: SignUpModel = this.signUpForm.value as SignUpModel;
           await this.accountService.signUp(signUp);
-          await this.router.navigate(['/']);
-
-        } catch (error) {
-          console.log(error);
-          this.messageService.showMessage(
-            "Échec d'activation de compte",
-            "error"
-          )
+          await this.router.navigate(['/login']);
+        }catch (error : any)  {
+          if (error.error?.errorCode) {
+            this.loadingService.decrementLoadingCount();
+            this.errors.push(new IFormGlobalError(this._prefix + error.error.errorCode));
+          } else {
+            this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
+            this.errorHandler.handle(error);
+          }
         }
       }
     } else {
-      this.messageService.showMessage(
-        "Formulaire invalide",
-        "error"
-      )
+      this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
     }
-
-    const val = this.signUpForm.value;
-
   }
 
 
   onCancel() {
+    this.errors = [];
+    this.signUpForm = this.createActivateSignUpForm();
     this.changeTab.emit(0);
   }
 
@@ -119,6 +125,5 @@ export class SignUpComponent {
     this.confirmPassword.setValidators([Validators.required]);
     triggerValidation(this.signUpForm);
   }
-
 
 }

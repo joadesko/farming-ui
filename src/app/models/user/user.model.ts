@@ -3,6 +3,11 @@ import {Address} from '../address.model';
 import {Transform} from 'class-transformer';
 import {formatToLocalDateFn, parseISODateFn} from '../../shared/converter/dateConvert';
 
+export enum UserType {
+  AGENT = 'agent',
+  SUPPLIER = 'supplier'
+}
+
 export class UserModel {
   public userId: string | null;
   public firstName: string | null;

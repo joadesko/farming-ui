@@ -10,7 +10,7 @@ export class ErrorHandlerService {
   private notificationService = inject(NotificationService);
 
   handle(error: any): Observable<any[]> {
-    this.notificationService.sendNotification("Erreur technique", NotificationEnum.ERROR);
+    this.notificationService.sendNotification('common.error.technicalError', NotificationEnum.ERROR);
     return of([]);
   }
 }

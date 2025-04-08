@@ -33,35 +33,42 @@ import {OrderEnum} from '../shared/enum/order.enum';
 import {CampaignColumnEnum, CampaignParamsModel} from '../models/campaign/campaignParams.model';
 import {CampaignModel} from '../models/campaign/campaign.model';
 import {CampaignService} from '../shared/services/campaign/campaign.service';
+import {LoadingService} from '../shared/services/loading/loading.service';
+import {LoadingStatusEnum} from '../shared/enum/loadingStatus.enum';
+import {LoadingContainerComponent} from "../shared/loading-container/loading-container/loading-container.component";
+import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-campaigns',
-  imports: [
-    DatePipe,
-    MatCard,
-    MatCardActions,
-    MatCardContent,
-    MatCardFooter,
-    MatCardHeader,
-    MatCardTitle,
-    MatCell,
-    MatCellDef,
-    MatColumnDef,
-    MatHeaderCell,
-    MatHeaderRow,
-    MatHeaderRowDef,
-    MatIcon,
-    MatMiniFabButton,
-    MatPaginator,
-    MatRow,
-    MatRowDef,
-    MatSort,
-    MatSortHeader,
-    MatTable,
-    MatTooltip,
-    MatNoDataRow,
-    MatHeaderCellDef
-  ],
+    imports: [
+        DatePipe,
+        MatCard,
+        MatCardActions,
+        MatCardContent,
+        MatCardFooter,
+        MatCardHeader,
+        MatCardTitle,
+        MatCell,
+        MatCellDef,
+        MatColumnDef,
+        MatHeaderCell,
+        MatHeaderRow,
+        MatHeaderRowDef,
+        MatIcon,
+        MatMiniFabButton,
+        MatPaginator,
+        MatRow,
+        MatRowDef,
+        MatSort,
+        MatSortHeader,
+        MatTable,
+        MatTooltip,
+        MatNoDataRow,
+        MatHeaderCellDef,
+        LoadingContainerComponent,
+        TranslateModule
+    ],
+  providers: [LoadingService],
   templateUrl: './campaigns.component.html',
   standalone: true,
   styleUrl: './campaigns.component.scss'
@@ -69,7 +76,9 @@ import {CampaignService} from '../shared/services/campaign/campaign.service';
 export class CampaignsComponent implements OnInit, AfterViewInit, OnDestroy {
   private campaignService = inject(CampaignService);
   private errorHandler = inject(ErrorHandlerService)
+  private loadingService = inject(LoadingService);
   private router = inject(Router);
+  loadingStatus$: Observable<LoadingStatusEnum>;
   displayedColumns = ['NAME', 'START_DATE', 'END_DATE'];
   pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
   showFirstLastButton = true;
@@ -80,13 +89,14 @@ export class CampaignsComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild(MatSort) sort!: MatSort;
 
   constructor() {
-
+    this.loadingStatus$ = this.loadingService.loadingStatusSub.asObservable();
   }
 
   ngOnInit(): void {
     this.dataSource = new TableDatasourceModel<CampaignModel>(
       this.campaignService,
       this.errorHandler,
+      this.loadingService,
       null,
       (args: void | any[]) : Observable<PageResponse<CampaignModel>> => {
         if (args) {

@@ -6,7 +6,6 @@ import {firstValueFrom, map, Observable} from 'rxjs';
 import {UserParamsModel, UserTypeEnum} from '../../../models/user/userParams.model';
 import {PageResponse} from '../../../models/tableDatasource/page-response.model';
 import {plainToInstance} from 'class-transformer';
-import {SignUpModel} from '../../../models/account/sign-up.model';
 
 @Injectable({
   providedIn: 'root'
@@ -14,26 +13,8 @@ import {SignUpModel} from '../../../models/account/sign-up.model';
 export class UserService {
   http = inject(HttpClient);
 
-  search(queryParams: UserParamsModel): Observable<PageResponse<UserModel>> {
-    const url = `${environment.apiRoot}/agents`;
-    return this.http
-      .get<PageResponse<UserModel>>(url, {
-        params: new HttpParams()
-          .set('sortColumn', queryParams.sortColumn)
-          .set('order', queryParams.order.toString().toLocaleUpperCase())
-          .set('pageIndex', queryParams.pageIndex.toString())
-          .set('pageSize', queryParams.pageSize.toString()),
-      })
-      .pipe(
-        map((response: PageResponse<UserModel>) => {
-          response.results = plainToInstance(UserModel, response.results);
-          return response;
-        })
-      )
-  }
-
-  getControllers(queryParams: UserParamsModel): Observable<PageResponse<UserModel>> {
-    const url = `${environment.apiRoot}/controllers`;
+  search(queryParams: UserParamsModel, userType: String): Observable<PageResponse<UserModel>> {
+    const url = `${environment.apiRoot}/${userType}`;
     return this.http
       .get<PageResponse<UserModel>>(url, {
         params: new HttpParams()

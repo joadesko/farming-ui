@@ -1,9 +1,9 @@
 <div class="campaigns-container">
   <mat-card appearance="outlined">
     <mat-card-header>
-      <mat-card-title role="heading" class="table-title">Liste des campagnes</mat-card-title>
+      <mat-card-title role="heading" class="table-title">{{'app.campaign.table.title'| translate}}</mat-card-title>
       <mat-card-actions>
-        <button matTooltip="Créer une campagne"  color="primary" mat-mini-fab (click)="onAddCampaign()">
+        <button matTooltip="{{'app.campaign.table.add'| translate}}"  color="primary" mat-mini-fab (click)="onAddCampaign()">
           <mat-icon>add</mat-icon>
         </button>
       </mat-card-actions>
@@ -11,19 +11,21 @@
     <mat-card-content>
       <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
         <ng-container matColumnDef="NAME">
-          <mat-header-cell  mat-sort-header *matHeaderCellDef>Nom de la campagne</mat-header-cell>
+          <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.campaign.table.column.name'| translate}}</mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.name}} </mat-cell>
         </ng-container>
         <ng-container matColumnDef="START_DATE">
-          <mat-header-cell *matHeaderCellDef> Date de début</mat-header-cell>
+          <mat-header-cell *matHeaderCellDef>{{'app.campaign.table.column.startedDate'| translate}}</mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.startedOn | date : 'yyyy-MM-dd'}} </mat-cell>
         </ng-container>
         <ng-container matColumnDef="END_DATE">
-          <mat-header-cell *matHeaderCellDef> Date de fin </mat-header-cell>
+          <mat-header-cell *matHeaderCellDef>{{'app.campaign.table.column.endedDate'| translate}}</mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.endedOn | date : 'yyyy-MM-dd'}} </mat-cell>
         </ng-container>
         <tr *matNoDataRow>
-          <td colspan="9999">Aucune donnée</td>
+          <app-loading-container [loadingStatus$]="loadingStatus$">
+            <td colspan="9999">{{'common.table.empty'| translate}}</td>
+          </app-loading-container>
         </tr>
         <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
         <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>

@@ -10,27 +10,25 @@ import {MatPaginator, PageEvent} from '@angular/material/paginator';
 import {MatSort, MatSortHeader, Sort} from '@angular/material/sort';
 import {PageResponse} from '../../models/tableDatasource/page-response.model';
 import {OrderEnum} from '../../shared/enum/order.enum';
+import {MatCard, MatCardContent, MatCardFooter, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {
-  MatCard,
-  MatCardActions,
-  MatCardContent,
-  MatCardFooter,
-  MatCardHeader,
-  MatCardTitle
-} from '@angular/material/card';
-import {MatTooltip} from '@angular/material/tooltip';
-import {MatMiniFabButton} from '@angular/material/button';
-import {MatIcon} from '@angular/material/icon';
-import {
-  MatCell, MatCellDef, MatColumnDef,
-  MatHeaderCell, MatHeaderCellDef,
+  MatCell,
+  MatCellDef,
+  MatColumnDef,
+  MatHeaderCell,
+  MatHeaderCellDef,
   MatHeaderRow,
   MatHeaderRowDef,
   MatNoDataRow,
-  MatRow, MatRowDef,
+  MatRow,
+  MatRowDef,
   MatTable
 } from '@angular/material/table';
 import {DatePipe} from '@angular/common';
+import {LoadingService} from '../../shared/services/loading/loading.service';
+import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
+import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
+import {TranslateModule, TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-producer',
@@ -55,32 +53,38 @@ import {DatePipe} from '@angular/common';
     MatSortHeader,
     MatCardHeader,
     MatCardTitle,
+    LoadingContainerComponent,
+    TranslateModule,
   ],
   templateUrl: './producer.component.html',
   standalone: true,
-  styleUrl: './producer.component.scss'
+  styleUrl: './producer.component.scss',
+  providers: [LoadingService]
 })
 export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
   private userService = inject(UserService);
-  private errorHandler = inject(ErrorHandlerService)
+  private errorHandler = inject(ErrorHandlerService);
+  private loadingService = inject(LoadingService);
   private router = inject(Router);
   displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'dateOfBirth', 'mainMobilePhone'];
   pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
   showFirstLastButton = true;
   queryParams: UserParamsModel = new UserParamsModel();
   dataSource!: TableDatasourceModel<UserModel>;
+  loadingStatus$: Observable<LoadingStatusEnum>;
   private subscriptions: Subscription[] = [];
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
   constructor() {
-
+    this.loadingStatus$ = this.loadingService.loadingStatusSub.asObservable();
   }
 
   ngOnInit(): void {
     this.dataSource = new TableDatasourceModel<UserModel>(
       this.userService,
       this.errorHandler,
+      this.loadingService,
       null,
       (args: void | any[]): Observable<PageResponse<UserModel>> => {
         if (args) {

@@ -1,14 +1,29 @@
 import {Component, inject, signal} from '@angular/core';
-import {FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
 import {MatCard, MatCardContent, MatCardModule} from '@angular/material/card';
 import {MatFormField, MatFormFieldModule} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
 import {LoginModel} from '../models/account/login.model';
-import {MessagesService} from '../messages/messages.service';
 import {AccountService} from '../shared/services/account/account.service';
 import {Router} from '@angular/router';
+import {TranslateModule} from '@ngx-translate/core';
+import {FormGlobalErrorsComponent, IFormGlobalError} from '../shared/form-global-errors/form-global-errors.component';
+import {LoadingContainerComponent} from '../shared/loading-container/loading-container/loading-container.component';
+import {Observable} from 'rxjs';
+import {LoadingStatusEnum} from '../shared/enum/loadingStatus.enum';
+import {LoadingService} from '../shared/services/loading/loading.service';
+import {triggerValidation} from '../shared/utils/formUtils';
+import {ErrorHandlerService} from '../shared/services/errorHandler/errorHandler.service';
 
 
 type Login = {
@@ -29,40 +44,47 @@ type Login = {
     MatFormFieldModule,
     MatInputModule,
     MatButton,
+    TranslateModule,
+    FormGlobalErrorsComponent,
+    LoadingContainerComponent
   ],
   templateUrl: './login.component.html',
   standalone: true,
-  styleUrl: './login.component.scss'
+  styleUrl: './login.component.scss',
+  providers: [LoadingService]
 })
 export class LoginComponent {
   private formBuilder = inject(FormBuilder);
-  messageService = inject(MessagesService);
-  accountService = inject(AccountService);
+  private accountService = inject(AccountService);
+  private errorHandler = inject(ErrorHandlerService);
   private router = inject(Router);
-
-
+  private loadingService = inject(LoadingService);
+  private  _prefix: string = "app.account.login.form.errors.";
+  loadingStatus$: Observable<LoadingStatusEnum> = this.loadingService.loadingStatusSub.asObservable();
+  errors: IFormGlobalError[] = [];
   loginForm: FormGroup<Login> = this.createLoginForm();
 
 
   async login() {
-    try {
-      this.messageService.clearMessage();
-      const login = this.loginForm.value as LoginModel;
-      if (!login.username || !login.password) {
-        this.messageService.showMessage(
-          "Enter an email and password",
-          "error"
-        )
-        return;
+    this.errors = [];
+    this.setValidators();
+    if (this.loginForm.valid) {
+      this.loadingService.initLoadingCount();
+      try {
+        const login = this.loginForm.value as LoginModel;
+        await this.accountService.login(login);
+        await this.router.navigate(['/home']);
+      }catch (error : any)  {
+        if (error.error?.errorCode) {
+          this.loadingService.decrementLoadingCount();
+          this.errors.push(new IFormGlobalError(this._prefix + error.error.errorCode));
+        } else {
+          this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
+          this.errorHandler.handle(error);
+        }
       }
-      await this.accountService.login(login);
-      await this.router.navigate(['/home']);
-    } catch (error) {
-      console.log(error);
-      this.messageService.showMessage(
-        "Login failed, please try again.",
-        "error"
-      )
+    } else {
+      this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
     }
   }
 
@@ -72,11 +94,23 @@ export class LoginComponent {
     event.stopPropagation();
   }
 
+  get username() {
+    return this.loginForm.controls.username;
+  }
+  get password() {
+    return this.loginForm.controls.password;
+  }
+
   private createLoginForm() {
     return this.formBuilder.group<Login>({
       username: this.formBuilder.control(null),
       password: this.formBuilder.control(null),
     });
+  }
+  private setValidators() {
+    this.username.setValidators(Validators.required);
+    this.password.setValidators(Validators.required);
+    triggerValidation(this.loginForm);
   }
 
   async onCancel() {

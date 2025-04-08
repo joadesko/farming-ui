@@ -1,6 +1,5 @@
-import {Component, ErrorHandler, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {AbstractControl, FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {MessagesService} from '../../messages/messages.service';
 import {CampaignService} from '../../shared/services/campaign/campaign.service';
 import {subMonths} from 'date-fns';
 import {CdkTextareaAutosize} from '@angular/cdk/text-field';
@@ -16,6 +15,18 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {MatInput, MatInputModule} from '@angular/material/input';
 import {CustomDateFnsModule} from '../../shared/material/custom-date-fns.module';
 import {MatIconModule} from '@angular/material/icon';
+import {TranslateModule} from '@ngx-translate/core';
+import {LoadingService} from '../../shared/services/loading/loading.service';
+import {
+  FormGlobalErrorsComponent,
+  IFormGlobalError
+} from '../../shared/form-global-errors/form-global-errors.component';
+import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
+import {NotificationService} from '../../shared/services/notification/notification.service';
+import {Observable} from 'rxjs';
+import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
+import {NotificationEnum} from '../../shared/enum/notification.enum';
+import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
 
 @Component({
   selector: 'app-campaign-detail',
@@ -34,23 +45,32 @@ import {MatIconModule} from '@angular/material/icon';
     MatFormFieldModule,
     MatIconModule,
     MatCardActions,
-    MatButton
+    MatButton,
+    TranslateModule,
+    FormGlobalErrorsComponent,
+    LoadingContainerComponent
   ],
   templateUrl: './campaign-detail.component.html',
   standalone: true,
-  styleUrl: './campaign-detail.component.scss'
+  styleUrl: './campaign-detail.component.scss',
+  providers: [LoadingService]
 })
 export class CampaignDetailComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
-  private errorHandler = inject(ErrorHandler);
+  private errorHandler = inject(ErrorHandlerService);
   private campaignService = inject(CampaignService);
-  private messageService = inject(MessagesService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private loadingService = inject(LoadingService);
+  private notificationService = inject(NotificationService);
   form = this.createForm();
   private createdBy: string | null = null;
   private updatedBy: string | null = null;
   private campaignData!: CampaignModel;
+  private readonly _prefix: string = "app.campaign.form.errors.";
+  loadingStatus$: Observable<LoadingStatusEnum> = this.loadingService.loadingStatusSub.asObservable();
+  errors: IFormGlobalError[] = [];
+
 
   ngOnInit(): void {
     this.getUserSessionData();
@@ -87,38 +107,40 @@ export class CampaignDetailComponent implements OnInit {
   }
 
   async save() {
-    //this.errors = [];
-    this.messageService.clearMessage();
+    this.errors = [];
     triggerValidation(this.form);
     if (this.form.valid) {
+      this.loadingService.initLoadingCount();
       try {
         const campaign = this.convertFormToModel();
         if (campaign.campaignId != null) {
-          console.log("campaign", this.form.value);
           await this.campaignService.updateUser(campaign);
+          this.loadingService.decrementLoadingCount();
+          this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
         } else {
           await this.campaignService.createCampaign(campaign);
+          this.loadingService.decrementLoadingCount();
+          this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
         }
         await this.router.navigate(['/campaigns']);
-      } catch (error) {
-        console.log(error);
-        this.messageService.showMessage(
-          "Erreur lors de la création de la campagne.",
-          "error"
-        )
+      } catch (error: any) {
+        if (error.error?.errorCode) {
+          this.loadingService.decrementLoadingCount();
+          this.errors.push(new IFormGlobalError(this._prefix + error.error.errorCode));
+        } else {
+          this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
+          this.errorHandler.handle(error);
+        }
       }
     } else {
-      this.messageService.showMessage(
-        "Le formulaire est invalide. Veuillez corriger les champs en erreur.",
-        "error"
-      )
-      //this.errors.unshift(new IFormGlobalError('error'));
+      this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
+      this.getErrors(this.dateRanges).forEach((error) => this.errors.push(new IFormGlobalError(error)));
     }
   }
 
     getErrors(control: AbstractControl): string[] {
     if (this.isNotValid(control) && control.errors) {
-      return Object.keys(control.errors as Object).map((key:string) => 'Ce champ est obligatoire.');
+      return Object.keys(control.errors as Object).map((key:string) => this._prefix + key);
     }
     return [];
   }
@@ -130,11 +152,13 @@ export class CampaignDetailComponent implements OnInit {
     return this.formBuilder.group({
       campaignId: this.formBuilder.control<number | null>(null),
       name: this.formBuilder.control<string | null>(null, Validators.required),
-      dateRanges: this.formBuilder.group({
+      dateRanges: this.formBuilder.group(
+{
         startedOn: this.formBuilder.control<Date | null>(subMonths(new Date().setHours(0, 0, 0, 0), 0), Validators.required),
         endedOn: this.formBuilder.control<Date | null>(null, ),
-      },
-        {validators: dateRangeValidator('startedOn', 'endedOn',null), updateOn: 'submit'}),
+        },
+{validators: dateRangeValidator('startedOn', 'endedOn',null, true), updateOn: 'submit'}
+      ),
       description: this.formBuilder.control<string | null>(null),
     });
   }

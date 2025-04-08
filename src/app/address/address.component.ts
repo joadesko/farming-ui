@@ -1,36 +1,28 @@
 import {Component, inject, OnDestroy, OnInit} from '@angular/core';
+
 import {
   AbstractControl,
   ControlContainer,
   FormBuilder,
-  FormControl,
   FormGroup,
-  ReactiveFormsModule, Validators
+  ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
 import {MatError, MatFormField, MatLabel} from '@angular/material/form-field';
 import {MatOption, MatSelect} from '@angular/material/select';
-import {CountryModel} from '../models/country/country.model';
 import {RegionModel} from '../models/country/region.model';
 import {DepartmentModel} from '../models/country/department.model';
 import {CityModel} from '../models/country/city.model';
 import {CountryEnum} from '../models/country/country.enum';
-import {MessagesService} from '../messages/messages.service';
 import {CountryService} from '../shared/services/country/country.service';
 import {Subscription, tap} from 'rxjs';
 import {MatInput} from '@angular/material/input';
 import {Address} from '../models/address.model';
+import {TranslateModule} from '@ngx-translate/core';
+import {LoadingService} from '../shared/services/loading/loading.service';
+import {LoadingStatusEnum} from '../shared/enum/loadingStatus.enum';
+import {ErrorHandlerService} from '../shared/services/errorHandler/errorHandler.service';
 
-interface AddressForm {
-  countryCode: FormControl<string | null>;
-  country: FormControl<string | null>;
-  regionCode: FormControl<number | null>;
-  region: FormControl<string | null>;
-  departmentCode: FormControl<number | null>;
-  department: FormControl<string | null>;
-  cityCode: FormControl<number | null>;
-  city: FormControl<string | null>;
-  streetDistrict: FormControl<string | null>;
-}
 @Component({
   selector: 'app-address',
   imports: [
@@ -41,7 +33,7 @@ interface AddressForm {
     MatLabel,
     MatInput,
     MatError,
-
+    TranslateModule
   ],
   templateUrl: './address.component.html',
   standalone: true,
@@ -50,19 +42,20 @@ interface AddressForm {
 export class AddressComponent implements OnInit, OnDestroy {
   private formBuilder = inject(FormBuilder);
   private parentControl = inject(ControlContainer);
-  private messageService = inject(MessagesService);
   private countryService = inject(CountryService);
+  private loadingService = inject(LoadingService);
+  private errorHandler = inject(ErrorHandlerService);
   private subscription: Subscription[] = [];
   parentFormGroup= this.parentControl.control as FormGroup;
   addressFormGroup = this.createAddressFormGroup();
-  countryData!: CountryModel;
   regions: RegionModel[] = [];
   departments: DepartmentModel[] = [];
   cities: CityModel[] = [];
+  private  _prefix: string = "app.user.form.errors.";
   ngOnInit(): void {
     this.parentFormGroup = this.parentControl.control as FormGroup;
     this.parentFormGroup.addControl('address', this.addressFormGroup);
-    this.subscription.push(this.regionValueChange$.subscribe(), this.departmentValueChange$.subscribe(), this.cityValueChange$.subscribe())
+    this.subscription.push(this.regionValueChange$.subscribe(), this.departmentValueChange$.subscribe(), this.cityValueChange$.subscribe());
     this.loadCountryData().then(() => {
       const addressData = this.countryService.getAddress();
       if (addressData != null) {
@@ -76,9 +69,6 @@ export class AddressComponent implements OnInit, OnDestroy {
     this.subscription.forEach(subscription => subscription.unsubscribe());
   }
 
-  get country() {
-    return this.addressFormGroup.controls["country"];
-  }
   get region() {
     return this.addressFormGroup.controls["region"];
   }
@@ -90,9 +80,6 @@ export class AddressComponent implements OnInit, OnDestroy {
   }
   get streetDistrict() {
     return this.addressFormGroup.controls["streetDistrict"];
-  }
-  get countryName() {
-    return this.addressFormGroup.controls["countryName"];
   }
   get departmentName() {
     return this.addressFormGroup.controls["departmentName"];
@@ -106,8 +93,6 @@ export class AddressComponent implements OnInit, OnDestroy {
 
   private createAddressFormGroup() {
     return this.formBuilder.group({
-      country: this.formBuilder.control<string | null>(null),
-      countryName: this.formBuilder.control<string | null>(null),
       region: this.formBuilder.control<number | null>(null),
       regionName: this.formBuilder.control<string | null>(null),
       department: this.formBuilder.control<number | null>(null),
@@ -120,7 +105,7 @@ export class AddressComponent implements OnInit, OnDestroy {
 
   getErrors(control: AbstractControl): string[] {
     if (this.isNotValid(control) && control.errors) {
-      return Object.keys(control.errors as Object).map((key:string) => "Ce champ est obligatoire.");
+      return Object.keys(control.errors as Object).map((key:string) => this._prefix + key);
     }
     return [];
   }
@@ -166,18 +151,19 @@ export class AddressComponent implements OnInit, OnDestroy {
     this.streetDistrict.setValidators(Validators.required);
   }
   private async loadCountryData() {
+    this.loadingService.initLoadingCount();
     try {
-      this.countryData = await this.countryService.getCountryData(CountryEnum.SENEGAL);
-      this.regions = this.countryData?.regions ?? [];
+      const countryData = await this.countryService.getCountryData(CountryEnum.CODE);
+      this.regions = countryData.regions ?? [];
+      this.loadingService.decrementLoadingCount();
     } catch (error) {
-      this.messageService.showMessage(`Error during loading country data!`, "error")
+      this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
+      this.errorHandler.handle(error);
       console.error(error);
     }
   }
 
   private populateFormData(addressData: Address) {
-    this.country.setValue(addressData.countryCode);
-    this.countryName.setValue(addressData.country);
     this.region.setValue(addressData.regionCode);
     this.regionName.setValue(addressData.region);
     this.department.setValue(addressData.departmentCode);

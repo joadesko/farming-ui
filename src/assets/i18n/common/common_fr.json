@@ -1,0 +1,19 @@
+{
+  "common": {
+    "table": {
+      "paginator": {
+        "itemsperpage": "Items par page:",
+        "nextpage": "Page suivante",
+        "previouspage": "Page précédente",
+        "firstpage": "Première page",
+        "lastpage": "Dernière page"
+      },
+      "empty": "Aucune donnée trouvée."
+    },
+    "error": {
+      "technicalError": "Une erreur technique s'est produite. Veuillez réessayez plus tard.",
+      "componentError": "Ce contenu est présentement non disponible, Veuillez réessayez plus tard.",
+      "invalidForm": "Le formulaire est invalide. Veuillez corriger les champs en erreur."
+    }
+  }
+}

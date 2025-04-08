@@ -1,14 +1,8 @@
 <ng-container [formGroup]="parentFormGroup">
   <fieldset formGroupName="address" class="address-fields">
-    <legend>Adresse</legend>
+    <legend>{{'app.user.form.address.legend' | translate}}</legend>
     <mat-form-field appearance="fill">
-      <mat-label>Pays</mat-label>
-      <mat-select formControlName="country">
-        <mat-option value="SEN">Sénégal</mat-option>
-      </mat-select>
-    </mat-form-field>
-    <mat-form-field appearance="fill">
-      <mat-label>Région</mat-label>
+      <mat-label>{{'app.user.form.address.region' | translate}}</mat-label>
       <mat-select formControlName="region">
         @for (reg of regions; track reg) {
           <mat-option [value]="reg.regionId">{{reg.name}}</mat-option>
@@ -16,7 +10,7 @@
       </mat-select>
     </mat-form-field>
     <mat-form-field appearance="fill">
-      <mat-label>Département</mat-label>
+      <mat-label>{{'app.user.form.address.department' | translate}}</mat-label>
       <mat-select formControlName="department">
         @for (dep of departments; track dep) {
           <mat-option [value]="dep.departmentId">{{dep.name}}</mat-option>
@@ -24,7 +18,7 @@
       </mat-select>
     </mat-form-field>
     <mat-form-field appearance="fill">
-      <mat-label>Ville</mat-label>
+      <mat-label>{{'app.user.form.address.city' | translate}}</mat-label>
       <mat-select formControlName="city">
         @for (cit of cities; track cit) {
           <mat-option [value]="cit.cityId">{{cit.name}}</mat-option>
@@ -32,14 +26,13 @@
       </mat-select>
     </mat-form-field>
     <mat-form-field>
-      <mat-label>Rue</mat-label>
+      <mat-label>{{'app.user.form.address.streetDistrict' | translate}}</mat-label>
       <input matInput formControlName="streetDistrict"/>
       <mat-error>
         @for (error of getErrors(streetDistrict); track error){
-          <div>{{error}}</div>
+          <div>{{error | translate}}</div>
         }
       </mat-error>
-
     </mat-form-field>
   </fieldset>
 </ng-container>

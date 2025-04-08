@@ -8,6 +8,8 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+import {TranslateModule} from '@ngx-translate/core';
+
 import {MatError, MatFormField, MatLabel, MatPrefix} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 import {CountryService} from '../shared/services/country/country.service';
@@ -22,7 +24,8 @@ import {Contact} from '../models/contact.model';
     MatLabel,
     ReactiveFormsModule,
     MatError,
-    MatPrefix
+    MatPrefix,
+    TranslateModule
   ],
   templateUrl: './contact.component.html',
   standalone: true,
@@ -34,6 +37,7 @@ export class ContactComponent implements OnInit{
   parentFormGroup= this.parentControl.control as FormGroup;
   contactFormGroup = this.createContactFormGroup();
   private countryService = inject(CountryService);
+  private  _prefix: string = "app.user.form.errors.";
 
 
   ngOnInit(): void {
@@ -48,7 +52,7 @@ export class ContactComponent implements OnInit{
 
   getErrors(control: AbstractControl): string[] {
     if (this.isNotValid(control) && control.errors) {
-      return Object.keys(control.errors as Object).map((key:string) => 'Ce champ est obligatoire.');
+      return Object.keys(control.errors as Object).map((key:string) => this._prefix + key);
     }
     return [];
   }
@@ -91,6 +95,5 @@ export class ContactComponent implements OnInit{
       this.phone.setValue(contact.phone);
       this.email.setValue(contact.email);
   }
-
 
 }
