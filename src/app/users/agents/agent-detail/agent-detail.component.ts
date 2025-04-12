@@ -78,6 +78,7 @@ export class AgentDetailComponent implements OnInit {
   private organizationId: number | null = null;
   private userData!: UserModel;
   protected path = '/agents';
+  protected userType = UserTypeEnum.AGENT;
 
 
   errors: IFormGlobalError[] = [];
@@ -137,7 +138,7 @@ export class AgentDetailComponent implements OnInit {
          this.loadingService.decrementLoadingCount();
          this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
         } else {
-          await this.userService.saveUser(agent, UserTypeEnum.AGENT);
+          await this.userService.saveUser(agent, this.userType);
           this.loadingService.decrementLoadingCount();
           this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
         }

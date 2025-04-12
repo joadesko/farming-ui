@@ -15,6 +15,7 @@ import {LoadingService} from '../../../shared/services/loading/loading.service';
 import {
   LoadingContainerComponent
 } from "../../../shared/loading-container/loading-container/loading-container.component";
+import {UserTypeEnum} from '../../../models/user/userParams.model';
 
 
 @Component({
@@ -47,6 +48,8 @@ import {
 })
 export class SupplierDetailComponent extends AgentDetailComponent{
   override path = '/suppliers';
+  override userType = UserTypeEnum.SUPPLIER;
+
 
 }
 
