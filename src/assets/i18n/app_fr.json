@@ -5,7 +5,8 @@
       "agent": "Agents",
       "campaign": "Campagnes",
       "producer": "Producteurs",
-      "supplier": "Fournisseurs"
+      "supplier": "Fournisseurs",
+      "submission": "Soumissions"
     },
     "account" : {
       "login" : {
@@ -150,6 +151,26 @@
           "startedDate": "Date de début",
           "endedDate": "Date de fin"
         }
+      }
+    },
+    "producer": {
+      "table": {
+        "title": "Liste des producteurs",
+        "column": {
+          "lastName": "Nom",
+          "name": "prénom(s)",
+          "dateOfBirth": "Date de naissance",
+          "contact": "Contact",
+          "numberOfFields": "Nombre de champs",
+          "numberOfVerifiedFields": "Nombre de champs vérifiés"
+        }
+      }
+    },
+    "submission": {
+      "page": {
+        "title" : "submission",
+        "campaign": "Campagnes",
+        "status": "État de la soumission"
       }
     }
   }

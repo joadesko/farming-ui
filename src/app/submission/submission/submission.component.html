@@ -1,0 +1,27 @@
+<div class="submission-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title role="heading" class="table-title">{{'app.submission.page.title'| translate}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="submission-search-container">
+        <mat-form-field appearance="outline" #campaign>
+          <mat-label>{{'app.submission.page.campaign'| translate}}</mat-label>
+          <mat-select [(ngModel)]="campaignCode" (selectionChange)="onCampaignChange()">
+            @for (camp of campaigns; track camp) {
+              <mat-option [value]="camp.campaignId">{{camp.name}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{'app.submission.page.status'| translate}}</mat-label>
+          <mat-select  [(ngModel)]="status" (selectionChange)="onStatusChange()">
+            @for (sub of submissionParams; track sub) {
+              <mat-option [value]="sub.code">{{sub.name}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

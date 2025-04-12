@@ -1,7 +1,6 @@
 import {Transform} from 'class-transformer';
 import {
   formatToEndOfDayFn,
-  formatToLocalDateFn,
   formatToStartOfDayFn,
   parseISODateFn
 } from '../../shared/converter/dateConvert';

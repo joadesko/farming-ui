@@ -34,7 +34,6 @@ import {TranslateModule} from '@ngx-translate/core';
 import {NotificationService} from '../../../shared/services/notification/notification.service';
 import {NotificationEnum} from '../../../shared/enum/notification.enum';
 import {CountryEnum} from '../../../models/country/country.enum';
-import {CountryModel} from '../../../models/country/country.model';
 
 @Component({
   selector: 'app-agent-detail',

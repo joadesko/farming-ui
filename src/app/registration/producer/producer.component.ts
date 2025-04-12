@@ -28,7 +28,8 @@ import {DatePipe} from '@angular/common';
 import {LoadingService} from '../../shared/services/loading/loading.service';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
 import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
-import {TranslateModule, TranslatePipe} from '@ngx-translate/core';
+import {TranslateModule} from '@ngx-translate/core';
+import {ProducerModel} from '../../models/producer/producer.model';
 
 @Component({
   selector: 'app-producer',
@@ -66,11 +67,11 @@ export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
   private errorHandler = inject(ErrorHandlerService);
   private loadingService = inject(LoadingService);
   private router = inject(Router);
-  displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'dateOfBirth', 'mainMobilePhone'];
+  displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'dateOfBirth', 'mainMobilePhone', 'numberOfFields', 'numberOfVerifiedFields'];
   pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
   showFirstLastButton = true;
   queryParams: UserParamsModel = new UserParamsModel();
-  dataSource!: TableDatasourceModel<UserModel>;
+  dataSource!: TableDatasourceModel<ProducerModel>;
   loadingStatus$: Observable<LoadingStatusEnum>;
   private subscriptions: Subscription[] = [];
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -81,12 +82,12 @@ export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.dataSource = new TableDatasourceModel<UserModel>(
+    this.dataSource = new TableDatasourceModel<ProducerModel>(
       this.userService,
       this.errorHandler,
       this.loadingService,
       null,
-      (args: void | any[]): Observable<PageResponse<UserModel>> => {
+      (args: void | any[]): Observable<PageResponse<ProducerModel>> => {
         if (args) {
           return this.userService.getProducers(args[0]);
         } else {
@@ -124,6 +125,19 @@ export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
 
   }
 
+  getProducerNames(row: ProducerModel) {
+    if (row.middleName!= null) {
+      return row.firstName + ' ' + row.middleName;
+    }
+    return row.firstName;
+  }
+
+  getNumberOfFields(row: ProducerModel) {
+    return row.fields ? row.fields.length : 0;
+  }
+  getNumberOfVerifiedFields(row: ProducerModel) {
+    return row.fields ? row.fields.filter(value => value.verified).length : 0;
+  }
   private loadDataSource(): void {
     this.dataSource.load([this.queryParams]);
   }

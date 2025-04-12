@@ -114,7 +114,7 @@ export class CampaignDetailComponent implements OnInit {
       try {
         const campaign = this.convertFormToModel();
         if (campaign.campaignId != null) {
-          await this.campaignService.updateUser(campaign);
+          await this.campaignService.updateCampaign(campaign);
           this.loadingService.decrementLoadingCount();
           this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
         } else {

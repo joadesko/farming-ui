@@ -18,6 +18,9 @@ export const routes: Routes = [
   {path: 'campaigns',
     loadChildren: () => import('./campaigns/campaigns-management-routing').then(mod => mod.campaignManagementRoutes),
   },
+  {path: 'submissions',
+    loadComponent: () => import('./submission/submission/submission.component').then(mod => mod.SubmissionComponent),
+  },
   {path: 'profile',
     loadComponent: () => import('./profile/profile.component').then(mod =>mod.ProfileComponent),
     canActivate: [isUserAuthenticated]

@@ -35,6 +35,7 @@ import {ErrorHandlerService} from '../shared/services/errorHandler/errorHandler.
     MatError,
     TranslateModule
   ],
+  providers: [LoadingService],
   templateUrl: './address.component.html',
   standalone: true,
   styleUrl: './address.component.scss'

@@ -1,13 +1,11 @@
 import {inject, Injectable} from '@angular/core';
-import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {firstValueFrom, map, Observable} from 'rxjs';
 import {PageResponse} from '../../../models/tableDatasource/page-response.model';
 import {environment} from '../../../../environments/environment';
 import {plainToInstance} from 'class-transformer';
 import {CampaignParamsModel} from '../../../models/campaign/campaignParams.model';
 import {CampaignModel} from '../../../models/campaign/campaign.model';
-import {UserModel} from '../../../models/user/user.model';
-import {UserTypeEnum} from '../../../models/user/userParams.model';
 
 @Injectable({
   providedIn: 'root'
@@ -45,9 +43,11 @@ export class CampaignService {
     return firstValueFrom(campaign$);
   }
 
-  async updateUser(campaignModel: CampaignModel) : Promise<CampaignModel> {
+  async updateCampaign(campaignModel: CampaignModel) : Promise<CampaignModel> {
     const campaign$ = this.http.put<CampaignModel>(`${environment.apiRoot}/campaigns/${campaignModel.campaignId}`, campaignModel);
     return firstValueFrom(campaign$);
   }
+
+
 
 }

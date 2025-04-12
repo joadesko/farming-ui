@@ -6,6 +6,7 @@ import {firstValueFrom, map, Observable} from 'rxjs';
 import {UserParamsModel, UserTypeEnum} from '../../../models/user/userParams.model';
 import {PageResponse} from '../../../models/tableDatasource/page-response.model';
 import {plainToInstance} from 'class-transformer';
+import {ProducerModel} from '../../../models/producer/producer.model';
 
 @Injectable({
   providedIn: 'root'
@@ -31,10 +32,10 @@ export class UserService {
       )
   }
 
-  getProducers(queryParams: UserParamsModel): Observable<PageResponse<UserModel>> {
+  getProducers(queryParams: UserParamsModel): Observable<PageResponse<ProducerModel>> {
     const url = `${environment.apiRoot}/producers`;
     return this.http
-      .get<PageResponse<UserModel>>(url, {
+      .get<PageResponse<ProducerModel>>(url, {
         params: new HttpParams()
           .set('sortColumn', queryParams.sortColumn)
           .set('order', queryParams.order.toString().toLocaleUpperCase())
@@ -42,8 +43,8 @@ export class UserService {
           .set('pageSize', queryParams.pageSize.toString()),
       })
       .pipe(
-        map((response: PageResponse<UserModel>) => {
-          response.results = plainToInstance(UserModel, response.results);
+        map((response: PageResponse<ProducerModel>) => {
+          response.results = plainToInstance(ProducerModel, response.results);
           return response;
         })
       )

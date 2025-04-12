@@ -1,26 +1,33 @@
 <div class="producers-container">
   <mat-card appearance="outlined">
     <mat-card-header>
-      <mat-card-title role="heading" class="table-title">Liste des producteurs</mat-card-title>
+      <mat-card-title role="heading" class="table-title">{{'app.producer.table.title'| translate}}</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
         <ng-container matColumnDef="LAST_NAME">
-          <mat-header-cell  mat-sort-header *matHeaderCellDef>Nom</mat-header-cell>
+          <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.producer.table.column.lastName'| translate}}</mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.lastName}} </mat-cell>
         </ng-container>
         <ng-container matColumnDef="FIRST_NAME">
-          <mat-header-cell mat-sort-header *matHeaderCellDef>Prénom</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{row.firstName}} </mat-cell>
+          <mat-header-cell mat-sort-header *matHeaderCellDef>{{'app.producer.table.column.name'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{getProducerNames(row)}} </mat-cell>
         </ng-container>
         <ng-container matColumnDef="dateOfBirth">
-          <mat-header-cell *matHeaderCellDef> Date de naissance </mat-header-cell>
+          <mat-header-cell *matHeaderCellDef>{{'app.producer.table.column.dateOfBirth'| translate}}</mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.dateOfBirth | date : 'yyyy-MM-dd'}} </mat-cell>
         </ng-container>
-
         <ng-container matColumnDef="mainMobilePhone">
-          <mat-header-cell *matHeaderCellDef>Contact</mat-header-cell>
+          <mat-header-cell *matHeaderCellDef>{{'app.producer.table.column.contact'| translate}}</mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.contact?.mainMobilePhone}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="numberOfFields">
+          <mat-header-cell *matHeaderCellDef>{{'app.producer.table.column.numberOfFields'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{getNumberOfFields(row)}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="numberOfVerifiedFields">
+          <mat-header-cell *matHeaderCellDef>{{'app.producer.table.column.numberOfVerifiedFields'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{getNumberOfVerifiedFields(row)}} </mat-cell>
         </ng-container>
         <tr *matNoDataRow>
           <app-loading-container [loadingStatus$]="loadingStatus$">
