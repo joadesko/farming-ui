@@ -349,6 +349,7 @@ export class SubmissionDetailComponent implements OnInit, OnDestroy {
         const fertilizer = new GrantedFertilizerModel(claimedFertilizers[index].fertilizerType, value.approvedQuantity);
         approveFertilizers.push(fertilizer);
       }
+      index++;
     });
     return approveFertilizers;
   }
