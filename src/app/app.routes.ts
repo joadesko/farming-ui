@@ -19,7 +19,7 @@ export const routes: Routes = [
     loadChildren: () => import('./campaigns/campaigns-management-routing').then(mod => mod.campaignManagementRoutes),
   },
   {path: 'submissions',
-    loadComponent: () => import('./submission/submission/submission.component').then(mod => mod.SubmissionComponent),
+    loadChildren: () => import('./submission/submission-routing').then(mod => mod.submissionRouting),
   },
   {path: 'profile',
     loadComponent: () => import('./profile/profile.component').then(mod =>mod.ProfileComponent),

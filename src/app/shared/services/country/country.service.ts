@@ -1,13 +1,10 @@
-import {inject, Injectable, signal} from '@angular/core';
-import {LoginModel} from '../../../models/account/login.model';
-import {SessionModel} from '../../../models/account/session.model';
+import {inject, Injectable} from '@angular/core';
 import {environment} from '../../../../environments/environment';
 import {firstValueFrom} from 'rxjs';
 import {CountryModel} from '../../../models/country/country.model';
 import {HttpClient} from '@angular/common/http';
 import {Contact} from '../../../models/contact.model';
 import {Address} from '../../../models/address.model';
-import {RegionModel} from '../../../models/country/region.model';
 
 @Injectable({
   providedIn: 'root'

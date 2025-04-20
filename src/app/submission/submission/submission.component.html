@@ -16,12 +16,47 @@
         <mat-form-field appearance="outline">
           <mat-label>{{'app.submission.page.status'| translate}}</mat-label>
           <mat-select  [(ngModel)]="status" (selectionChange)="onStatusChange()">
-            @for (sub of submissionParams; track sub) {
+            @for (sub of submissionStatus; track sub) {
               <mat-option [value]="sub.code">{{sub.name}}</mat-option>
             }
           </mat-select>
         </mat-form-field>
       </div>
+      <mat-divider></mat-divider>
+      <div class="submissions-table-container">
+        <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+          <ng-container matColumnDef="DATE">
+            <mat-header-cell  *matHeaderCellDef>{{'app.submission.page.table.column.date'| translate}}</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{getDate(row) | date : 'yyyy-MM-dd'}} </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="PRODUCER">
+            <mat-header-cell  *matHeaderCellDef>{{'app.submission.page.table.column.producer'| translate}}</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{getProducer(row)}} </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="CONTACT">
+            <mat-header-cell *matHeaderCellDef>{{'app.submission.page.table.column.contact'| translate}}</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{getContact(row)}} </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="FIELD_AREA">
+            <mat-header-cell *matHeaderCellDef>{{'app.submission.page.table.column.filedArea'| translate}}</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{getFieldArea(row)}} </mat-cell>
+          </ng-container>
+          <tr *matNoDataRow>
+            <app-loading-container [loadingStatus$]="loadingStatus$">
+              <td colspan="9999">{{'common.table.empty'| translate}}</td>
+            </app-loading-container>
+          </tr>
+          <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>
+        </mat-table>
+      </div>
     </mat-card-content>
+    <mat-card-footer>
+      <mat-paginator [length]="dataSource.totalElements"
+                     [pageSize]="queryParams.pageSize"
+                     [pageSizeOptions]="pageSizeOptions"
+                     [showFirstLastButtons]="showFirstLastButton">
+      </mat-paginator>
+    </mat-card-footer>
   </mat-card>
 </div>

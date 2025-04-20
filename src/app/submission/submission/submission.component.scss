@@ -1,6 +1,10 @@
 .submission-container{
   mat-card {
     mat-card-content{
+      mat-divider {
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+      }
       .submission-search-container {
         margin-top: 2rem;
         display: flex;
@@ -9,6 +13,17 @@
           width: 25%;
           padding-right: 0.5rem;
         }
+      }
+      .submissions-table-container {
+        mat-table {
+          margin-bottom: 2rem;
+          mat-row {
+            .selectable-row{
+              cursor: pointer;
+            }
+          }
+        }
+
       }
     }
   }

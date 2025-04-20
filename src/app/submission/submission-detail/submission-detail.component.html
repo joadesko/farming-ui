@@ -1,0 +1,139 @@
+<div class="submission-detail-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>{{'app.analyzeSubmission.page.title' | translate}}</mat-card-title>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <div class="submission-detail-form">
+        <form [formGroup]="form">
+          <div class="left-container">
+            <fieldset  class="producer-container">
+              <legend>{{'app.analyzeSubmission.form.producer' | translate}}</legend>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.analyzeSubmission.form.name' | translate}}</mat-label>
+                <input matInput formControlName="producerName"/>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.analyzeSubmission.form.cin' | translate}}</mat-label>
+                <input matInput formControlName="producerCin"/>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.analyzeSubmission.form.contact' | translate}}</mat-label>
+                <input matInput formControlName="producerContact"/>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.analyzeSubmission.form.address' | translate}}</mat-label>
+                <input matInput formControlName="producerAddress"/>
+              </mat-form-field>
+            </fieldset>
+            <fieldset  class="claimed-fields-container">
+              <legend>{{'app.analyzeSubmission.form.crops' | translate}}</legend>
+              <ng-container formArrayName="crops">
+                @for (crop of crops.controls; track crop) {
+                  <div class="crop-container" [formGroup]="crop">
+                    <mat-form-field appearance="fill">
+                      <input matInput
+                             formControlName="cropType">
+                    </mat-form-field>
+                    <mat-form-field appearance="fill">
+                      <input matInput
+                             formControlName="area">
+                    </mat-form-field>
+                  </div>
+                }
+              </ng-container>
+            </fieldset>
+          </div>
+          <div class="separator"></div>
+          <div class="right-container">
+            <fieldset  class="request-fertilizer-container">
+              <legend>{{'app.analyzeSubmission.form.fertilizers' | translate}}</legend>
+              <ng-container formArrayName="fertilizers">
+                @for (fertilizer of fertilizers.controls; track fertilizer) {
+                  <div class="fertilizer-container" [formGroup]="fertilizer">
+                    <mat-form-field appearance="fill">
+                      <input matInput
+                             formControlName="fertilizerType">
+                    </mat-form-field>
+                    <mat-form-field appearance="fill">
+                      <input matInput
+                             formControlName="requestedQuantity">
+                    </mat-form-field>
+                    <mat-form-field appearance="fill">
+                      <input matInput
+                             formControlName="suggestedQuantity">
+                    </mat-form-field>
+                    <mat-form-field appearance="fill">
+                      <input matInput
+                             formControlName="approvedQuantity">
+                    </mat-form-field>
+                  </div>
+                }
+              </ng-container>
+            </fieldset>
+            <div class="payment-container">
+              <fieldset class="payment-method-container">
+                <legend>{{'app.analyzeSubmission.form.paymentMethod' | translate}}</legend>
+                <div class="amount-container">
+                  <mat-form-field appearance="fill">
+                    <mat-label>{{'app.analyzeSubmission.form.amount' | translate}}</mat-label>
+                    <input matInput formControlName="paymentAmount"/>
+                  </mat-form-field>
+                </div>
+                <ng-container formArrayName="paymentMethods">
+                  @for (payMethod of paymentMethods.controls; track payMethod) {
+                    <div class="method-container" [formGroup]="payMethod">
+                      <mat-form-field appearance="fill">
+                        <input matInput
+                               formControlName="paymentMethod">
+                      </mat-form-field>
+                      <mat-form-field appearance="fill">
+                        <input matInput
+                               formControlName="reference">
+                      </mat-form-field>
+                    </div>
+                  }
+                </ng-container>
+              </fieldset>
+            </div>
+            <fieldset  class="supplier-container">
+              <legend>{{'app.analyzeSubmission.form.supplier.title' | translate}}</legend>
+              <div class="search-supplier-container">
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.analyzeSubmission.form.supplier.label.provider' | translate}}</mat-label>
+                  <mat-select formControlName="supplier">
+                    @for (sup of suppliers; track sup) {
+                      <mat-option [value]="sup.userId">{{getNames(sup)}}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="supplier-input-container">
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.analyzeSubmission.form.supplier.label.names' | translate}}</mat-label>
+                  <input matInput formControlName="supplierName"/>
+                </mat-form-field>
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.analyzeSubmission.form.supplier.label.contact' | translate}}</mat-label>
+                  <input matInput formControlName="supplierContact"/>
+                </mat-form-field>
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.analyzeSubmission.form.supplier.label.address' | translate}}</mat-label>
+                  <input matInput formControlName="supplierAddress"/>
+                </mat-form-field>
+              </div>
+
+            </fieldset>
+          </div>
+
+        </form>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="basic" (click)="onCancel()">{{'app.analyzeSubmission.form.button.cancel' | translate}}</button>
+      <button mat-raised-button color="primary" (click)="onApproveRequest()" class="approve-button">{{'app.analyzeSubmission.form.button.approve' | translate}}</button>
+      <button mat-raised-button color="warning" (click)="onRefuseRequest()">{{'app.analyzeSubmission.form.button.refuse' | translate}}</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

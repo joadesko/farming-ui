@@ -5,7 +5,7 @@ import {environment} from '../../../../environments/environment';
 import {firstValueFrom, map, Observable} from 'rxjs';
 import {UserParamsModel, UserTypeEnum} from '../../../models/user/userParams.model';
 import {PageResponse} from '../../../models/tableDatasource/page-response.model';
-import {plainToInstance} from 'class-transformer';
+import {instanceToPlain, plainToInstance} from 'class-transformer';
 import {ProducerModel} from '../../../models/producer/producer.model';
 
 @Injectable({
@@ -53,7 +53,7 @@ export class UserService {
 
   async saveUser(userModel: UserModel, userType: UserTypeEnum) : Promise<UserModel> {
     const headers = new HttpHeaders({'userType': userType});
-    const user$ = this.http.post<UserModel>(`${environment.apiRoot}/users`, userModel, {headers: headers});
+    const user$ = this.http.post<UserModel>(`${environment.apiRoot}/users`, instanceToPlain(userModel), {headers: headers});
     return firstValueFrom(user$);
   }
 

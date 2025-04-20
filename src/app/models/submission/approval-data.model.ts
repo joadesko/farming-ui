@@ -5,5 +5,5 @@ import {PaymentMethodModel} from './payment-method.model';
 import {PickupModel} from './pickup.model';
 
 export class ApprovalDataModel {
-  constructor(public fertilizers: GrantedFertilizerModel[] | [], public acceptedArea: number | null, public paymentAmount: number | null, paymentMethods: PaymentMethodModel[], public pickup: PickupModel) {}
+  constructor(public fertilizers: GrantedFertilizerModel[] | [], public acceptedArea: number | null, public paymentAmount: number | null, public paymentMethods: PaymentMethodModel[], public pickup: PickupModel) {}
 }

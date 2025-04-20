@@ -1,0 +1,390 @@
+import {Component, inject, OnDestroy, OnInit} from '@angular/core';
+import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
+import {TranslateModule} from '@ngx-translate/core';
+import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {MatFormField, MatLabel} from '@angular/material/form-field';
+import {MatInput} from '@angular/material/input';
+import {ActivatedRoute, Router} from '@angular/router';
+import {USER_STORAGE_KEY} from '../../models/account/login.model';
+import {SessionModel} from '../../models/account/session.model';
+import {UserModel} from '../../models/user/user.model';
+import {SubmissionModel} from '../../models/submission/submission.model';
+import {SubmissionService} from '../../shared/services/submission/submission.service';
+import {MatDivider} from '@angular/material/divider';
+import {ClaimedFieldModel} from '../../models/submission/claimed-field.model';
+import {ClaimedFertilizerModel} from '../../models/submission/claimed-fertilizer.model';
+import {PaymentMethodModel} from '../../models/submission/payment-method.model';
+import {MatButton} from '@angular/material/button';
+import {openSubmissionRejectModal} from '../reject-reason/reject-reason.component';
+import {MatDialog} from '@angular/material/dialog';
+import {NotificationService} from '../../shared/services/notification/notification.service';
+import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
+import {LoadingService} from '../../shared/services/loading/loading.service';
+import {Observable, Subscription, tap} from 'rxjs';
+import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
+import {MatOption, MatSelect} from '@angular/material/select';
+import {PickupModel} from '../../models/submission/pickup.model';
+import {GrantedFertilizerModel} from '../../models/submission/granted-fertilizer.model';
+import {ApprovalDataModel} from '../../models/submission/approval-data.model';
+import {ApproveSubmissionModel} from '../../models/submission/approve-submission.model';
+import {NotificationEnum} from '../../shared/enum/notification.enum';
+import {IFormGlobalError} from '../../shared/form-global-errors/form-global-errors.component';
+
+@Component({
+  selector: 'app-submission-detail',
+  imports: [
+    MatCardHeader,
+    MatCardTitle,
+    MatCard,
+    MatCardContent,
+    TranslateModule,
+    ReactiveFormsModule,
+    MatFormField,
+    MatInput,
+    MatLabel,
+    MatDivider,
+    MatButton,
+    MatCardActions,
+    MatOption,
+    MatSelect
+  ],
+  templateUrl: './submission-detail.component.html',
+  standalone: true,
+  styleUrl: './submission-detail.component.scss',
+  providers: [LoadingService]
+})
+export class SubmissionDetailComponent implements OnInit, OnDestroy {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private formBuilder = inject(FormBuilder);
+  private processedBy: string | null = null;
+  private producerSubmissionData: SubmissionModel | null = null;
+  private submissionService = inject(SubmissionService);
+  private dialog = inject(MatDialog);
+  private notificationService = inject(NotificationService);
+  private loadingService = inject(LoadingService);
+  private errorHandler = inject(ErrorHandlerService);
+  suppliers: UserModel[] = [];
+  selectedSupplier: UserModel | null = null;
+  private subscription: Subscription[] = [];
+  private approveSubmissionData: ApproveSubmissionModel | null = null;
+  private  _prefix: string = "app.analyzeSubmission.refuse.form.errors.";
+  errors: IFormGlobalError[] = [];
+
+
+  form = this.createForm();
+  paymentMethodsData: PaymentMethodModel [] = [
+    {id: 1, method: 'Orange Money', reference: null},
+    {id: 2, method: 'WAVE', reference: null},
+    {id: 3, method: 'WARI', reference: null},
+    {id: 4, method: 'Autre', reference: null},
+  ];
+  loadingStatus$: Observable<LoadingStatusEnum>;
+
+
+  constructor() {
+    this.loadingStatus$ = this.loadingService.loadingStatusSub.asObservable();
+  }
+
+  ngOnInit(): void {
+    this.getUserSessionData();
+    this.loadSuppliers().then(value => {
+      this.suppliers = value;
+    });
+    this.subscription.push(this.supplierValueChange$.subscribe());
+
+    this.producerSubmissionData = this.route.snapshot.data["submissionData"];
+    if (this.producerSubmissionData) {
+      this.populateForm(this.producerSubmissionData);
+      this.approveSubmissionData = this.createApproveSubmissionData();
+    } else {
+      this.router.navigate(['/']);
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.forEach(subscription => subscription.unsubscribe());
+  }
+
+  async onCancel() {
+    await this.router.navigate(['/submissions']);
+  }
+
+  async onApproveRequest() {
+    if (this.approveSubmissionData) {
+      this.approveSubmissionData.approval = this.createApprovalData();
+      await this.saveSubmissionApproveData(this.approveSubmissionData);
+    }
+  }
+
+  async onRefuseRequest() {
+    openSubmissionRejectModal(this.dialog)
+      .subscribe(async (value) => {
+        if (value) {
+          if (this.approveSubmissionData) {
+            this.approveSubmissionData.reason = value;
+            this.approveSubmissionData.approval = null;
+            await this.saveSubmissionApproveData(this.approveSubmissionData);
+
+          }
+        }
+      });
+  }
+
+  get producerName() {
+    return this.form.controls.producerName;
+  }
+
+  get producerCin() {
+    return this.form.controls.producerCin;
+  }
+
+  get producerContact() {
+    return this.form.controls.producerContact;
+  }
+
+  get producerAddress() {
+    return this.form.controls.producerAddress;
+  }
+
+  get crops() {
+    return this.form.controls["crops"] as FormArray<FormGroup>;
+  }
+
+  get fertilizers() {
+    return this.form.controls["fertilizers"] as FormArray<FormGroup>;
+  }
+
+  get paymentAmount() {
+    return this.form.controls.paymentAmount;
+  }
+
+  get paymentMethods() {
+    return this.form.controls["paymentMethods"] as FormArray<FormGroup>;
+  }
+
+  get supplier() {
+    return this.form.controls.supplier;
+  }
+
+  get supplierName() {
+    return this.form.controls.supplierName;
+  }
+
+  get supplierContact() {
+    return this.form.controls.supplierContact;
+  }
+
+  get supplierAddress() {
+    return this.form.controls.supplierAddress;
+  }
+
+  supplierValueChange$ = this.supplier.valueChanges.pipe(
+    tap((newValue) => {
+      if (newValue) {
+        const selectedUser = this.suppliers.find((sup) => sup.userId === newValue);
+        if (selectedUser) {
+          this.selectedSupplier = selectedUser;
+          this.supplierName.setValue(this.getNames(selectedUser));
+          this.supplierContact.setValue(this.getContact(selectedUser));
+          this.supplierAddress.setValue(this.getAddress(selectedUser));
+        }
+      }
+    })
+  );
+
+  private getUserSessionData() {
+    const json = localStorage.getItem(USER_STORAGE_KEY);
+    if (json) {
+      const sessionModel = JSON.parse(json) as SessionModel;
+      this.processedBy = sessionModel.userId;
+    }
+  }
+
+  private createForm() {
+    return this.formBuilder.group({
+      producerName: this.formBuilder.control<string | null>({value: null, disabled: true}),
+      producerCin: this.formBuilder.control<string | null>({value: null, disabled: true}),
+      producerContact: this.formBuilder.control<string | null>({value: null, disabled: true}),
+      producerAddress: this.formBuilder.control<string | null>({value: null, disabled: true}),
+      crops: this.formBuilder.array([] as FormGroup[]),
+      fertilizers: this.formBuilder.array([] as FormGroup[]),
+      paymentAmount: this.formBuilder.control<number | null>(null),
+      paymentMethods: this.formBuilder.array([] as FormGroup[]),
+      supplier: this.formBuilder.control<string | null>(null),
+      supplierName: this.formBuilder.control<string | null>(null),
+      supplierContact: this.formBuilder.control<string | null>(null),
+      supplierAddress: this.formBuilder.control<string | null>(null),
+    });
+  }
+
+  private async loadSuppliers() {
+    this.loadingService.initLoadingCount();
+    try {
+      const suppliersData = await this.submissionService.retrieveAllSuppliersForSubmissionPage();
+      this.loadingService.decrementLoadingCount();
+      return suppliersData;
+    } catch (error) {
+      this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
+      this.errorHandler.handle(error);
+      return [];
+    }
+  }
+
+  private populateForm(data: SubmissionModel) {
+    this.setProducerInfo(data.producer);
+    this.setClaimedFields(data);
+    this.setFertilizers(data);
+    this.setPaymentMethods();
+  }
+
+  private setProducerInfo(producer: UserModel) {
+    this.producerCin.setValue(producer.cni)
+    this.producerName.setValue(this.getNames(producer));
+    this.producerContact.setValue(this.getContact(producer));
+    this.producerAddress.setValue(this.getAddress(producer));
+  }
+
+  private setClaimedFields(data: SubmissionModel) {
+    const cropsData = data.grantRequest.requestData?.claimedFields ?? [];
+    cropsData.forEach(crop => this.crops.push(this.createClaimedFieldForm(crop)));
+  }
+
+  private setFertilizers(data: SubmissionModel) {
+    const fertilizersData = data.grantRequest.requestData?.claimedFertilizers ?? [];
+    fertilizersData.forEach(fertilizer => this.fertilizers.push(this.createFertilizerForm(fertilizer)));
+  }
+
+  private setPaymentMethods() {
+    this.paymentMethodsData.forEach(paymentMethod => this.paymentMethods.push(this.createPaymentMethodForm(paymentMethod)));
+  }
+
+  private createClaimedFieldForm(crop: ClaimedFieldModel) {
+    return this.formBuilder.group({
+      cropType: this.formBuilder.control({value: crop.cropType, disabled: true}),
+      area: this.formBuilder.control({value: crop.area, disabled: true})
+    });
+  }
+
+  private createFertilizerForm(fertilizer: ClaimedFertilizerModel) {
+    return this.formBuilder.group({
+      fertilizerType: this.formBuilder.control({value: fertilizer.fertilizerType, disabled: true}),
+      requestedQuantity: this.formBuilder.control({value: fertilizer.requestedQuantity, disabled: true}),
+      suggestedQuantity: this.formBuilder.control({value: fertilizer.suggestedQuantity, disabled: true}),
+      approvedQuantity: [fertilizer.suggestedQuantity],
+    });
+  }
+
+  private createPaymentMethodForm(payment: PaymentMethodModel) {
+    return this.formBuilder.group({
+      paymentMethod: this.formBuilder.control({value: payment.method, disabled: true}),
+      reference: [payment.reference],
+    });
+  }
+
+  getNames(user: UserModel) {
+    let names = user.firstName;
+    if (user.middleName != null) {
+      names = names + ' ' + user.middleName + ' ' + user.lastName;
+    } else {
+      names = names + ' ' + user.lastName + ' ' + user.lastName;
+    }
+    return names;
+  }
+
+  private getContact(user: UserModel) {
+    if (user.contact != null) {
+      return user.contact.mainMobilePhone;
+    }
+    return "";
+  }
+
+  private getAddress(user: UserModel) {
+    if (user.address != null) {
+      let addressData = user.address;
+      let address = '';
+      if (addressData.region != null) {
+        address = addressData.region + ', ';
+      }
+      if (addressData.department != null) {
+        address = address + addressData.department + ', ';
+      }
+      if (addressData.city != null) {
+        address = address + addressData.city + ', ';
+      }
+      if (addressData.streetDistrict != null) {
+        address = address + addressData.streetDistrict;
+      }
+      return address;
+    }
+    return ""
+  }
+
+  private createPickupData() {
+    if (this.selectedSupplier != null) {
+      return new PickupModel(this.getNames(this.selectedSupplier), this.selectedSupplier.address)
+    }
+    return new PickupModel()
+  }
+
+  private createPaymentMethodData() {
+    const paymentsInfo: PaymentMethodModel[] = [];
+    let index = 0;
+    this.paymentMethods.value.forEach(value => {
+      if (value) {
+        const method = new PaymentMethodModel(this.paymentMethodsData[index].id, this.paymentMethodsData[index].method, value.reference);
+        paymentsInfo.push(method);
+      }
+      index++;
+    });
+    return paymentsInfo;
+  }
+
+  private createApprovedFertilizers() {
+    const claimedFertilizers = this.producerSubmissionData?.grantRequest.requestData?.claimedFertilizers ?? [];
+    const approveFertilizers: GrantedFertilizerModel[] = [];
+    let index = 0;
+    this.fertilizers.value.forEach(value => {
+      if (value) {
+        const fertilizer = new GrantedFertilizerModel(claimedFertilizers[index].fertilizerType, value.approvedQuantity);
+        approveFertilizers.push(fertilizer);
+      }
+    });
+    return approveFertilizers;
+  }
+
+  private createApprovalData() {
+   return  new ApprovalDataModel(this.createApprovedFertilizers(), null, this.paymentAmount.value, this.createPaymentMethodData(), this.createPickupData());
+  }
+
+  private createApproveSubmissionData() {
+    const data = new ApproveSubmissionModel();
+    if (this.producerSubmissionData != null) {
+      data.processedBy = this.processedBy;
+      data.grantRequestId = this.producerSubmissionData.grantRequest.id;
+      data.producerId = this.producerSubmissionData.producer.userId;
+      data.producerFullName = this.getNames(this.producerSubmissionData.producer);
+      data.producerCin = this.producerSubmissionData.producer.cni;
+    }
+    return data;
+  }
+  private async saveSubmissionApproveData(data: ApproveSubmissionModel) {
+    try {
+      this.loadingService.initLoadingCount();
+      await this.submissionService.saveSubmissionResponse(data);
+      this.loadingService.decrementLoadingCount();
+      this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
+      await this.router.navigate(['/submissions']);
+    } catch (error: any) {
+      if (error.error?.errorCode) {
+        this.loadingService.decrementLoadingCount();
+        this.errors.push(new IFormGlobalError(this._prefix + error.error.errorCode));
+      } else {
+        this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
+        this.errorHandler.handle(error);
+      }
+    }
+  }
+}
+
+

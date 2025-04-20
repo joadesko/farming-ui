@@ -170,7 +170,61 @@
       "page": {
         "title" : "submission",
         "campaign": "Campagnes",
-        "status": "État de la soumission"
+        "status": "État de la soumission",
+        "table": {
+          "column": {
+            "date": "Date de la demande",
+            "producer": "Producteur",
+            "contact": "Contact",
+            "filedArea": "Superficie totale"
+          }
+        }
+      }
+    },
+    "analyzeSubmission" : {
+      "page": {
+        "title": "Analyser la demande"
+      },
+      "form": {
+        "producer": "Producteur",
+        "name": "Nom et Prénom(s)",
+        "cin": "Numéro de la carte d'identité",
+        "contact": "Contact",
+        "address": "Adresse",
+        "crops": "Cultures",
+        "fertilizers": "Engrais",
+        "amount": "Montant à payer",
+        "paymentMethod": "Méthode de paiement",
+        "button": {
+          "cancel": "Annuler",
+          "approve": "Approuver",
+          "refuse": "Refuser"
+        },
+        "supplier": {
+          "title": "Lieu de ramassage",
+          "label": {
+            "provider": "Fournisseur",
+            "names": "Nom et Prénom(s)",
+            "contact": "Contact",
+            "address": "Adresse"
+          }
+        }
+      },
+      "refuse": {
+        "form": {
+          "errors": {
+            "required": "Ce champ est obligatoire.",
+            "REQ00001": "Cette demande a été déjà traitée."
+          },
+          "title": "Refus de la demande",
+          "label": {
+            "reason" : "raison du refus"
+          },
+          "button": {
+            "cancel": "Annuler",
+            "validate": "Valider"
+          }
+        }
       }
     }
   }

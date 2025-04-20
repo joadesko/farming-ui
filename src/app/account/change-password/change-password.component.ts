@@ -61,7 +61,6 @@ type changePassword = {
 })
 export class ChangePasswordComponent {
   private formBuilder = inject(FormBuilder);
-  private router = inject(Router);
   private loadingService = inject(LoadingService);
   private errorHandler = inject(ErrorHandlerService);
   private _prefix: string = "app.account.changePassword.form.errors.";

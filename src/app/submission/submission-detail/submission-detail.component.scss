@@ -1,0 +1,58 @@
+.submission-detail-container{
+  mat-card {
+    mat-divider{
+      margin-bottom: 1rem;
+    }
+    mat-card-content {
+      .submission-detail-form {
+        form {
+          display: flex;
+          flex-direction: row;
+          .left-container {
+            .producer-container {
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              mat-form-field {
+
+              }
+            }
+            .claimed-fields-container{
+              .crop-container{
+                display: flex;
+                justify-content: space-between;
+              }
+            }
+          }
+          .separator {
+            flex: 0.1;
+          }
+          .right-container{
+            .request-fertilizer-container {
+              .payment-container {
+                .payment-method-container{
+                  .amount-container{
+
+                  }
+                  .method-container{
+
+                  }
+                }
+              }
+
+            }
+
+          }
+        }
+      }
+    }
+    mat-card-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      :first-child, .approve-button {
+        margin-right: 2rem;
+      }
+    }
+  }
+}
