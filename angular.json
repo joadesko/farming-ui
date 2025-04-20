@@ -17,6 +17,9 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
+            "allowedCommonJsDependencies": [
+              "reflect-metadata"
+            ],
             "outputPath": "dist/adi-farming-app",
             "index": "src/index.html",
             "browser": "src/main.ts",
@@ -72,7 +75,7 @@
               "buildTarget": "adi-farming-app:build:production"
             },
             "development": {
-              "buildTarget": "adi-farming-app:build:development",
+              "buildTarget": "adi-farming-app:build:development"
             }
           },
           "defaultConfiguration": "development"
