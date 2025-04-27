@@ -57,7 +57,11 @@
                 </mat-form-field>
                 <mat-form-field>
                   <mat-label>{{'app.user.form.label.cni'| translate }}</mat-label>
-                  <input matInput formControlName="cni"/>
+                  <input matInput
+                         mask="0-AAA-AAAA-AAAAA"
+                         [dropSpecialCharacters]="false"
+                         formControlName="cni"
+                  (input)="onInputUppercase()"/>
                   <mat-error>
                     @for (error of getErrors(cni); track error){
                       <div>{{error | translate}}</div>

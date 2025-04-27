@@ -14,6 +14,7 @@ import {MatError, MatFormField, MatLabel, MatPrefix} from '@angular/material/for
 import {MatInput} from '@angular/material/input';
 import {CountryService} from '../shared/services/country/country.service';
 import {Contact} from '../models/contact.model';
+import {NgxMaskDirective, provideNgxMask} from 'ngx-mask'
 
 @Component({
   selector: 'app-contact',
@@ -25,11 +26,13 @@ import {Contact} from '../models/contact.model';
     ReactiveFormsModule,
     MatError,
     MatPrefix,
-    TranslateModule
+    TranslateModule,
+    NgxMaskDirective
   ],
   templateUrl: './contact.component.html',
   standalone: true,
-  styleUrl: './contact.component.scss'
+  styleUrl: './contact.component.scss',
+  providers: [provideNgxMask()]
 })
 export class ContactComponent implements OnInit{
   private formBuilder = inject(FormBuilder);

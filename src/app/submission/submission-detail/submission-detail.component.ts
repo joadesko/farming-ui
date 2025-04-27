@@ -1,8 +1,8 @@
-import {Component, inject, OnDestroy, OnInit} from '@angular/core';
+import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
 import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {TranslateModule} from '@ngx-translate/core';
 import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
-import {MatFormField, MatLabel} from '@angular/material/form-field';
+import {MatFormFieldModule, MatLabel} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 import {ActivatedRoute, Router} from '@angular/router';
 import {USER_STORAGE_KEY} from '../../models/account/login.model';
@@ -20,15 +20,17 @@ import {MatDialog} from '@angular/material/dialog';
 import {NotificationService} from '../../shared/services/notification/notification.service';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
 import {LoadingService} from '../../shared/services/loading/loading.service';
-import {Observable, Subscription, tap} from 'rxjs';
+import {map, Observable, of, startWith, Subscription, tap} from 'rxjs';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
-import {MatOption, MatSelect} from '@angular/material/select';
+import {MatOption} from '@angular/material/select';
 import {PickupModel} from '../../models/submission/pickup.model';
 import {GrantedFertilizerModel} from '../../models/submission/granted-fertilizer.model';
 import {ApprovalDataModel} from '../../models/submission/approval-data.model';
 import {ApproveSubmissionModel} from '../../models/submission/approve-submission.model';
 import {NotificationEnum} from '../../shared/enum/notification.enum';
 import {IFormGlobalError} from '../../shared/form-global-errors/form-global-errors.component';
+import {MatAutocompleteModule} from '@angular/material/autocomplete';
+import {AsyncPipe} from '@angular/common';
 
 @Component({
   selector: 'app-submission-detail',
@@ -39,21 +41,22 @@ import {IFormGlobalError} from '../../shared/form-global-errors/form-global-erro
     MatCardContent,
     TranslateModule,
     ReactiveFormsModule,
-    MatFormField,
+    MatFormFieldModule,
     MatInput,
     MatLabel,
     MatDivider,
     MatButton,
     MatCardActions,
     MatOption,
-    MatSelect
+    MatAutocompleteModule,
+    AsyncPipe
   ],
   templateUrl: './submission-detail.component.html',
   standalone: true,
   styleUrl: './submission-detail.component.scss',
   providers: [LoadingService]
 })
-export class SubmissionDetailComponent implements OnInit, OnDestroy {
+export class SubmissionDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private formBuilder = inject(FormBuilder);
@@ -65,8 +68,10 @@ export class SubmissionDetailComponent implements OnInit, OnDestroy {
   private loadingService = inject(LoadingService);
   private errorHandler = inject(ErrorHandlerService);
   suppliers: UserModel[] = [];
+  filteredSuppliers!: Observable<UserModel[]>;
   selectedSupplier: UserModel | null = null;
-  private subscription: Subscription[] = [];
+  @ViewChild('input') input!: ElementRef<HTMLInputElement>;
+
   private approveSubmissionData: ApproveSubmissionModel | null = null;
   private  _prefix: string = "app.analyzeSubmission.refuse.form.errors.";
   errors: IFormGlobalError[] = [];
@@ -90,8 +95,14 @@ export class SubmissionDetailComponent implements OnInit, OnDestroy {
     this.getUserSessionData();
     this.loadSuppliers().then(value => {
       this.suppliers = value;
+      this.filteredSuppliers = this.supplier.valueChanges.pipe(
+        startWith(''),
+        map(value => {
+          const name = typeof value === 'string' ? value : this.getNames(value);
+          return name ? this._filter(name as string) : this.suppliers.slice();
+        }),
+      );
     });
-    this.subscription.push(this.supplierValueChange$.subscribe());
 
     this.producerSubmissionData = this.route.snapshot.data["submissionData"];
     if (this.producerSubmissionData) {
@@ -102,10 +113,11 @@ export class SubmissionDetailComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy(): void {
-    this.subscription.forEach(subscription => subscription.unsubscribe());
+  filter(): void {
+    const filterValue = this.input.nativeElement.value.toLowerCase();
+    this.filteredSuppliers = of(this.suppliers).pipe(
+      map(suppliers => suppliers.filter(user => this.getNames(user)?.toLowerCase().includes(filterValue))));
   }
-
   async onCancel() {
     await this.router.navigate(['/submissions']);
   }
@@ -167,9 +179,6 @@ export class SubmissionDetailComponent implements OnInit, OnDestroy {
     return this.form.controls.supplier;
   }
 
-  get supplierName() {
-    return this.form.controls.supplierName;
-  }
 
   get supplierContact() {
     return this.form.controls.supplierContact;
@@ -179,19 +188,22 @@ export class SubmissionDetailComponent implements OnInit, OnDestroy {
     return this.form.controls.supplierAddress;
   }
 
-  supplierValueChange$ = this.supplier.valueChanges.pipe(
-    tap((newValue) => {
-      if (newValue) {
-        const selectedUser = this.suppliers.find((sup) => sup.userId === newValue);
-        if (selectedUser) {
-          this.selectedSupplier = selectedUser;
-          this.supplierName.setValue(this.getNames(selectedUser));
-          this.supplierContact.setValue(this.getContact(selectedUser));
-          this.supplierAddress.setValue(this.getAddress(selectedUser));
-        }
-      }
-    })
-  );
+  displayFn = (selectedUser: UserModel): string  => {
+    if (selectedUser) {
+      this.selectedSupplier = selectedUser;
+      this.supplierContact.setValue(this.getContact(selectedUser));
+      this.supplierAddress.setValue(this.getAddress(selectedUser));
+      return <string>this.getNames(selectedUser);
+    }
+    return '';
+
+  }
+
+  private _filter(value: string): UserModel[] {
+    const filterValue = value.toLowerCase();
+    return this.suppliers.filter(option =>
+      this.getNames(option)?.toLowerCase().includes(filterValue));
+  }
 
   private getUserSessionData() {
     const json = localStorage.getItem(USER_STORAGE_KEY);
@@ -211,8 +223,7 @@ export class SubmissionDetailComponent implements OnInit, OnDestroy {
       fertilizers: this.formBuilder.array([] as FormGroup[]),
       paymentAmount: this.formBuilder.control<number | null>(null),
       paymentMethods: this.formBuilder.array([] as FormGroup[]),
-      supplier: this.formBuilder.control<string | null>(null),
-      supplierName: this.formBuilder.control<string | null>(null),
+      supplier: this.formBuilder.control<string | UserModel | null>(null),
       supplierContact: this.formBuilder.control<string | null>(null),
       supplierAddress: this.formBuilder.control<string | null>(null),
     });
@@ -282,14 +293,17 @@ export class SubmissionDetailComponent implements OnInit, OnDestroy {
     });
   }
 
-  getNames(user: UserModel) {
-    let names = user.firstName;
-    if (user.middleName != null) {
-      names = names + ' ' + user.middleName + ' ' + user.lastName;
-    } else {
-      names = names + ' ' + user.lastName + ' ' + user.lastName;
+  getNames(user: UserModel | null = null) {
+    if (user) {
+      let names = user.firstName;
+      if (user.middleName != null) {
+        names = names + ' ' + user.middleName + ' ' + user.lastName;
+      } else {
+        names = names + ' ' + user.lastName + ' ' + user.lastName;
+      }
+      return names;
     }
-    return names;
+    return null;
   }
 
   private getContact(user: UserModel) {

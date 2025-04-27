@@ -26,6 +26,7 @@
     "@ngx-translate/http-loader": "^16.0.1",
     "class-transformer": "^0.5.1",
     "date-fns": "^4.1.0",
+    "ngx-mask": "^19.0.6",
     "ngx-translate-multi-http-loader": "^19.0.2",
     "prettier": "^3.5.3",
     "reflect-metadata": "^0.2.2",

@@ -34,6 +34,7 @@ import {TranslateModule} from '@ngx-translate/core';
 import {NotificationService} from '../../../shared/services/notification/notification.service';
 import {NotificationEnum} from '../../../shared/enum/notification.enum';
 import {CountryEnum} from '../../../models/country/country.enum';
+import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
 
 @Component({
   selector: 'app-agent-detail',
@@ -56,12 +57,13 @@ import {CountryEnum} from '../../../models/country/country.enum';
     MatButton,
     LoadingContainerComponent,
     FormGlobalErrorsComponent,
-    TranslateModule
+    TranslateModule,
+    NgxMaskDirective
   ],
   templateUrl: './agent-detail.component.html',
   standalone: true,
   styleUrl: './agent-detail.component.scss',
-  providers: [LoadingService]
+  providers: [LoadingService, provideNgxMask()]
 })
 export class AgentDetailComponent implements OnInit {
   protected formBuilder = inject(FormBuilder);
@@ -156,7 +158,12 @@ export class AgentDetailComponent implements OnInit {
       this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
     }
   }
-
+  onInputUppercase() {
+    const value = this.cni.value;
+    if (value) {
+      this.cni.setValue(value.toUpperCase(), { emitEvent: false });
+    }
+  }
   getErrors(control: AbstractControl): string[] {
     if (this.isNotValid(control) && control.errors) {
       return Object.keys(control.errors as Object).map((key:string) => this._prefix + key);

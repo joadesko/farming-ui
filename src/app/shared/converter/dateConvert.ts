@@ -9,7 +9,6 @@ export const parseISODateFn = ({value} : any): Date | null => {
 };
 
 export const formatToUTCDateFn = ({value}: any) : string | null => {
-  console.log("date ->"+value)
   if (!value) {
     return null;
   }
@@ -21,7 +20,6 @@ export const formatToLocalDateFn = ({value} : any): string => {
 }
 
 export const formatToStartOfDayFn = ({value} : any) : string => {
-  console.log("date ->"+value)
   return isValid(value) ? formatISO(Date.UTC(value.getFullYear(), value.getMonth(), value.getDay(), 0, 0, 0, 0)) : value;
 }
  export const formatToEndOfDayFn = ({value}: any): string => {

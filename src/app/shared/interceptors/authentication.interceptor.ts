@@ -22,7 +22,7 @@ export const authenticationInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((error) => {
       if (error instanceof HttpErrorResponse && error.status === 401) {
-        accountService.logout().then(() => console.log("Session logged out"));
+        accountService.logout();
       }
       return throwError(() => error);
     })

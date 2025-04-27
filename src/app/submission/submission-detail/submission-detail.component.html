@@ -102,18 +102,21 @@
               <div class="search-supplier-container">
                 <mat-form-field appearance="fill">
                   <mat-label>{{'app.analyzeSubmission.form.supplier.label.provider' | translate}}</mat-label>
-                  <mat-select formControlName="supplier">
-                    @for (sup of suppliers; track sup) {
-                      <mat-option [value]="sup.userId">{{getNames(sup)}}</mat-option>
+                  <input #input
+                    type="text"
+                         matInput
+                         formControlName="supplier"
+                         [matAutocomplete]="autoSupplier"
+                         (input)="filter()"
+                         (focus)="filter()">
+                  <mat-autocomplete requireSelection #autoSupplier="matAutocomplete" [displayWith]="displayFn">
+                    @for (sup of filteredSuppliers | async; track sup) {
+                      <mat-option [value]="sup">{{getNames(sup)}}</mat-option>
                     }
-                  </mat-select>
+                  </mat-autocomplete>
                 </mat-form-field>
               </div>
               <div class="supplier-input-container">
-                <mat-form-field appearance="fill">
-                  <mat-label>{{'app.analyzeSubmission.form.supplier.label.names' | translate}}</mat-label>
-                  <input matInput formControlName="supplierName"/>
-                </mat-form-field>
                 <mat-form-field appearance="fill">
                   <mat-label>{{'app.analyzeSubmission.form.supplier.label.contact' | translate}}</mat-label>
                   <input matInput formControlName="supplierContact"/>

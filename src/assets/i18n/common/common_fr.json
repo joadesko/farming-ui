@@ -11,8 +11,9 @@
       "empty": "Aucune donnée trouvée."
     },
     "error": {
-      "technicalError": "Une erreur technique s'est produite. Veuillez réessayez plus tard.",
-      "componentError": "Ce contenu est présentement non disponible, Veuillez réessayez plus tard.",
+      "technicalError": "Une erreur technique s'est produite. Veuillez réessayer plus tard.",
+      "sessionExpiredError": "Votre session a pris fin. Veuillez vous reconnecter pour continuer.",
+      "componentError": "Ce contenu est présentement non disponible, Veuillez réessayer plus tard.",
       "invalidForm": "Le formulaire est invalide. Veuillez corriger les champs en erreur."
     }
   }
