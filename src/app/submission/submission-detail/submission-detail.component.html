@@ -16,11 +16,19 @@
               </mat-form-field>
               <mat-form-field appearance="fill">
                 <mat-label>{{'app.analyzeSubmission.form.cin' | translate}}</mat-label>
-                <input matInput formControlName="producerCin"/>
+                <input matInput
+                       mask="0-AAA-AAAA-AAAAA"
+                       [dropSpecialCharacters]="false"
+                       formControlName="producerCin"/>
               </mat-form-field>
               <mat-form-field appearance="fill">
                 <mat-label>{{'app.analyzeSubmission.form.contact' | translate}}</mat-label>
-                <input matInput formControlName="producerContact"/>
+                <input type="tel"
+                       matInput
+                       mask="00-000-00-00"
+                       prefix="(+221) "
+                       [dropSpecialCharacters]="false"
+                       formControlName="producerContact"/>
               </mat-form-field>
               <mat-form-field appearance="fill">
                 <mat-label>{{'app.analyzeSubmission.form.address' | translate}}</mat-label>
@@ -34,7 +42,7 @@
                   <div class="crop-container" [formGroup]="crop">
                     <mat-form-field appearance="fill">
                       <input matInput
-                             formControlName="cropType">
+                             formControlName="cropName">
                     </mat-form-field>
                     <mat-form-field appearance="fill">
                       <input matInput
@@ -54,7 +62,7 @@
                   <div class="fertilizer-container" [formGroup]="fertilizer">
                     <mat-form-field appearance="fill">
                       <input matInput
-                             formControlName="fertilizerType">
+                             formControlName="fertilizerName">
                     </mat-form-field>
                     <mat-form-field appearance="fill">
                       <input matInput
@@ -67,6 +75,10 @@
                     <mat-form-field appearance="fill">
                       <input matInput
                              formControlName="approvedQuantity">
+                    </mat-form-field>
+                    <mat-form-field appearance="fill">
+                      <input matInput
+                             formControlName="fertilizerUnit">
                     </mat-form-field>
                   </div>
                 }
@@ -89,8 +101,12 @@
                                formControlName="paymentMethod">
                       </mat-form-field>
                       <mat-form-field appearance="fill">
-                        <input matInput
-                               formControlName="reference">
+                        <input type="tel"
+                               matInput
+                               mask="00-000-00-00"
+                               prefix="(+221) "
+                               [dropSpecialCharacters]="false"
+                               formControlName="reference"/>
                       </mat-form-field>
                     </div>
                   }
@@ -119,7 +135,12 @@
               <div class="supplier-input-container">
                 <mat-form-field appearance="fill">
                   <mat-label>{{'app.analyzeSubmission.form.supplier.label.contact' | translate}}</mat-label>
-                  <input matInput formControlName="supplierContact"/>
+                  <input type="tel"
+                         matInput
+                         mask="00-000-00-00"
+                         prefix="(+221) "
+                         [dropSpecialCharacters]="false"
+                         formControlName="supplierContact"/>
                 </mat-form-field>
                 <mat-form-field appearance="fill">
                   <mat-label>{{'app.analyzeSubmission.form.supplier.label.address' | translate}}</mat-label>

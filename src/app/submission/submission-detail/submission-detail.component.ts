@@ -20,7 +20,7 @@ import {MatDialog} from '@angular/material/dialog';
 import {NotificationService} from '../../shared/services/notification/notification.service';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
 import {LoadingService} from '../../shared/services/loading/loading.service';
-import {map, Observable, of, startWith, Subscription, tap} from 'rxjs';
+import {map, Observable, of, startWith} from 'rxjs';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
 import {MatOption} from '@angular/material/select';
 import {PickupModel} from '../../models/submission/pickup.model';
@@ -31,30 +31,34 @@ import {NotificationEnum} from '../../shared/enum/notification.enum';
 import {IFormGlobalError} from '../../shared/form-global-errors/form-global-errors.component';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import {AsyncPipe} from '@angular/common';
+import {NgxMaskDirective, provideNgxMask} from "ngx-mask";
+import {CropModel} from '../../models/submission/crop.model';
+import {FertilizerModel} from '../../models/submission/fertilizer.model';
 
 @Component({
   selector: 'app-submission-detail',
-  imports: [
-    MatCardHeader,
-    MatCardTitle,
-    MatCard,
-    MatCardContent,
-    TranslateModule,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInput,
-    MatLabel,
-    MatDivider,
-    MatButton,
-    MatCardActions,
-    MatOption,
-    MatAutocompleteModule,
-    AsyncPipe
-  ],
+    imports: [
+        MatCardHeader,
+        MatCardTitle,
+        MatCard,
+        MatCardContent,
+        TranslateModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInput,
+        MatLabel,
+        MatDivider,
+        MatButton,
+        MatCardActions,
+        MatOption,
+        MatAutocompleteModule,
+        AsyncPipe,
+        NgxMaskDirective
+    ],
   templateUrl: './submission-detail.component.html',
   standalone: true,
   styleUrl: './submission-detail.component.scss',
-  providers: [LoadingService]
+  providers: [LoadingService, provideNgxMask()]
 })
 export class SubmissionDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
@@ -67,6 +71,9 @@ export class SubmissionDetailComponent implements OnInit {
   private notificationService = inject(NotificationService);
   private loadingService = inject(LoadingService);
   private errorHandler = inject(ErrorHandlerService);
+  private cropsData: CropModel[] = [];
+  private fertilizersData: FertilizerModel[] = [];
+
   suppliers: UserModel[] = [];
   filteredSuppliers!: Observable<UserModel[]>;
   selectedSupplier: UserModel | null = null;
@@ -93,8 +100,13 @@ export class SubmissionDetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.getUserSessionData();
-    this.loadSuppliers().then(value => {
-      this.suppliers = value;
+    this.producerSubmissionData = this.route.snapshot.data["submissionData"];
+    if (this.producerSubmissionData) {
+      this.cropsData = this.producerSubmissionData.crops;
+      this.fertilizersData = this.producerSubmissionData.fertilizers;
+      this.suppliers = this.producerSubmissionData.suppliers;
+      this.populateForm(this.producerSubmissionData);
+      this.approveSubmissionData = this.createApproveSubmissionData();
       this.filteredSuppliers = this.supplier.valueChanges.pipe(
         startWith(''),
         map(value => {
@@ -102,12 +114,6 @@ export class SubmissionDetailComponent implements OnInit {
           return name ? this._filter(name as string) : this.suppliers.slice();
         }),
       );
-    });
-
-    this.producerSubmissionData = this.route.snapshot.data["submissionData"];
-    if (this.producerSubmissionData) {
-      this.populateForm(this.producerSubmissionData);
-      this.approveSubmissionData = this.createApproveSubmissionData();
     } else {
       this.router.navigate(['/']);
     }
@@ -229,19 +235,6 @@ export class SubmissionDetailComponent implements OnInit {
     });
   }
 
-  private async loadSuppliers() {
-    this.loadingService.initLoadingCount();
-    try {
-      const suppliersData = await this.submissionService.retrieveAllSuppliersForSubmissionPage();
-      this.loadingService.decrementLoadingCount();
-      return suppliersData;
-    } catch (error) {
-      this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
-      this.errorHandler.handle(error);
-      return [];
-    }
-  }
-
   private populateForm(data: SubmissionModel) {
     this.setProducerInfo(data.producer);
     this.setClaimedFields(data);
@@ -273,6 +266,7 @@ export class SubmissionDetailComponent implements OnInit {
   private createClaimedFieldForm(crop: ClaimedFieldModel) {
     return this.formBuilder.group({
       cropType: this.formBuilder.control({value: crop.cropType, disabled: true}),
+      cropName: this.formBuilder.control({value: this.getCropName(crop.cropType), disabled: true}),
       area: this.formBuilder.control({value: crop.area, disabled: true})
     });
   }
@@ -280,9 +274,12 @@ export class SubmissionDetailComponent implements OnInit {
   private createFertilizerForm(fertilizer: ClaimedFertilizerModel) {
     return this.formBuilder.group({
       fertilizerType: this.formBuilder.control({value: fertilizer.fertilizerType, disabled: true}),
+      fertilizerName: this.formBuilder.control({value: this.getFertilizerName(fertilizer.fertilizerType), disabled: true}),
       requestedQuantity: this.formBuilder.control({value: fertilizer.requestedQuantity, disabled: true}),
       suggestedQuantity: this.formBuilder.control({value: fertilizer.suggestedQuantity, disabled: true}),
       approvedQuantity: [fertilizer.suggestedQuantity],
+      fertilizerUnit: this.formBuilder.control({value: this.getFertilizerUnit(fertilizer.fertilizerType), disabled: true}),
+
     });
   }
 
@@ -302,6 +299,27 @@ export class SubmissionDetailComponent implements OnInit {
         names = names + ' ' + user.lastName + ' ' + user.lastName;
       }
       return names;
+    }
+    return null;
+  }
+  getCropName(cropType: number) {
+    const crop =  this.cropsData.find(crop => crop.type === cropType);
+    if (crop) {
+      return crop.name;
+    }
+    return cropType;
+  }
+  getFertilizerName(fertilizerType: number) {
+    const fertilizer = this.fertilizersData.find(fertilizer => fertilizer.type === fertilizerType);
+    if (fertilizer) {
+      return fertilizer.name;
+    }
+    return fertilizerType;
+  }
+  getFertilizerUnit(fertilizerType: number) {
+    const fertilizer = this.fertilizersData.find(fertilizer => fertilizer.type === fertilizerType);
+    if (fertilizer) {
+      return fertilizer.unit;
     }
     return null;
   }

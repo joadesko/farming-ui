@@ -9,13 +9,21 @@
     <form [formGroup]="signUpForm">
       <mat-form-field class="sign-up-fields">
         <mat-label>{{'app.account.signUp.form.label.mainMobilePhone' | translate}}</mat-label>
-<!--        <span matTextPrefix>(+221) &nbsp;</span>-->
-        <input type="tel" matInput placeholder="80 835 17 34" formControlName="mainMobilePhone"/>
+        <input type="tel"
+               matInput
+               mask="00-000-00-00"
+               prefix="(+221) "
+               [dropSpecialCharacters]="false"
+               formControlName="mainMobilePhone"/>
         <mat-icon matSuffix>mode_edit</mat-icon>
       </mat-form-field>
       <mat-form-field class="sign-up-fields">
         <mat-label>{{'app.account.signUp.form.label.cni' | translate}}</mat-label>
-        <input matInput formControlName="cni"/>
+        <input matInput
+               mask="0-AAA-AAAA-AAAAA"
+               [dropSpecialCharacters]="false"
+               formControlName="cni"
+               (input)="onInputUppercase()"/>
       </mat-form-field>
       <mat-form-field class="sign-up-fields">
         <mat-label>{{'app.account.signUp.form.label.newPassword' | translate}}</mat-label>

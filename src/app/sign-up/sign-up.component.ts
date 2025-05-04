@@ -4,7 +4,7 @@ import {MatCard, MatCardContent, MatCardModule} from '@angular/material/card';
 import {MatFormField, MatFormFieldModule} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
-import {MatButton} from '@angular/material/button';
+import {MatButton, MatIconButton} from '@angular/material/button';
 import {triggerValidation} from '../shared/utils/formUtils';
 import {AccountService} from '../shared/services/account/account.service';
 import {SignUpModel} from '../models/account/sign-up.model';
@@ -16,6 +16,7 @@ import {LoadingService} from '../shared/services/loading/loading.service';
 import {Observable} from 'rxjs';
 import {LoadingStatusEnum} from '../shared/enum/loadingStatus.enum';
 import {ErrorHandlerService} from '../shared/services/errorHandler/errorHandler.service';
+import {NgxMaskDirective, provideNgxMask} from "ngx-mask";
 
 type SignUp = {
   mainMobilePhone: FormControl<string | null>;
@@ -36,12 +37,12 @@ type SignUp = {
     MatFormFieldModule,
     MatInputModule,
     MatButton,
-    TranslateModule, FormGlobalErrorsComponent, LoadingContainerComponent
+    TranslateModule, FormGlobalErrorsComponent, LoadingContainerComponent, NgxMaskDirective, MatIconButton
   ],
   templateUrl: './sign-up.component.html',
   standalone: true,
   styleUrl: './sign-up.component.scss',
-  providers: [LoadingService]
+  providers: [LoadingService, provideNgxMask()]
 })
 export class SignUpComponent {
   private formBuilder = inject(FormBuilder);
@@ -73,6 +74,12 @@ export class SignUpComponent {
   }
   get confirmPassword() {
     return this.signUpForm.controls.confirmPassword;
+  }
+  onInputUppercase() {
+    const value = this.cni.value;
+    if (value) {
+      this.cni.setValue(value.toUpperCase(), { emitEvent: false });
+    }
   }
 
  async signUp() {

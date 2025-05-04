@@ -9,7 +9,12 @@
     <form [formGroup]="loginForm">
       <mat-form-field class="login-fields">
         <mat-label>{{'app.account.login.form.label.username' | translate}}</mat-label>
-        <input type="email" matInput formControlName="username"/>
+        <input type="tel"
+               matInput
+               mask="00-000-00-00"
+               prefix="(+221) "
+               [dropSpecialCharacters]="false"
+               formControlName="username"/>
       </mat-form-field>
       <mat-form-field class="login-fields">
           <mat-label>{{'app.account.login.form.label.password' | translate}}</mat-label>

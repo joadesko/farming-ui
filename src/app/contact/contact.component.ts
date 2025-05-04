@@ -10,7 +10,7 @@ import {
 } from '@angular/forms';
 import {TranslateModule} from '@ngx-translate/core';
 
-import {MatError, MatFormField, MatLabel, MatPrefix} from '@angular/material/form-field';
+import {MatError, MatFormField, MatLabel} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 import {CountryService} from '../shared/services/country/country.service';
 import {Contact} from '../models/contact.model';
@@ -25,7 +25,6 @@ import {NgxMaskDirective, provideNgxMask} from 'ngx-mask'
     MatLabel,
     ReactiveFormsModule,
     MatError,
-    MatPrefix,
     TranslateModule,
     NgxMaskDirective
   ],

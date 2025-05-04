@@ -191,8 +191,8 @@
         "cin": "Numéro de la carte d'identité",
         "contact": "Contact",
         "address": "Adresse",
-        "crops": "Cultures",
-        "fertilizers": "Engrais",
+        "crops": "spéculations",
+        "fertilizers": "Intrants",
         "amount": "Montant à payer",
         "paymentMethod": "Méthode de paiement",
         "button": {

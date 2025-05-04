@@ -1,6 +1,5 @@
 import {Component, inject, signal} from '@angular/core';
 import {
-  AbstractControl,
   FormBuilder,
   FormControl,
   FormGroup,
@@ -12,7 +11,7 @@ import {MatCard, MatCardContent, MatCardModule} from '@angular/material/card';
 import {MatFormField, MatFormFieldModule} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
-import {MatButton} from '@angular/material/button';
+import {MatButton, MatIconButton} from '@angular/material/button';
 import {LoginModel} from '../models/account/login.model';
 import {AccountService} from '../shared/services/account/account.service';
 import {Router} from '@angular/router';
@@ -24,6 +23,7 @@ import {LoadingStatusEnum} from '../shared/enum/loadingStatus.enum';
 import {LoadingService} from '../shared/services/loading/loading.service';
 import {triggerValidation} from '../shared/utils/formUtils';
 import {ErrorHandlerService} from '../shared/services/errorHandler/errorHandler.service';
+import {NgxMaskDirective, provideNgxMask} from "ngx-mask";
 
 
 type Login = {
@@ -46,12 +46,14 @@ type Login = {
     MatButton,
     TranslateModule,
     FormGlobalErrorsComponent,
-    LoadingContainerComponent
+    LoadingContainerComponent,
+    NgxMaskDirective,
+    MatIconButton
   ],
   templateUrl: './login.component.html',
   standalone: true,
   styleUrl: './login.component.scss',
-  providers: [LoadingService]
+  providers: [LoadingService, provideNgxMask()]
 })
 export class LoginComponent {
   private formBuilder = inject(FormBuilder);
