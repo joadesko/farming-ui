@@ -278,8 +278,6 @@ export class SubmissionDetailComponent implements OnInit {
       requestedQuantity: this.formBuilder.control({value: fertilizer.requestedQuantity, disabled: true}),
       suggestedQuantity: this.formBuilder.control({value: fertilizer.suggestedQuantity, disabled: true}),
       approvedQuantity: [fertilizer.suggestedQuantity],
-      fertilizerUnit: this.formBuilder.control({value: this.getFertilizerUnit(fertilizer.fertilizerType), disabled: true}),
-
     });
   }
 
@@ -312,17 +310,17 @@ export class SubmissionDetailComponent implements OnInit {
   getFertilizerName(fertilizerType: number) {
     const fertilizer = this.fertilizersData.find(fertilizer => fertilizer.type === fertilizerType);
     if (fertilizer) {
-      return fertilizer.name;
+      return fertilizer.name + ' (' + fertilizer.unit + ')';
     }
     return fertilizerType;
   }
-  getFertilizerUnit(fertilizerType: number) {
-    const fertilizer = this.fertilizersData.find(fertilizer => fertilizer.type === fertilizerType);
-    if (fertilizer) {
-      return fertilizer.unit;
-    }
-    return null;
-  }
+  // getFertilizerUnit(fertilizerType: number) {
+  //   const fertilizer = this.fertilizersData.find(fertilizer => fertilizer.type === fertilizerType);
+  //   if (fertilizer) {
+  //     return fertilizer.unit;
+  //   }
+  //   return null;
+  // }
 
   private getContact(user: UserModel) {
     if (user.contact != null) {
