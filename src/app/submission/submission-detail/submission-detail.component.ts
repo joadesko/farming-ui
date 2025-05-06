@@ -1,7 +1,7 @@
 import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
 import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {TranslateModule} from '@ngx-translate/core';
-import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatFormFieldModule, MatLabel} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -28,33 +28,42 @@ import {GrantedFertilizerModel} from '../../models/submission/granted-fertilizer
 import {ApprovalDataModel} from '../../models/submission/approval-data.model';
 import {ApproveSubmissionModel} from '../../models/submission/approve-submission.model';
 import {NotificationEnum} from '../../shared/enum/notification.enum';
-import {IFormGlobalError} from '../../shared/form-global-errors/form-global-errors.component';
+import {
+  FormGlobalErrorsComponent,
+  IFormGlobalError
+} from '../../shared/form-global-errors/form-global-errors.component';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import {AsyncPipe} from '@angular/common';
 import {NgxMaskDirective, provideNgxMask} from "ngx-mask";
 import {CropModel} from '../../models/submission/crop.model';
 import {FertilizerModel} from '../../models/submission/fertilizer.model';
+import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
+import {CdkTextareaAutosize} from '@angular/cdk/text-field';
+import {triggerValidation} from '../../shared/utils/formUtils';
 
 @Component({
   selector: 'app-submission-detail',
-    imports: [
-        MatCardHeader,
-        MatCardTitle,
-        MatCard,
-        MatCardContent,
-        TranslateModule,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatInput,
-        MatLabel,
-        MatDivider,
-        MatButton,
-        MatCardActions,
-        MatOption,
-        MatAutocompleteModule,
-        AsyncPipe,
-        NgxMaskDirective
-    ],
+  imports: [
+    MatCardHeader,
+    MatCardTitle,
+    MatCard,
+    MatCardContent,
+    TranslateModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInput,
+    MatLabel,
+    MatDivider,
+    MatButton,
+    MatCardActions,
+    MatOption,
+    MatAutocompleteModule,
+    AsyncPipe,
+    NgxMaskDirective,
+    FormGlobalErrorsComponent,
+    LoadingContainerComponent,
+    CdkTextareaAutosize
+  ],
   templateUrl: './submission-detail.component.html',
   standalone: true,
   styleUrl: './submission-detail.component.scss',
@@ -75,6 +84,11 @@ export class SubmissionDetailComponent implements OnInit {
   private fertilizersData: FertilizerModel[] = [];
 
   suppliers: UserModel[] = [];
+  grantRequestMessage: string = "";
+  rejectReason = "app.analyzeSubmission.grantRequestRejectReason";
+  rejectReasonDetail: string | null = null;
+  isGrantRequestAnalyzeCompleted: boolean = false;
+  isGrantRequestReject: boolean = false;
   filteredSuppliers!: Observable<UserModel[]>;
   selectedSupplier: UserModel | null = null;
   @ViewChild('input') input!: ElementRef<HTMLInputElement>;
@@ -106,7 +120,6 @@ export class SubmissionDetailComponent implements OnInit {
       this.fertilizersData = this.producerSubmissionData.fertilizers;
       this.suppliers = this.producerSubmissionData.suppliers;
       this.populateForm(this.producerSubmissionData);
-      this.approveSubmissionData = this.createApproveSubmissionData();
       this.filteredSuppliers = this.supplier.valueChanges.pipe(
         startWith(''),
         map(value => {
@@ -129,9 +142,13 @@ export class SubmissionDetailComponent implements OnInit {
   }
 
   async onApproveRequest() {
-    if (this.approveSubmissionData) {
+    this.errors = [];
+    this.setValidators();
+    if (this.form.valid && this.approveSubmissionData) {
       this.approveSubmissionData.approval = this.createApprovalData();
       await this.saveSubmissionApproveData(this.approveSubmissionData);
+    } else {
+      this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
     }
   }
 
@@ -149,6 +166,9 @@ export class SubmissionDetailComponent implements OnInit {
       });
   }
 
+  isAlreadyProcessed(): boolean {
+    return !!(this.producerSubmissionData && this.producerSubmissionData.grantResponse?.id);
+  }
   get producerName() {
     return this.form.controls.producerName;
   }
@@ -218,6 +238,11 @@ export class SubmissionDetailComponent implements OnInit {
       this.processedBy = sessionModel.userId;
     }
   }
+  private setValidators() {
+    this.paymentAmount.setValidators(Validators.required);
+    this.supplier.setValidators(Validators.required);
+    triggerValidation(this.form);
+  }
 
   private createForm() {
     return this.formBuilder.group({
@@ -230,8 +255,8 @@ export class SubmissionDetailComponent implements OnInit {
       paymentAmount: this.formBuilder.control<number | null>(null),
       paymentMethods: this.formBuilder.array([] as FormGroup[]),
       supplier: this.formBuilder.control<string | UserModel | null>(null),
-      supplierContact: this.formBuilder.control<string | null>(null),
-      supplierAddress: this.formBuilder.control<string | null>(null),
+      supplierContact: this.formBuilder.control<string | null>({value: null, disabled: true}),
+      supplierAddress: this.formBuilder.control<string | null>({value: null, disabled: true}),
     });
   }
 
@@ -240,6 +265,40 @@ export class SubmissionDetailComponent implements OnInit {
     this.setClaimedFields(data);
     this.setFertilizers(data);
     this.setPaymentMethods();
+    if (data.grantResponse?.id) {
+      this.isGrantRequestAnalyzeCompleted = true;
+      if (data.grantResponse.approval) {
+        this.grantRequestMessage = "app.analyzeSubmission.grantRequestApprovedMessage";
+      } else {
+        this.isGrantRequestReject = true;
+        this.grantRequestMessage = "app.analyzeSubmission.grantRequestRejectMessage";
+        this.rejectReasonDetail = data.grantResponse.reason;
+      }
+      const fertilizersData = data.grantResponse.approval?.fertilizers ?? [];
+      const amount = data.grantResponse.approval?.paymentAmount ?? null;
+      const paymentMethodsInfo = data.grantResponse.approval?.paymentMethods ?? [];
+      const pickupInfo = data.grantResponse.approval?.pickup ?? null;
+      this.fertilizers.controls.forEach(formGroup => {
+        const type = formGroup.controls['fertilizerType'].value;
+        const approvedFertilizer = fertilizersData.find(value => value.fertilizerType === type);
+        formGroup.controls['approvedQuantity'].setValue(approvedFertilizer?.grantedQuantity);
+        formGroup.controls['approvedQuantity'].disable()
+      });
+      this.paymentAmount.setValue(amount);
+      this.paymentAmount.disable();
+      this.paymentMethods.controls.forEach(formGroup => {
+        const id = formGroup.controls['id'].value;
+        const method = paymentMethodsInfo.find(value => value.id === id);
+        formGroup.controls['reference'].setValue(method?.reference);
+        formGroup.controls['reference'].disable();
+      });
+      const controller = this.suppliers.find(value => this.getNames(value) === pickupInfo?.name) ?? null;
+      this.supplier.setValue(controller);
+      this.supplier.disable();
+
+    } else {
+      this.approveSubmissionData = this.createApproveSubmissionData();
+    }
   }
 
   private setProducerInfo(producer: UserModel) {
@@ -283,6 +342,7 @@ export class SubmissionDetailComponent implements OnInit {
 
   private createPaymentMethodForm(payment: PaymentMethodModel) {
     return this.formBuilder.group({
+      id: [payment.id],
       paymentMethod: this.formBuilder.control({value: payment.method, disabled: true}),
       reference: [payment.reference],
     });
@@ -314,13 +374,6 @@ export class SubmissionDetailComponent implements OnInit {
     }
     return fertilizerType;
   }
-  // getFertilizerUnit(fertilizerType: number) {
-  //   const fertilizer = this.fertilizersData.find(fertilizer => fertilizer.type === fertilizerType);
-  //   if (fertilizer) {
-  //     return fertilizer.unit;
-  //   }
-  //   return null;
-  // }
 
   private getContact(user: UserModel) {
     if (user.contact != null) {
@@ -359,27 +412,18 @@ export class SubmissionDetailComponent implements OnInit {
 
   private createPaymentMethodData() {
     const paymentsInfo: PaymentMethodModel[] = [];
-    let index = 0;
     this.paymentMethods.value.forEach(value => {
-      if (value) {
-        const method = new PaymentMethodModel(this.paymentMethodsData[index].id, this.paymentMethodsData[index].method, value.reference);
-        paymentsInfo.push(method);
+      if (value.reference) {
+        paymentsInfo.push(new PaymentMethodModel(value.id, value.paymentMethod, value.reference));
       }
-      index++;
     });
     return paymentsInfo;
   }
 
   private createApprovedFertilizers() {
-    const claimedFertilizers = this.producerSubmissionData?.grantRequest.requestData?.claimedFertilizers ?? [];
     const approveFertilizers: GrantedFertilizerModel[] = [];
-    let index = 0;
     this.fertilizers.value.forEach(value => {
-      if (value) {
-        const fertilizer = new GrantedFertilizerModel(claimedFertilizers[index].fertilizerType, value.approvedQuantity);
-        approveFertilizers.push(fertilizer);
-      }
-      index++;
+        approveFertilizers.push(new GrantedFertilizerModel(value.fertilizerType, value.approvedQuantity));
     });
     return approveFertilizers;
   }

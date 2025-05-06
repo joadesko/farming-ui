@@ -182,8 +182,11 @@
       }
     },
     "analyzeSubmission" : {
+      "grantRequestApprovedMessage": "Cette demande est approuvée.",
+      "grantRequestRejectReason": "Raison : ",
+      "grantRequestRejectMessage": "Cette demande est refusée.",
       "page": {
-        "title": "Analyser la demande"
+        "title": "Analyse de la demande"
       },
       "form": {
         "producer": "Producteur",
@@ -191,10 +194,18 @@
         "cin": "Numéro de la carte d'identité",
         "contact": "Contact",
         "address": "Adresse",
-        "crops": "spéculations",
+        "crops": "Spéculations",
+        "cropName": "Nom",
+        "cropArea": "Superficie",
         "fertilizers": "Intrants",
+        "fertilizerName": "Nom",
+        "fertilizerRequestedQuantity": "Quantité demandée",
+        "fertilizerSuggestedQuantity": "Quantité suggérée",
+        "fertilizerApprovedQuantity": "Quantité accordée",
         "amount": "Montant à payer",
         "paymentMethod": "Méthode de paiement",
+        "paymentMethodType": "Type",
+        "paymentMethodReferenceNumber": "Numéro de référence",
         "button": {
           "cancel": "Annuler",
           "approve": "Approuver",

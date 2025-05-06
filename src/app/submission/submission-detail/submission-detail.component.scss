@@ -1,53 +1,112 @@
 .submission-detail-container{
   mat-card {
     mat-divider{
-      margin-bottom: 1rem;
+      margin-top: 0.5rem;
     }
     mat-card-content {
       .submission-detail-form {
+        .error-container{
+          margin-bottom: 1.5rem;
+        }
+        .grant-request-status-container {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          background-color: #1976d2;;
+          color: black;
+          font-size: 20px;
+          margin-bottom: 1.5rem;
+          padding: 1.5rem;
+          white-space:pre;
+        }
         form {
           display: flex;
           flex-direction: row;
           .left-container {
+            flex: 1;
             .producer-container {
+              padding-top: 1.5rem;
               display: flex;
               flex-direction: column;
-              justify-content: space-between;
-              mat-form-field {
-
-              }
+              margin-bottom: 1.5rem;
             }
             .claimed-fields-container{
+              padding-top: 1.5rem;
               .crop-container{
                 display: flex;
-                justify-content: space-between;
+                :first-child {
+                  padding-right: 0.5rem;
+                }
+                mat-form-field {
+                  width: 100%;
+                }
               }
             }
           }
           .separator {
-            flex: 0.1;
+            flex: 0.05;
           }
           .right-container{
+            flex: 2;
             .request-fertilizer-container {
-              .payment-container {
-                .payment-method-container{
-                  .amount-container{
-
-                  }
-                  .method-container{
-
-                  }
+              padding-top: 1.5rem;
+              margin-bottom: 1.5rem;
+              .fertilizer-container{
+                display: flex;
+                >* {
+                  flex: 1;
+                  padding-right: 0.5rem;
+                }
+                :first-child {
+                  flex: 2;
+                }
+                mat-form-field{
+                  width: 100%;
+                }
+                .approved-quantity {
+                  padding-right: 0;
                 }
               }
-              .supplier-container {
-                .search-supplier-container{
-                  width: 100%;
+            }
+            .payment-supplier-container{
+              display: flex;
+              .payment-info-container{
+                padding-top: 1.5rem;
+                flex: 1;
+                .amount-container {
                   mat-form-field {
                     width: 100%;
                   }
                 }
+                .payment-methods {
+                  .method-container{
+                    display: flex;
+                    :first-child {
+                      padding-right: 0.5rem;
+                    }
+                    mat-form-field {
+                      width: 100%;
+                    }
+                  }
+                }
               }
-
+              .component-separator {
+                flex: 0.05;
+              }
+              .supplier-container {
+                padding-top: 1.5rem;
+                flex: 1;
+                .search-supplier-container{
+                  mat-form-field {
+                    width: 100%;
+                  }
+                }
+                .supplier-input-container {
+                  display: flex;
+                  flex-direction: column;
+                }
+              }
             }
 
           }

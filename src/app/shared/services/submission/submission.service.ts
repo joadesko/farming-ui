@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {CampaignModel} from '../../../models/campaign/campaign.model';
 import {environment} from '../../../../environments/environment';
 import {firstValueFrom, map, Observable} from 'rxjs';
-import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {PageResponse} from '../../../models/tableDatasource/page-response.model';
 import {instanceToPlain, plainToInstance} from 'class-transformer';
 import {
@@ -11,7 +11,6 @@ import {
   SubmissionParamsModel
 } from '../../../models/submission/submission.model';
 import {UserModel} from '../../../models/user/user.model';
-import {UserTypeEnum} from '../../../models/user/userParams.model';
 import {ApproveSubmissionModel} from '../../../models/submission/approve-submission.model';
 
 @Injectable({
@@ -20,7 +19,6 @@ import {ApproveSubmissionModel} from '../../../models/submission/approve-submiss
 export class SubmissionService {
 
   http = inject(HttpClient);
-  private _submissionModel: SubmissionModel | null = null;
 
 
   async retrieveCampaignForSubmissionPage() : Promise<CampaignModel[]> {
@@ -56,7 +54,6 @@ export class SubmissionService {
   }
 
   async saveSubmissionResponse(approveSubmissionModel: ApproveSubmissionModel) : Promise<void> {
-    console.log("data => ",approveSubmissionModel)
     const response$ = this.http.post<UserModel>(`${environment.apiRoot}/grant-response`, approveSubmissionModel);
     await firstValueFrom(response$);
   }
