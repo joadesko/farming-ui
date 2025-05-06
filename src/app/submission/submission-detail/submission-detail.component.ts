@@ -332,7 +332,7 @@ export class SubmissionDetailComponent implements OnInit {
 
   private createFertilizerForm(fertilizer: ClaimedFertilizerModel) {
     return this.formBuilder.group({
-      fertilizerType: this.formBuilder.control({value: fertilizer.fertilizerType, disabled: true}),
+      fertilizerType: [fertilizer.fertilizerType],
       fertilizerName: this.formBuilder.control({value: this.getFertilizerName(fertilizer.fertilizerType), disabled: true}),
       requestedQuantity: this.formBuilder.control({value: fertilizer.requestedQuantity, disabled: true}),
       suggestedQuantity: this.formBuilder.control({value: fertilizer.suggestedQuantity, disabled: true}),
@@ -414,7 +414,8 @@ export class SubmissionDetailComponent implements OnInit {
     const paymentsInfo: PaymentMethodModel[] = [];
     this.paymentMethods.value.forEach(value => {
       if (value.reference) {
-        paymentsInfo.push(new PaymentMethodModel(value.id, value.paymentMethod, value.reference));
+        const methodName = this.paymentMethodsData.find(meth => meth.id === value.id)?.method ?? null;
+        paymentsInfo.push(new PaymentMethodModel(value.id, methodName, value.reference));
       }
     });
     return paymentsInfo;
