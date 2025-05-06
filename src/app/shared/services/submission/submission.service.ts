@@ -48,11 +48,6 @@ export class SubmissionService {
     return  await firstValueFrom(submission$);
   }
 
-  async retrieveAllSuppliersForSubmissionPage() : Promise<UserModel[]> {
-    const user$ = this.http.get<UserModel[]>(`${environment.apiRoot}/submissions/suppliers`);
-    return firstValueFrom(user$);
-  }
-
   async saveSubmissionResponse(approveSubmissionModel: ApproveSubmissionModel) : Promise<void> {
     const response$ = this.http.post<UserModel>(`${environment.apiRoot}/grant-response`, approveSubmissionModel);
     await firstValueFrom(response$);
