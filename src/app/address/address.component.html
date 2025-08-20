@@ -1,39 +1,53 @@
 <ng-container [formGroup]="parentFormGroup">
-  <fieldset formGroupName="address" class="address-fields">
-    <legend>{{'app.user.form.address.legend' | translate}}</legend>
+  <div formGroupName="address" class="address-fields">
     <mat-form-field appearance="fill">
-      <mat-label>{{'app.user.form.address.region' | translate}}</mat-label>
+      <mat-label>{{'app.form.address.region' | translate}}</mat-label>
       <mat-select formControlName="region">
         @for (reg of regions; track reg) {
           <mat-option [value]="reg.regionId">{{reg.name}}</mat-option>
         }
       </mat-select>
+      <mat-error>
+        <app-form-control-errors [control]="region"></app-form-control-errors>
+      </mat-error>
     </mat-form-field>
     <mat-form-field appearance="fill">
-      <mat-label>{{'app.user.form.address.department' | translate}}</mat-label>
+      <mat-label>{{'app.form.address.department' | translate}}</mat-label>
       <mat-select formControlName="department">
         @for (dep of departments; track dep) {
           <mat-option [value]="dep.departmentId">{{dep.name}}</mat-option>
         }
       </mat-select>
-    </mat-form-field>
-    <mat-form-field appearance="fill">
-      <mat-label>{{'app.user.form.address.city' | translate}}</mat-label>
-      <mat-select formControlName="city">
-        @for (cit of cities; track cit) {
-          <mat-option [value]="cit.cityId">{{cit.name}}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
-    <mat-form-field>
-      <mat-label>{{'app.user.form.address.streetDistrict' | translate}}</mat-label>
-      <input matInput formControlName="streetDistrict"/>
       <mat-error>
-        @for (error of getErrors(streetDistrict); track error){
-          <div>{{error | translate}}</div>
-        }
+        <app-form-control-errors [control]="department"></app-form-control-errors>
       </mat-error>
     </mat-form-field>
-  </fieldset>
+    <mat-form-field appearance="fill">
+      <mat-label>{{'app.form.address.municipality' | translate}}</mat-label>
+      <mat-select formControlName="municipality">
+        @for (mun of municipalities; track mun) {
+          <mat-option [value]="mun.municipalityId">{{mun.name}}</mat-option>
+        }
+      </mat-select>
+      <mat-error>
+        <app-form-control-errors [control]="municipality"></app-form-control-errors>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>{{'app.form.address.district' | translate}}</mat-label>
+      <mat-select formControlName="district">
+        @for (dis of districts; track dis) {
+          <mat-option [value]="dis.districtId">{{dis.name}}</mat-option>
+        }
+      </mat-select>
+      <mat-error>
+        <app-form-control-errors [control]="district"></app-form-control-errors>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{'app.form.address.otherAddress' | translate}}</mat-label>
+      <input matInput formControlName="otherAddress"/>
+    </mat-form-field>
+  </div>
 </ng-container>
 

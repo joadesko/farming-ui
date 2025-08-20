@@ -37,15 +37,18 @@ export class AccountService {
     // @ts-ignore
     const accessToken = response.accessToken;
     // @ts-ignore
+    const tokenType = response.type;
+    // @ts-ignore
     const userId = response.userProfile.user.userId;
     // @ts-ignore
-    const organizationId = response.userProfile.user.organizationId;
+    const grant = response.userProfile.grantedAuthorities;
     // @ts-ignore
     const profileCode = response.userProfile.profile.profileCode;
-    const session = {accessToken, userId, profileCode, organizationId};
+    const session = {accessToken, userId, profileCode, grant, tokenType};
     this.#sessionSignal.set(session)
     return session;
   }
+
 
   async logout() {
     localStorage.removeItem(USER_STORAGE_KEY);

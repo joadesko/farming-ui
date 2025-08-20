@@ -10,12 +10,11 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatButton} from '@angular/material/button';
 import {TranslateModule} from '@ngx-translate/core';
 import {FormGlobalErrorsComponent} from '../../../shared/form-global-errors/form-global-errors.component';
-import {AgentDetailComponent} from '../../agents/agent-detail/agent-detail.component';
+import {AgentDetailComponent} from '../../../agents/agent-detail/agent-detail.component';
 import {LoadingService} from '../../../shared/services/loading/loading.service';
 import {
   LoadingContainerComponent
 } from "../../../shared/loading-container/loading-container/loading-container.component";
-import {UserTypeEnum} from '../../../models/user/userParams.model';
 
 
 @Component({
@@ -47,8 +46,8 @@ import {UserTypeEnum} from '../../../models/user/userParams.model';
   providers: [LoadingService]
 })
 export class SupplierDetailComponent extends AgentDetailComponent{
-  override path = '/suppliers';
-  override userType = UserTypeEnum.SUPPLIER;
+   path2 = '/suppliers';
+   userType = 'Test';
 
 
 }

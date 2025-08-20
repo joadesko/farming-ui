@@ -10,12 +10,11 @@ export class ProducerModel extends UserModel {
               lastName: string | null, dateOfBirth: Date | null,
               placeOfBirth: string | null, cni: string | null,
               contact: Contact | null, address: Address | null,
-              created: Date | null, createdBy: string | null,
+              createdBy: string | null,
               updatedBy: string | null, lastModified: Date | null,
-              organizationId: number | null,
               fields: FieldModel[] | null,
   ) {
-    super(userId, firstName, middleName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, created, createdBy, updatedBy, lastModified, organizationId);
+    super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdBy, updatedBy);
     this.fields = fields;
   }
 }

@@ -15,7 +15,7 @@ export const authenticationInterceptor: HttpInterceptorFn = (req, next) => {
   if (session) {
     req = req.clone({
       setHeaders: {
-        Authorization: `Bearer ${session.accessToken}`
+        Authorization: `${session.tokenType} ${session.accessToken}`
       }
     });
   }

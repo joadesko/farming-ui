@@ -1,0 +1,43 @@
+<div class="company-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title role="heading" class="table-title">{{'app.supplier-company.page.title'| translate}}</mat-card-title>
+        <mat-card-actions>
+          <button matTooltip="{{'app.supplier-company.page.add'| translate}}"  color="primary" mat-fab (click)="onAddCompany()">
+                <mat-icon>add</mat-icon>
+          </button>
+        </mat-card-actions>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
+        <ng-container matColumnDef="COMPANY_NAME">
+          <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.supplier-company.page.table.column.company'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.company.companyName}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="REGISTRATION_NUMBER">
+          <mat-header-cell mat-sort-header *matHeaderCellDef>{{'app.supplier-company.page.table.column.registrationNumber'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.company.registrationNumber}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="MAIN_PHONE">
+          <mat-header-cell *matHeaderCellDef>{{'app.supplier-company.page.table.column.contact'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.company.contact?.mainMobilePhone}} </mat-cell>
+        </ng-container>
+        <tr *matNoDataRow>
+          <app-loading-container [loadingStatus$]="loadingStatus$">
+            <td  [attr.colspan]="displayedColumns.length" class="center-text">
+              {{'common.table.empty'| translate}}
+            </td>
+          </app-loading-container>
+        </tr>
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>
+      </mat-table>
+    </mat-card-content>
+    <mat-card-footer>
+      <mat-paginator [length]="dataSource.totalElements"
+                     [pageSize]="queryParams.pageSize"
+                     [pageSizeOptions]="pageSizeOptions"
+                     [showFirstLastButtons]="showFirstLastButton"></mat-paginator>
+    </mat-card-footer>
+  </mat-card>
+</div>

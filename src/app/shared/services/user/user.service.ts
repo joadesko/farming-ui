@@ -3,10 +3,11 @@ import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {UserModel} from '../../../models/user/user.model';
 import {environment} from '../../../../environments/environment';
 import {firstValueFrom, map, Observable} from 'rxjs';
-import {UserParamsModel, UserTypeEnum} from '../../../models/user/userParams.model';
+import {AgentParamsModel} from '../../../models/agent/agent-params-model';
 import {PageResponse} from '../../../models/tableDatasource/page-response.model';
 import {instanceToPlain, plainToInstance} from 'class-transformer';
 import {ProducerModel} from '../../../models/producer/producer.model';
+import {AgentModel} from '../../../models/agent/agent.model';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,7 @@ import {ProducerModel} from '../../../models/producer/producer.model';
 export class UserService {
   http = inject(HttpClient);
 
-  search(queryParams: UserParamsModel, userType: String): Observable<PageResponse<UserModel>> {
+  search(queryParams: AgentParamsModel, userType: String): Observable<PageResponse<UserModel>> {
     const url = `${environment.apiRoot}/${userType}`;
     return this.http
       .get<PageResponse<UserModel>>(url, {
@@ -32,7 +33,7 @@ export class UserService {
       )
   }
 
-  getProducers(queryParams: UserParamsModel): Observable<PageResponse<ProducerModel>> {
+  getProducers(queryParams: AgentParamsModel): Observable<PageResponse<ProducerModel>> {
     const url = `${environment.apiRoot}/producers`;
     return this.http
       .get<PageResponse<ProducerModel>>(url, {
@@ -51,11 +52,11 @@ export class UserService {
 
   }
 
-  async saveUser(userModel: UserModel, userType: UserTypeEnum) : Promise<UserModel> {
-    const headers = new HttpHeaders({'userType': userType});
-    const user$ = this.http.post<UserModel>(`${environment.apiRoot}/users`, instanceToPlain(userModel), {headers: headers});
-    return firstValueFrom(user$);
-  }
+  // async saveUser(userModel: UserModel, userType: UserTypeEnum) : Promise<UserModel> {
+  //   const headers = new HttpHeaders({'userType': userType});
+  //   const user$ = this.http.post<UserModel>(`${environment.apiRoot}/users`, instanceToPlain(userModel), {headers: headers});
+  //   return firstValueFrom(user$);
+  // }
 
   async updateUser(userModel: UserModel) : Promise<UserModel> {
     const user$ = this.http.put<UserModel>(`${environment.apiRoot}/users/${userModel.userId}`, userModel);

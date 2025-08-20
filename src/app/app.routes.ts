@@ -6,11 +6,14 @@ import {HomeComponent} from './home/home.component';
 export const routes: Routes = [
   {path: '', component: HomeComponent, pathMatch: "full"},
   {path: 'agents',
-  loadChildren: () => import('./users/agents/agent-management-routing').then(mod => mod.agentManagementRoutes),
+  loadChildren: () => import('./agents/agent-management-routing').then(mod => mod.agentManagementRoutes),
   },
   {path: 'producers',
   loadComponent: () => import('./registration/producer/producer.component').then(mod =>mod.ProducerComponent),
   canActivate: [isUserAuthenticated]
+  },
+  {path: 'suppliers-companies',
+    loadChildren: () => import('./supplier-company/supplier-company-management-routing').then(mod => mod.controllerManagementRoutes),
   },
   {path: 'suppliers',
     loadChildren: () => import('./users/suppliers/supplier-management-routing').then(mod => mod.controllerManagementRoutes),

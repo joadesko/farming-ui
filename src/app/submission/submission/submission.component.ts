@@ -176,9 +176,6 @@ export class SubmissionComponent implements OnInit,AfterViewInit,  OnDestroy{
   }
 
   getProducer(row: SubmissionModel) {
-    if (row.producer.middleName!= null) {
-      return row.producer.firstName + ' ' + row.producer.middleName + ' '+ row.producer.lastName;
-    }
     return row.producer.firstName + ' ' + row.producer.lastName;
   }
   getContact(row: SubmissionModel) {

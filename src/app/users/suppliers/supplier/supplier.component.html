@@ -1,47 +1,47 @@
 <div class="controllers-container">
   <mat-card appearance="outlined">
-    <mat-card-header>
-      <mat-card-title role="heading" class="table-title">{{'app.user.table.supplier.title'| translate}}</mat-card-title>
-      <mat-card-actions>
-        <button matTooltip="{{'app.user.table.supplier.add'| translate}}"  color="primary" mat-mini-fab (click)="onAddUser()">
-          <mat-icon>add</mat-icon>
-        </button>
-      </mat-card-actions>
-    </mat-card-header>
-    <mat-card-content>
-      <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
-        <ng-container matColumnDef="LAST_NAME">
-          <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.user.table.column.lastName'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{row.lastName}} </mat-cell>
-        </ng-container>
-        <ng-container matColumnDef="FIRST_NAME">
-          <mat-header-cell mat-sort-header *matHeaderCellDef>{{'app.user.table.column.firstName'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{getNames(row)}} </mat-cell>
-        </ng-container>
-        <ng-container matColumnDef="dateOfBirth">
-          <mat-header-cell *matHeaderCellDef>{{'app.user.table.column.dateOfBirth'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{row.dateOfBirth | date : 'yyyy-MM-dd'}} </mat-cell>
-        </ng-container>
+<!--    <mat-card-header>-->
+<!--      <mat-card-title role="heading" class="table-title">{{'app.user.table.supplier.title'| translate}}</mat-card-title>-->
+<!--      <mat-card-actions>-->
+<!--        <button matTooltip="{{'app.user.table.supplier.add'| translate}}"  color="primary" mat-mini-fab (click)="onAddUser()">-->
+<!--          <mat-icon>add</mat-icon>-->
+<!--        </button>-->
+<!--      </mat-card-actions>-->
+<!--    </mat-card-header>-->
+<!--    <mat-card-content>-->
+<!--      <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">-->
+<!--        <ng-container matColumnDef="LAST_NAME">-->
+<!--          <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.user.table.column.lastName'| translate}}</mat-header-cell>-->
+<!--          <mat-cell *matCellDef="let row"> {{row.lastName}} </mat-cell>-->
+<!--        </ng-container>-->
+<!--        <ng-container matColumnDef="FIRST_NAME">-->
+<!--          <mat-header-cell mat-sort-header *matHeaderCellDef>{{'app.user.table.column.firstName'| translate}}</mat-header-cell>-->
+<!--          <mat-cell *matCellDef="let row"> {{getNames(row)}} </mat-cell>-->
+<!--        </ng-container>-->
+<!--        <ng-container matColumnDef="dateOfBirth">-->
+<!--          <mat-header-cell *matHeaderCellDef>{{'app.user.table.column.dateOfBirth'| translate}}</mat-header-cell>-->
+<!--          <mat-cell *matCellDef="let row"> {{row.dateOfBirth | date : 'yyyy-MM-dd'}} </mat-cell>-->
+<!--        </ng-container>-->
 
-        <ng-container matColumnDef="mainMobilePhone">
-          <mat-header-cell *matHeaderCellDef>{{'app.user.table.column.contact'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{row.contact?.mainMobilePhone}} </mat-cell>
-        </ng-container>
-        <tr *matNoDataRow>
-          <app-loading-container [loadingStatus$]="loadingStatus$">
-            <td colspan="9999">{{'common.table.empty'| translate}}</td>
-          </app-loading-container>
-        </tr>
-        <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>
-      </mat-table>
-    </mat-card-content>
-    <mat-card-footer>
-      <mat-paginator [length]="dataSource.totalElements"
-                     [pageSize]="queryParams.pageSize"
-                     [pageSizeOptions]="pageSizeOptions"
-                     [showFirstLastButtons]="showFirstLastButton"></mat-paginator>
-    </mat-card-footer>
+<!--        <ng-container matColumnDef="mainMobilePhone">-->
+<!--          <mat-header-cell *matHeaderCellDef>{{'app.user.table.column.contact'| translate}}</mat-header-cell>-->
+<!--          <mat-cell *matCellDef="let row"> {{row.contact?.mainMobilePhone}} </mat-cell>-->
+<!--        </ng-container>-->
+<!--        <tr *matNoDataRow>-->
+<!--          <app-loading-container [loadingStatus$]="loadingStatus$">-->
+<!--            <td colspan="9999">{{'common.table.empty'| translate}}</td>-->
+<!--          </app-loading-container>-->
+<!--        </tr>-->
+<!--        <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>-->
+<!--        <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>-->
+<!--      </mat-table>-->
+<!--    </mat-card-content>-->
+<!--    <mat-card-footer>-->
+<!--      <mat-paginator [length]="dataSource.totalElements"-->
+<!--                     [pageSize]="queryParams.pageSize"-->
+<!--                     [pageSizeOptions]="pageSizeOptions"-->
+<!--                     [showFirstLastButtons]="showFirstLastButton"></mat-paginator>-->
+<!--    </mat-card-footer>-->
   </mat-card>
 </div>
 

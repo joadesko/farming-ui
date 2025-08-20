@@ -31,7 +31,7 @@ import {
   LoadingContainerComponent
 } from "../../../shared/loading-container/loading-container/loading-container.component";
 import {TranslateModule} from "@ngx-translate/core";
-import {AgentsComponent} from '../../agents/agents.component';
+import {AgentsComponent} from '../../../agents/agents.component';
 
 @Component({
   selector: 'app-supplier',
@@ -69,7 +69,7 @@ import {AgentsComponent} from '../../agents/agents.component';
   providers: [LoadingService]
 })
 export class SupplierComponent extends AgentsComponent {
-  override userType = 'suppliers';
+  private userType = 'suppliers';
 
 }
 

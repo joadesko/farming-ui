@@ -11,34 +11,20 @@
     mat-card-content {
       form {
         .agent-detail-form-fields {
-          .agent-identity-container {
-            display: flex;
-            flex-direction: row;
-            .separator {
-              flex: 0.1;
-            }
-            .identity-container-1{
-              flex: 1;
-              display: flex;
-              flex-direction: column;
-            }
-            .identity-container-2{
-              flex: 1;
-              display: flex;
-              flex-direction: column;
-            }
+          display: flex;
+          flex-direction: row;
+          .separator {
+            flex: 0.1;
           }
-          .agent-address-contact-container {
+          .agent-form-fields-container1 {
+            flex: 1;
             display: flex;
-            flex-direction: row;
-            .separator {
-              flex: 0.1;
+            flex-direction: column;
             }
-            .contact-container{
+          .agent-form-fields-container2 {
               flex: 1;
               display: flex;
               flex-direction: column;
-            }
             .address-container {
               flex: 1;
               display: flex;

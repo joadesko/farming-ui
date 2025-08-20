@@ -1,6 +1,7 @@
 export type SessionModel = {
-  accessToken: string;
-  userId: string;
-  profileCode: string;
-  organizationId: number;
+   userId: string;
+   profileCode: string;
+   grant: string[];
+   accessToken: string;
+   tokenType: string;
 }

@@ -108,3 +108,16 @@ $theme: mat.m2-define-light-theme((
   display: flex;
   justify-content: center;
 }
+
+mat-form-field {
+  margin-top: 0.5rem;
+}
+
+.center-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+  font-style: italic;
+  color: #666;
+}

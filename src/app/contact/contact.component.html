@@ -16,14 +16,6 @@
     </mat-error>
   </mat-form-field>
   <mat-form-field appearance="fill">
-    <mat-label>{{'app.user.form.contact.secondMobilePhone' | translate}}</mat-label>
-    <input type="tel"
-           matInput mask="00-000-00-00"
-           prefix="(+221) "
-           [dropSpecialCharacters]="false"
-           formControlName="secondMobilePhone"/>
-  </mat-form-field>
-  <mat-form-field appearance="fill">
     <mat-label>{{'app.user.form.contact.phone' | translate}}</mat-label>
     <input type="tel"
            matInput
@@ -31,10 +23,6 @@
            prefix="(+221) "
            [dropSpecialCharacters]="false"
            formControlName="phone"/>
-  </mat-form-field>
-  <mat-form-field appearance="fill">
-    <mat-label>{{'app.user.form.contact.email' | translate}}</mat-label>
-    <input type="email" matInput formControlName="email">
   </mat-form-field>
 </fieldset>
 </ng-container>

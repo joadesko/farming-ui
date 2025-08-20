@@ -350,13 +350,7 @@ export class SubmissionDetailComponent implements OnInit {
 
   getNames(user: UserModel | null = null) {
     if (user) {
-      let names = user.firstName;
-      if (user.middleName != null) {
-        names = names + ' ' + user.middleName + ' ' + user.lastName;
-      } else {
-        names = names + ' ' + user.lastName + ' ' + user.lastName;
-      }
-      return names;
+      return user.firstName + ' ' + user.lastName;
     }
     return null;
   }
@@ -389,16 +383,16 @@ export class SubmissionDetailComponent implements OnInit {
       if (addressData.region != null) {
         address = addressData.region + ', ';
       }
-      if (addressData.department != null) {
-        address = address + addressData.department + ', ';
-      }
-      if (addressData.city != null) {
-        address = address + addressData.city + ', ';
-      }
-      if (addressData.streetDistrict != null) {
-        address = address + addressData.streetDistrict;
-      }
-      return address;
+    //   if (addressData.department != null) {
+    //     address = address + addressData.department + ', ';
+    //   }
+    //   if (addressData.city != null) {
+    //     address = address + addressData.city + ', ';
+    //   }
+    //   if (addressData.streetDistrict != null) {
+    //     address = address + addressData.streetDistrict;
+    //   }
+    return address;
     }
     return ""
   }

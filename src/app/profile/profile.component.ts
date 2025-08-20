@@ -89,15 +89,14 @@ export class ProfileComponent implements OnInit {
   private populateForm(userData: UserModel) {
     this.form.controls.userId.setValue(userData.userId);
     this.form.controls.firstName.setValue(userData.firstName);
-    this.form.controls.middleName.setValue(userData.middleName);
     this.form.controls.lastName.setValue(userData.lastName);
     this.form.controls.dateOfBirth.setValue(userData.dateOfBirth);
     this.form.controls.placeOfBirth.setValue(userData.placeOfBirth);
     this.form.controls.cni.setValue(userData.cni);
     this.form.controls.regionName.setValue(userData.address?.region);
     this.form.controls.departmentName.setValue(userData.address?.department);
-    this.form.controls.cityName.setValue(userData.address?.city);
-    this.form.controls.streetDistrict.setValue(userData.address?.streetDistrict);
+    //this.form.controls.cityName.setValue(userData.address?.city);
+    //this.form.controls.streetDistrict.setValue(userData.address?.streetDistrict);
     this.form.controls.mainMobilePhone.setValue(userData.contact?.mainMobilePhone);
     this.form.controls.secondMobilePhone.setValue(userData.contact?.secondMobilePhone);
     this.form.controls.phone.setValue(userData.contact?.phone);

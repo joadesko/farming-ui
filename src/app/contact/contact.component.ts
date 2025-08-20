@@ -66,17 +66,12 @@ export class ContactComponent implements OnInit{
     return this.contactFormGroup.controls.mainMobilePhone;
   }
 
-  get secondMobilePhone() {
-    return this.contactFormGroup.controls.secondMobilePhone;
-  }
 
   get phone() {
     return this.contactFormGroup.controls.phone;
   }
 
-  get email() {
-    return this.contactFormGroup.controls.email;
-  }
+
 
   setValidators() {
     this.mainMobilePhone.setValidators(Validators.required);
@@ -85,17 +80,13 @@ export class ContactComponent implements OnInit{
   private createContactFormGroup() {
     return this.formBuilder.group({
       mainMobilePhone: this.formBuilder.control<string | null>(null),
-      secondMobilePhone: this.formBuilder.control<string | null>(null),
       phone: this.formBuilder.control<string | null>(null),
-      email: this.formBuilder.control<string | null>(null),
     });
   }
 
   private populateFormData(contact: Contact) {
       this.mainMobilePhone.setValue(contact.mainMobilePhone);
-      this.secondMobilePhone.setValue(contact.secondMobilePhone);
       this.phone.setValue(contact.phone);
-      this.email.setValue(contact.email);
   }
 
 }

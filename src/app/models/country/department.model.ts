@@ -1,7 +1,7 @@
-import {CityModel} from './city.model';
+import {MunicipalityModel} from './municipality.model';
 
 export type DepartmentModel = {
   departmentId: number | null;
   name: string | null;
-  cities: CityModel[] | null;
+  municipalities: MunicipalityModel[] | null;
 }

@@ -1,0 +1,10 @@
+.app-container{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  .app-header-container{
+    margin-bottom: 0.5rem;
+  }
+}

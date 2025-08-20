@@ -11,66 +11,66 @@
         }
       </ng-template>
       <form [formGroup]="form">
-        <div class="supplier-detail-form-fields">
-          <div class="supplier-identity-container">
-            <div class="identity-container-1">
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.user.form.label.lastName' | translate}}</mat-label>
-                <input matInput formControlName="lastName"/>
-                <mat-error>
-                  @for (error of getErrors(lastName); track error){
-                    <div>{{error | translate}}</div>
-                  }
-                </mat-error>
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label>{{'app.user.form.label.firstName' | translate}}</mat-label>
-                <input matInput formControlName="firstName"/>
-                <mat-error>
-                  @for (error of getErrors(firstName); track error){
-                    <div>{{error | translate}}</div>
-                  }
-                </mat-error>
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label>{{'app.user.form.label.middleName' | translate}}</mat-label>
-                <input matInput formControlName="middleName"/>
-              </mat-form-field>
-            </div>
-            <div class="separator"></div>
-            <div class="identity-container-2">
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.user.form.label.dateOfBirth' | translate}}</mat-label>
-                <input matInput formControlName="dateOfBirth" [matDatepicker]="dateOfBirthPicker">
-                <mat-datepicker-toggle matSuffix [for]="dateOfBirthPicker"></mat-datepicker-toggle>
-                <mat-datepicker  #dateOfBirthPicker></mat-datepicker>
-              </mat-form-field>
+<!--        <div class="supplier-detail-form-fields">-->
+<!--          <div class="supplier-identity-container">-->
+<!--            <div class="identity-container-1">-->
+<!--              <mat-form-field appearance="fill">-->
+<!--                <mat-label>{{'app.user.form.label.lastName' | translate}}</mat-label>-->
+<!--                <input matInput formControlName="lastName"/>-->
+<!--                <mat-error>-->
+<!--                  @for (error of getErrors(lastName); track error){-->
+<!--                    <div>{{error | translate}}</div>-->
+<!--                  }-->
+<!--                </mat-error>-->
+<!--              </mat-form-field>-->
+<!--              <mat-form-field>-->
+<!--                <mat-label>{{'app.user.form.label.firstName' | translate}}</mat-label>-->
+<!--                <input matInput formControlName="firstName"/>-->
+<!--                <mat-error>-->
+<!--                  @for (error of getErrors(firstName); track error){-->
+<!--                    <div>{{error | translate}}</div>-->
+<!--                  }-->
+<!--                </mat-error>-->
+<!--              </mat-form-field>-->
+<!--              <mat-form-field>-->
+<!--                <mat-label>{{'app.user.form.label.middleName' | translate}}</mat-label>-->
+<!--                <input matInput formControlName="middleName"/>-->
+<!--              </mat-form-field>-->
+<!--            </div>-->
+<!--            <div class="separator"></div>-->
+<!--            <div class="identity-container-2">-->
+<!--              <mat-form-field appearance="fill">-->
+<!--                <mat-label>{{'app.user.form.label.dateOfBirth' | translate}}</mat-label>-->
+<!--                <input matInput formControlName="dateOfBirth" [matDatepicker]="dateOfBirthPicker">-->
+<!--                <mat-datepicker-toggle matSuffix [for]="dateOfBirthPicker"></mat-datepicker-toggle>-->
+<!--                <mat-datepicker  #dateOfBirthPicker></mat-datepicker>-->
+<!--              </mat-form-field>-->
 
-              <mat-form-field>
-                <mat-label>{{'app.user.form.label.placeOfBirth' | translate}}</mat-label>
-                <input matInput formControlName="placeOfBirth"/>
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label>{{'app.user.form.label.cni' | translate}}</mat-label>
-                <input matInput formControlName="cni"/>
-                <mat-error>
-                  @for (error of getErrors(cni); track error){
-                    <div>{{error | translate}}</div>
-                  }
-                </mat-error>
-              </mat-form-field>
-            </div>
-          </div>
-          <div class="supplier-address-contact-container">
-            <div class="contact-container">
-              <app-contact #contact></app-contact>
-            </div>
-            <div class="separator"></div>
-            <div class="address-container">
-              <app-address #address></app-address>
-            </div>
-          </div>
-        </div>
+<!--              <mat-form-field>-->
+<!--                <mat-label>{{'app.user.form.label.placeOfBirth' | translate}}</mat-label>-->
+<!--                <input matInput formControlName="placeOfBirth"/>-->
+<!--              </mat-form-field>-->
+<!--              <mat-form-field>-->
+<!--                <mat-label>{{'app.user.form.label.cni' | translate}}</mat-label>-->
+<!--                <input matInput formControlName="cni"/>-->
+<!--                <mat-error>-->
+<!--                  @for (error of getErrors(cni); track error){-->
+<!--                    <div>{{error | translate}}</div>-->
+<!--                  }-->
+<!--                </mat-error>-->
+<!--              </mat-form-field>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="supplier-address-contact-container">-->
+<!--            <div class="contact-container">-->
+<!--              <app-contact #contact></app-contact>-->
+<!--            </div>-->
+<!--            <div class="separator"></div>-->
+<!--            <div class="address-container">-->
+<!--              <app-address #address></app-address>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
       </form>
     </mat-card-content>
     <mat-card-actions>

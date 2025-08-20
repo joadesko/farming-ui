@@ -1,6 +1,6 @@
 import {Routes} from '@angular/router';
-import {isUserAuthenticated} from '../../shared/guard/access.guard';
-import {userResolver} from '../../shared/services/user/user.resolver';
+import {isUserAuthenticated} from '../shared/guard/access.guard';
+import {agentResolver} from '../shared/services/agent/agent.resolver';
 
 export const agentManagementRoutes: Routes = [
   {
@@ -15,11 +15,11 @@ export const agentManagementRoutes: Routes = [
     canActivate: [isUserAuthenticated],
   },
   {
-    path: ':userId',
+    path: ':agentId',
     loadComponent: () => import('./agent-detail/agent-detail.component').then(mod =>mod.AgentDetailComponent),
     canActivate: [isUserAuthenticated],
     resolve: {
-      user : userResolver
+      agent : agentResolver
     }
   }
 ]

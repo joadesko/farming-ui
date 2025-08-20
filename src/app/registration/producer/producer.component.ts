@@ -2,7 +2,7 @@ import {AfterViewInit, Component, inject, OnDestroy, OnInit, ViewChild} from '@a
 import {UserService} from '../../shared/services/user/user.service';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
 import {Router} from '@angular/router';
-import {UserColumnEnum, UserParamsModel} from '../../models/user/userParams.model';
+import {AgentColumnEnum, AgentParamsModel} from '../../models/agent/agent-params-model';
 import {TableDatasourceModel} from '../../models/tableDatasource/table-datasource.model';
 import {UserModel} from '../../models/user/user.model';
 import {Observable, Subscription} from 'rxjs';
@@ -70,7 +70,7 @@ export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
   displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'dateOfBirth', 'mainMobilePhone', 'numberOfFields', 'numberOfVerifiedFields'];
   pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
   showFirstLastButton = true;
-  queryParams: UserParamsModel = new UserParamsModel();
+  queryParams: AgentParamsModel = new AgentParamsModel();
   dataSource!: TableDatasourceModel<ProducerModel>;
   loadingStatus$: Observable<LoadingStatusEnum>;
   private subscriptions: Subscription[] = [];
@@ -120,15 +120,12 @@ export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
     this.queryParams.order = sort.direction === 'asc' ? OrderEnum.ASC : OrderEnum.DESC;
-    this.queryParams.sortColumn = sort.active as UserColumnEnum;
+    this.queryParams.sortColumn = sort.active as AgentColumnEnum;
     this.loadDataSource();
 
   }
 
   getProducerNames(row: ProducerModel) {
-    if (row.middleName!= null) {
-      return row.firstName + ' ' + row.middleName;
-    }
     return row.firstName;
   }
 

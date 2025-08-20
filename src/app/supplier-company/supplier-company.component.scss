@@ -1,16 +1,13 @@
-.agents-container {
+.company-container {
   mat-card{
     mat-card-header {
+      display: flex;
       justify-content: center;
-      mat-card-title{
-        margin-top: 1rem;
-      }
-      mat-card-actions {
-        margin-left: 5rem;
-      }
-      margin-bottom: 2rem;
+      align-items: center;
+      gap: 5rem;
     }
     mat-card-content {
+      margin-top: 0.5rem;
       mat-table {
         margin-bottom: 2rem;
         .selectable-row{
