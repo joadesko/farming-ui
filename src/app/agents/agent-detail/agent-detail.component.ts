@@ -104,8 +104,6 @@ export class AgentDetailComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getUserSessionData();
-    this.countryService.setContact(null);
-    this.countryService.setAddress(null);
     this.agentData = this.route.snapshot.data[this.routeDataName];
     this.subscription.push(this.regionValueChange$.subscribe(), this.departmentValueChange$.subscribe(), this.municipalityValueChange$.subscribe(), this.districtValueChange$.subscribe());
     this.loadCountryData().then(() => {
@@ -378,7 +376,6 @@ private createForm() {
       this.districtName.setValue(agentData.address.district);
       this.otherAddress.setValue(agentData.address.otherAddress);
     }
-    this.countryService.setAddress(agentData.address);
   }
 
   private async loadCountryData() {

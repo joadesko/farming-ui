@@ -93,7 +93,7 @@ export class AgentsComponent implements OnInit, AfterViewInit, OnDestroy {
   private errorHandler = inject(ErrorHandlerService)
   private router = inject(Router);
   private loadingService = inject(LoadingService);
-  protected displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'MOBILE_PHONE', 'AGENT_TYPE'];
+  readonly displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'MOBILE_PHONE', 'AGENT_TYPE'];
   protected pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
   protected showFirstLastButton = true;
   protected queryParams: AgentParamsModel = new AgentParamsModel();

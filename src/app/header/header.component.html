@@ -1,6 +1,6 @@
 <header>
   <div class="right-menu">
-    @if (isLoggedIn()) {
+    @if (isLoggedIn() && isInternalUser()) {
       <a class="menu-item" mat-button routerLink="/agents">
         <span>{{'app.header.agent' | translate}}</span>
       </a>
@@ -16,6 +16,17 @@
 
       <a class="menu-item" mat-button routerLink="/submissions">
         <span>{{'app.header.submission' | translate}}</span>
+      </a>
+    }
+    @if (isLoggedIn() && isCompanyUser()) {
+      <a class="menu-item" mat-button routerLink="/company">
+        <span>{{'app.header.company' | translate}}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/company/service-point">
+        <span>{{'app.header.service-point' | translate}}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/company/supplier">
+        <span>{{'app.header.company-supplier' | translate}}</span>
       </a>
     }
   </div>

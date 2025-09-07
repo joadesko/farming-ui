@@ -6,8 +6,10 @@
       "campaign": "Campagnes",
       "producer": "Producteurs",
       "suppliers-companies": "Fournisseurs",
-      "supplier": "Fournisseurs",
-      "submission": "Soumissions"
+      "service-point": "Point de service",
+      "submission": "Soumissions",
+      "company": "Compagnie",
+      "company-supplier": "Contrôleurs"
     },
     "account" : {
       "login" : {
@@ -130,6 +132,7 @@
         }
       },
       "form": {
+        "info": "Information de la compagnie",
         "title": "Création  / Modification de fournisseur",
         "label": {
           "company": "Compagnie",
@@ -142,6 +145,64 @@
             "firstName": "Prénom(s)",
             "mainPhone": "Numéro de téléphone",
             "cni":"Numéro de la carte d'identité"
+          }
+        }
+      }
+    },
+    "company-service-point": {
+      "page": {
+        "title": "Liste des points de service",
+        "add": "Ajouter un point de service",
+        "table": {
+          "column": {
+            "name": "Nom",
+            "address": "Adresse",
+            "localisation": "Localisation"
+          }
+        }
+      },
+      "form": {
+        "title": "Création  / Modification de point de service",
+        "label": {
+          "name": "Nom"
+        },
+        "action": {
+          "button": {
+            "cancel": "Annuler",
+            "save": "Enregistrer"
+          }
+        }
+      }
+    },
+    "company-supplier" : {
+      "page": {
+        "add": "Ajouter un contrôleur",
+        "table" : {
+          "title" : "Liste des contrôleurs",
+          "column" : {
+            "lastName": "Nom",
+            "firstName": "Prénom(s)",
+            "contact": "Contact"
+          }
+        }
+      },
+      "form" : {
+        "title": "Création / Modification de contrôleur",
+        "label": {
+          "lastName": "Nom",
+          "firstName": "Prénom(s)",
+          "cni": "Numéro de la carte d'identité nationale",
+          "mainPhone": "Numéro de téléphone principal",
+          "profile": {
+            "admin" : "Admin",
+            "controller" : "Contrôleur"
+          }
+
+        },
+        "action": {
+          "button": {
+            "cancel": "Annuler",
+            "save": "Enregistrer"
           }
         }
       }

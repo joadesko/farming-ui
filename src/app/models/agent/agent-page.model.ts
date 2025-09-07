@@ -1,7 +1,5 @@
 import {Contact} from '../contact.model';
 import {Address} from '../address.model';
-import {Transform} from 'class-transformer';
-import {formatToLocalDateFn, parseISODateFn} from '../../shared/converter/dateConvert';
 import {UserModel} from '../user/user.model';
 
 export class AgentPageModel extends UserModel {

@@ -14,8 +14,6 @@ export class CountryService {
   private contactData: Contact | null = null;
   private addressData: Address | null = null;
 
-  constructor() {}
-
   async getCountryData(countryCode: string) : Promise<CountryModel> {
     const url = `${environment.apiRoot}/country/${countryCode}`;
     const country$ = this.http.get<CountryModel>(url);

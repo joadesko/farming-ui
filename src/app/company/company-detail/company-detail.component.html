@@ -1,0 +1,107 @@
+<div class="company-container">
+  <mat-card appearance="raised">
+    <mat-card-header>
+      <mat-card-title>{{'app.supplier-company.form.info' | translate}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form">
+        <div class="form-fields-container">
+          <div class="left-container">
+            <div class="left-container-top">
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.supplier-company.form.label.company' | translate}}</mat-label>
+                <input matInput formControlName="companyName"/>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.supplier-company.form.label.registrationNumber'| translate}}</mat-label>
+                <input matInput formControlName="registrationNumber"/>
+              </mat-form-field>
+            </div>
+            <div class="left-container-bottom">
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.supplier-company.form.label.mainPhone' | translate}}</mat-label>
+                <input type="tel"
+                       matInput
+                       formControlName="companyPhone"/>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.supplier-company.form.label.email'| translate}}</mat-label>
+                <input matInput formControlName="companyEmail"/>
+              </mat-form-field>
+            </div>
+            <div class="address-container">
+              <div class="address-container-top">
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.form.address.region' | translate}}</mat-label>
+                  <mat-select formControlName="region">
+                    @for (reg of regions; track reg) {
+                      <mat-option [value]="reg.regionId">{{reg.name}}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.form.address.department' | translate}}</mat-label>
+                  <mat-select formControlName="department">
+                    @for (dep of departments; track dep) {
+                      <mat-option [value]="dep.departmentId">{{dep.name}}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="address-container-center">
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.form.address.municipality' | translate}}</mat-label>
+                  <mat-select formControlName="municipality">
+                    @for (mun of municipalities; track mun) {
+                      <mat-option [value]="mun.municipalityId">{{mun.name}}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="fill">
+                  <mat-label>{{'app.form.address.district' | translate}}</mat-label>
+                  <mat-select formControlName="district">
+                    @for (dis of districts; track dis) {
+                      <mat-option [value]="dis.districtId">{{dis.name}}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="address-container-bottom">
+                <mat-form-field>
+                  <mat-label>{{'app.form.address.otherAddress' | translate}}</mat-label>
+                  <input matInput formControlName="otherAddress"/>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+          <div class="separator"></div>
+          <div class="right-container">
+            <fieldset  class="company-admin-container">
+              <legend>{{'app.supplier-company.form.label.admin.title' | translate}}</legend>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.supplier-company.form.label.admin.lastName'| translate}}</mat-label>
+                <input matInput formControlName="adminFirstName"/>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.supplier-company.form.label.admin.firstName'| translate}}</mat-label>
+                <input matInput formControlName="adminLastName"/>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.supplier-company.form.label.admin.mainPhone' | translate}}</mat-label>
+                <input type="tel"
+                       matInput
+                       formControlName="adminPhone"/>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>{{'app.supplier-company.form.label.admin.cni'| translate }}</mat-label>
+                <input matInput
+                       formControlName="adminCni"/>
+              </mat-form-field>
+            </fieldset>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+</div>

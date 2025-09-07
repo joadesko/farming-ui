@@ -1,6 +1,5 @@
 import {Component, inject, signal} from '@angular/core';
-import {FormBuilder, FormControl, FormsModule, NgForm, ReactiveFormsModule, Validators} from '@angular/forms';
-import {Router} from '@angular/router';
+import {FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {LoadingService} from '../../shared/services/loading/loading.service';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
 import {Observable} from 'rxjs';
@@ -21,7 +20,8 @@ import {triggerValidation} from '../../shared/utils/formUtils';
 import {ChangePasswordModel} from '../../models/account/changePassword.model';
 import {
   MAT_DIALOG_DATA,
-  MatDialog, MatDialogActions,
+  MatDialog,
+  MatDialogActions,
   MatDialogConfig,
   MatDialogContent,
   MatDialogRef,

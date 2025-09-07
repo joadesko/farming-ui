@@ -1,0 +1,64 @@
+.company-container{
+  mat-card{
+    mat-card-header{
+      margin-bottom: 2rem;
+    }
+    mat-card-content{
+      form{
+        .form-fields-container{
+          display: flex;
+          .left-container{
+            display: flex;
+            flex-direction: column;
+            flex: 2;
+            .left-container-top, .left-container-bottom {
+              display: flex;
+              flex-direction: row;
+              :first-child {
+                margin-right: 1rem;
+              }
+              mat-form-field{
+                width: 50%;
+              }
+            }
+            .address-container{
+              display: flex;
+              flex-direction: column;
+              .address-container-top, .address-container-center {
+                display: flex;
+                flex-direction: row;
+                :first-child {
+                  margin-right: 1rem;
+                }
+                mat-form-field{
+                  width: 50%;
+                }
+              }
+              .address-container-bottom {
+                mat-form-field{
+                  width: 100%;
+                }
+              }
+            }
+          }
+          .separator {
+            flex: 0.1;
+          }
+          .right-container{
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            fieldset{
+              display: flex;
+              flex-direction: column;
+              mat-form-field{
+                margin-bottom: 0.5rem;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+}

@@ -1,0 +1,20 @@
+.company-service-point-container {
+  mat-card {
+    mat-card-content {
+      mat-dialog-content {
+        form {
+          .form-fields-container {
+            display: flex;
+            flex-direction: column;
+          }
+        }
+      }
+    }
+    mat-card-actions{
+      justify-content: center;
+      :first-child {
+        margin-right: 2rem;
+      }
+    }
+  }
+}

@@ -106,8 +106,6 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getUserSessionData();
-    this.countryService.setContact(null);
-    this.countryService.setAddress(null);
     this.subscription.push(this.regionValueChange$.subscribe(), this.departmentValueChange$.subscribe(),
       this.municipalityValueChange$.subscribe(), this.districtValueChange$.subscribe());
     this.loadCountryData().then(() => {
@@ -412,7 +410,7 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
       if (data.companyAdmin.contact) {
         this.adminPhone.setValue(data.companyAdmin.contact.mainMobilePhone);
       }
-      this.adminCni.setValue(data.companyAdmin.userId);
+      this.adminCni.setValue(data.companyAdmin.cni);
     }
 
   }

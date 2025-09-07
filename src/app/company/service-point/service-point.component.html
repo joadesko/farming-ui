@@ -1,0 +1,43 @@
+<div class="service-point-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title role="heading" class="table-title">{{'app.company-service-point.page.title'| translate}}</mat-card-title>
+      <mat-card-actions>
+        <button matTooltip="{{'app.company-service-point.page.add'| translate}}"  color="primary" mat-fab (click)="onAddServicePoint()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
+        <ng-container matColumnDef="NAME">
+          <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.company-service-point.page.table.column.name'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.name}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="ADDRESS">
+          <mat-header-cell mat-sort-header *matHeaderCellDef>{{'app.company-service-point.page.table.column.address'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{formatAddress(row.address)}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="LOCALIZATION">
+          <mat-header-cell *matHeaderCellDef>{{'app.company-service-point.page.table.column.localisation'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{formatLocalization(row.address)}} </mat-cell>
+        </ng-container>
+        <tr *matNoDataRow>
+          <app-loading-container [loadingStatus$]="loadingStatus$">
+            <td  [attr.colspan]="displayedColumns.length" class="center-text">
+              {{'common.table.empty'| translate}}
+            </td>
+          </app-loading-container>
+        </tr>
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>
+      </mat-table>
+    </mat-card-content>
+    <mat-card-footer>
+      <mat-paginator [length]="dataSource.totalElements"
+                     [pageSize]="queryParams.pageSize"
+                     [pageSizeOptions]="pageSizeOptions"
+                     [showFirstLastButtons]="showFirstLastButton"></mat-paginator>
+    </mat-card-footer>
+  </mat-card>
+</div>

@@ -1,13 +1,12 @@
 import {inject, Injectable} from '@angular/core';
-import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {UserModel} from '../../../models/user/user.model';
 import {environment} from '../../../../environments/environment';
 import {firstValueFrom, map, Observable} from 'rxjs';
 import {AgentParamsModel} from '../../../models/agent/agent-params-model';
 import {PageResponse} from '../../../models/tableDatasource/page-response.model';
-import {instanceToPlain, plainToInstance} from 'class-transformer';
+import {plainToInstance} from 'class-transformer';
 import {ProducerModel} from '../../../models/producer/producer.model';
-import {AgentModel} from '../../../models/agent/agent.model';
 
 @Injectable({
   providedIn: 'root'

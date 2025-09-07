@@ -1,0 +1,20 @@
+.service-point-container{
+  mat-card{
+    mat-card-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5rem;
+    }
+    mat-card-content {
+      margin-top: 0.5rem;
+      mat-table {
+        margin-bottom: 2rem;
+        .selectable-row{
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+}
