@@ -5,10 +5,7 @@ import {CountryService} from '../../shared/services/country/country.service';
 import {LoadingService} from '../../shared/services/loading/loading.service';
 import {Observable, Subscription, tap} from 'rxjs';
 import {SupplierCompanyModel} from '../../models/supplier-company/supplier-company.model';
-import {
-  FormGlobalErrorsComponent,
-  IFormGlobalError
-} from '../../shared/form-global-errors/form-global-errors.component';
+import {IFormGlobalError} from '../../shared/form-global-errors/form-global-errors.component';
 import {RegionModel} from '../../models/country/region.model';
 import {DepartmentModel} from '../../models/country/department.model';
 import {MunicipalityModel} from '../../models/country/municipality.model';
@@ -17,20 +14,13 @@ import {ActivatedRoute} from '@angular/router';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
 import {CountryEnum} from '../../models/country/country.enum';
 import {CustomDateFnsModule} from '../../shared/material/custom-date-fns.module';
-import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
+import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {MatFormField, MatFormFieldModule, MatLabel} from '@angular/material/form-field';
 import {MatInput, MatInputModule} from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
-import {ContactComponent} from '../../contact/contact.component';
-import {AddressComponent} from '../../address/address.component';
-import {MatButton} from '@angular/material/button';
-import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
 import {TranslateModule} from '@ngx-translate/core';
-import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
-import {AsyncPipe} from '@angular/common';
-import {MatAutocomplete, MatAutocompleteTrigger} from '@angular/material/autocomplete';
+import {provideNgxMask} from 'ngx-mask';
 import {MatOption, MatSelect} from '@angular/material/select';
-import {FormControlErrorsComponent} from '../../shared/form-control-errors/form-control-errors.component';
 
 @Component({
   selector: 'app-company-detail',
@@ -47,19 +37,8 @@ import {FormControlErrorsComponent} from '../../shared/form-control-errors/form-
     MatInputModule,
     MatFormFieldModule,
     MatIconModule,
-    ContactComponent,
-    AddressComponent,
-    MatCardActions,
-    MatButton,
-    LoadingContainerComponent,
-    FormGlobalErrorsComponent,
     TranslateModule,
-    NgxMaskDirective,
-    AsyncPipe,
-    MatAutocomplete,
-    MatAutocompleteTrigger,
     MatOption,
-    FormControlErrorsComponent,
     MatSelect
   ],
   templateUrl: './company-detail.component.html',

@@ -59,7 +59,6 @@ import {ServicePointService} from '../../../shared/services/company/service-poin
     MatLabel,
     MatOption,
     MatSelect,
-    NgxMaskDirective,
     ReactiveFormsModule,
     TranslatePipe,
     MatDialogContent,

@@ -2,17 +2,13 @@ import {Component, inject, OnInit} from '@angular/core';
 import {Observable, Subscription} from 'rxjs';
 import {TranslateModule} from '@ngx-translate/core';
 import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
-import {MatAutocompleteTrigger, MatOption} from '@angular/material/autocomplete';
 import {CustomDateFnsModule} from '../../../shared/material/custom-date-fns.module';
 import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatFormField, MatFormFieldModule, MatLabel} from '@angular/material/form-field';
 import {MatInput, MatInputModule} from '@angular/material/input';
-import {MatSelect} from '@angular/material/select';
 import {AgentModel} from '../../../models/agent/agent.model';
 import {MatIconModule} from '@angular/material/icon';
-import {ContactComponent} from '../../../contact/contact.component';
-import {AddressComponent} from '../../../address/address.component';
 import {MatButton} from '@angular/material/button';
 import {
   LoadingContainerComponent
@@ -42,7 +38,7 @@ import {
 import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
 
 @Component({
-  selector: 'app-supplier-detail',
+  selector: 'app-company-supplier-detail',
   imports: [
     CustomDateFnsModule,
     MatCard,
@@ -56,18 +52,13 @@ import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
     MatInputModule,
     MatFormFieldModule,
     MatIconModule,
-    ContactComponent,
-    AddressComponent,
     MatCardActions,
     MatButton,
     LoadingContainerComponent,
     FormGlobalErrorsComponent,
     TranslateModule,
     NgxMaskDirective,
-    MatAutocompleteTrigger,
-    MatOption,
     FormControlErrorsComponent,
-    MatSelect,
     MatDialogContent,
     MatDialogActions,
     MatRadioGroup,

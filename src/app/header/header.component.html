@@ -1,33 +1,37 @@
 <header>
   <div class="right-menu">
-    @if (isLoggedIn() && isInternalUser()) {
-      <a class="menu-item" mat-button routerLink="/agents">
-        <span>{{'app.header.agent' | translate}}</span>
-      </a>
-      <a class="menu-item" mat-button routerLink="/suppliers-companies">
-        <span>{{'app.header.suppliers-companies' | translate}}</span>
-      </a>
-      <a class="menu-item" mat-button routerLink="/campaigns">
-        <span>{{'app.header.campaign' | translate}}</span>
-      </a>
-      <a class="menu-item" mat-button routerLink="/producers">
-        <span>{{'app.header.producer' | translate}}</span>
-      </a>
-
-      <a class="menu-item" mat-button routerLink="/submissions">
-        <span>{{'app.header.submission' | translate}}</span>
-      </a>
-    }
-    @if (isLoggedIn() && isCompanyUser()) {
-      <a class="menu-item" mat-button routerLink="/company">
-        <span>{{'app.header.company' | translate}}</span>
-      </a>
-      <a class="menu-item" mat-button routerLink="/company/service-point">
-        <span>{{'app.header.service-point' | translate}}</span>
-      </a>
-      <a class="menu-item" mat-button routerLink="/company/supplier">
-        <span>{{'app.header.company-supplier' | translate}}</span>
-      </a>
+    @if (isLoggedIn()) {
+      @if (isLoggedIn() && (isInternalUser() || isRootUser())) {
+        <a class="menu-item" mat-button routerLink="/administration">
+          <span>{{ 'app.header.administration' | translate }}</span>
+        </a>
+        <a class="menu-item" mat-button routerLink="/agents">
+          <span>{{ 'app.header.agent' | translate }}</span>
+        </a>
+        <a class="menu-item" mat-button routerLink="/suppliers-companies">
+          <span>{{ 'app.header.suppliers-companies' | translate }}</span>
+        </a>
+        <a class="menu-item" mat-button routerLink="/campaigns">
+          <span>{{ 'app.header.campaign' | translate }}</span>
+        </a>
+        <a class="menu-item" mat-button routerLink="/producers">
+          <span>{{ 'app.header.producer' | translate }}</span>
+        </a>
+        <a class="menu-item" mat-button routerLink="/submissions">
+          <span>{{ 'app.header.submission' | translate }}</span>
+        </a>
+      }
+      @if (isLoggedIn() && (isCompanyUser() || isRootUser())) {
+        <a class="menu-item" mat-button routerLink="/company">
+          <span>{{ 'app.header.company' | translate }}</span>
+        </a>
+        <a class="menu-item" mat-button routerLink="/company/service-point">
+          <span>{{ 'app.header.service-point' | translate }}</span>
+        </a>
+        <a class="menu-item" mat-button routerLink="/company/supplier">
+          <span>{{ 'app.header.company-supplier' | translate }}</span>
+        </a>
+      }
     }
   </div>
   <div class="left-menu">

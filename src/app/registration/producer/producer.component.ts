@@ -1,10 +1,8 @@
 import {AfterViewInit, Component, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {UserService} from '../../shared/services/user/user.service';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
 import {Router} from '@angular/router';
 import {AgentColumnEnum, AgentParamsModel} from '../../models/agent/agent-params-model';
 import {TableDatasourceModel} from '../../models/tableDatasource/table-datasource.model';
-import {UserModel} from '../../models/user/user.model';
 import {Observable, Subscription} from 'rxjs';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
 import {MatSort, MatSortHeader, Sort} from '@angular/material/sort';
@@ -24,12 +22,14 @@ import {
   MatRowDef,
   MatTable
 } from '@angular/material/table';
-import {DatePipe} from '@angular/common';
 import {LoadingService} from '../../shared/services/loading/loading.service';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
 import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
 import {TranslateModule} from '@ngx-translate/core';
 import {ProducerModel} from '../../models/producer/producer.model';
+import {ProducerService} from '../../shared/services/producer/producer.service';
+import {ProducerPageModel} from '../../models/producer/producer-page.model';
+import {ProducerColumnEnum, ProducerParamsModel} from '../../models/producer/producer-params-model';
 
 @Component({
   selector: 'app-producer',
@@ -50,7 +50,6 @@ import {ProducerModel} from '../../models/producer/producer.model';
     MatSort,
     MatCardFooter,
     MatPaginator,
-    DatePipe,
     MatSortHeader,
     MatCardHeader,
     MatCardTitle,
@@ -63,15 +62,15 @@ import {ProducerModel} from '../../models/producer/producer.model';
   providers: [LoadingService]
 })
 export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
-  private userService = inject(UserService);
+  private producerService = inject(ProducerService);
   private errorHandler = inject(ErrorHandlerService);
   private loadingService = inject(LoadingService);
   private router = inject(Router);
-  displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'dateOfBirth', 'mainMobilePhone', 'numberOfFields', 'numberOfVerifiedFields'];
+  displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'MAIN_MOBILE_PHONE', 'NUMBER_OF_FIELDS', 'NUMBER_OF_VERIFIED_FIELDS'];
   pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
   showFirstLastButton = true;
-  queryParams: AgentParamsModel = new AgentParamsModel();
-  dataSource!: TableDatasourceModel<ProducerModel>;
+  queryParams: ProducerParamsModel = new ProducerParamsModel();
+  dataSource!: TableDatasourceModel<ProducerPageModel>;
   loadingStatus$: Observable<LoadingStatusEnum>;
   private subscriptions: Subscription[] = [];
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -82,14 +81,14 @@ export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.dataSource = new TableDatasourceModel<ProducerModel>(
-      this.userService,
+    this.dataSource = new TableDatasourceModel<ProducerPageModel>(
+      this.producerService,
       this.errorHandler,
       this.loadingService,
       null,
-      (args: void | any[]): Observable<PageResponse<ProducerModel>> => {
+      (args: void | any[]): Observable<PageResponse<ProducerPageModel>> => {
         if (args) {
-          return this.userService.getProducers(args[0]);
+          return this.producerService.retrieveProducers(args[0]);
         } else {
           throw new Error('Wrong number of arguments');
         }
@@ -120,21 +119,11 @@ export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
     this.queryParams.order = sort.direction === 'asc' ? OrderEnum.ASC : OrderEnum.DESC;
-    this.queryParams.sortColumn = sort.active as AgentColumnEnum;
+    this.queryParams.sortColumn = sort.active as ProducerColumnEnum;
     this.loadDataSource();
 
   }
 
-  getProducerNames(row: ProducerModel) {
-    return row.firstName;
-  }
-
-  getNumberOfFields(row: ProducerModel) {
-    return row.fields ? row.fields.length : 0;
-  }
-  getNumberOfVerifiedFields(row: ProducerModel) {
-    return row.fields ? row.fields.filter(value => value.verified).length : 0;
-  }
   private loadDataSource(): void {
     this.dataSource.load([this.queryParams]);
   }

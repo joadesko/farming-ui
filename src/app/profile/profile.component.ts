@@ -64,13 +64,6 @@ export class ProfileComponent implements OnInit {
       placeOfBirth: this.formBuilder.control<string | null>(null),
       cni: this.formBuilder.control<string | null>(null),
       mainMobilePhone: this.formBuilder.control<string | undefined |null>(null),
-      secondMobilePhone: this.formBuilder.control<string | undefined |null>(null),
-      phone: this.formBuilder.control<string | undefined |null>(null),
-      email: this.formBuilder.control<string | undefined |null>(null),
-      regionName: this.formBuilder.control<string | undefined |null>(null),
-      departmentName: this.formBuilder.control<string | undefined |null>(null),
-      cityName: this.formBuilder.control<string | undefined |null>(null),
-      streetDistrict: this.formBuilder.control<string | undefined |null>(null),
     });
   }
 
@@ -93,14 +86,7 @@ export class ProfileComponent implements OnInit {
     this.form.controls.dateOfBirth.setValue(userData.dateOfBirth);
     this.form.controls.placeOfBirth.setValue(userData.placeOfBirth);
     this.form.controls.cni.setValue(userData.cni);
-    this.form.controls.regionName.setValue(userData.address?.region);
-    this.form.controls.departmentName.setValue(userData.address?.department);
-    //this.form.controls.cityName.setValue(userData.address?.city);
-    //this.form.controls.streetDistrict.setValue(userData.address?.streetDistrict);
     this.form.controls.mainMobilePhone.setValue(userData.contact?.mainMobilePhone);
-    this.form.controls.secondMobilePhone.setValue(userData.contact?.secondMobilePhone);
-    this.form.controls.phone.setValue(userData.contact?.phone);
-    this.form.controls.email.setValue(userData.contact?.email);
 
   }
 

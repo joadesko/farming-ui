@@ -1,15 +1,8 @@
 import {AfterViewInit, Component, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {UserModel} from '../models/user/user.model';
-import {
-  MatCard,
-  MatCardActions,
-  MatCardContent,
-  MatCardFooter,
-  MatCardHeader,
-  MatCardTitle
-} from '@angular/material/card';
+import {MatCard, MatCardContent, MatCardFooter, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {MatTooltip} from '@angular/material/tooltip';
-import {MatFabButton, MatMiniFabButton} from '@angular/material/button';
+import {MatFabButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
 import {
   MatCell,
@@ -53,9 +46,7 @@ import {AgentCriteriaModel} from '../models/agent/agent-page.model';
   imports: [
     MatCard,
     MatCardHeader,
-    MatCardActions,
     MatTooltip,
-    MatMiniFabButton,
     MatCardContent,
     MatIcon,
     MatCardTitle,
@@ -73,7 +64,6 @@ import {AgentCriteriaModel} from '../models/agent/agent-page.model';
     MatSort,
     MatCardFooter,
     MatPaginator,
-    DatePipe,
     MatSortHeader,
     LoadingContainerComponent,
     TranslateModule,

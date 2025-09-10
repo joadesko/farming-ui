@@ -9,9 +9,7 @@ import {MatError} from '@angular/material/form-field';
   selector: 'app-form-control-errors',
   standalone: true,
   imports: [
-    TranslateModule,
-    NgIf,
-    MatError
+    TranslateModule
   ],
   templateUrl: './form-control-errors.component.html'
 })

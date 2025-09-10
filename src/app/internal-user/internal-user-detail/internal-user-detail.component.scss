@@ -1,0 +1,27 @@
+.internal-user-detail-container{
+  mat-card {
+    mat-card-content {
+      mat-dialog-content {
+        form {
+          .supplier-detail-form-fields {
+            display: flex;
+            flex-direction: column;
+            .admin-profile-container{
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: start;
+            }
+          }
+        }
+      }
+    }
+    mat-card-actions{
+      justify-content: center;
+      :first-child {
+        margin-right: 2rem;
+      }
+    }
+  }
+
+}

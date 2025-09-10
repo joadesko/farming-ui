@@ -1,0 +1,54 @@
+<div class="internal-user-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <div class="internal-user-type-container">
+        <mat-form-field appearance="outline">
+          <mat-label>{{'app.internal-user.page.profile'| translate}}</mat-label>
+          <mat-select [(ngModel)]="profileCode" (selectionChange)="onProfileCodeChange()">
+            @for (option of internalUserProfiles; track option) {
+              <mat-option [value]="option.code">{{ option.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="add-internal-user-container">
+        <button matTooltip="{{'app.internal-user.page.add'| translate}}"  color="primary" mat-fab (click)="onAddInternalUser()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-card-title role="heading" class="table-title">{{'app.internal-user.page.title'| translate}}</mat-card-title>
+      <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
+        <ng-container matColumnDef="LAST_NAME">
+          <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.internal-user.page.table.column.lastName'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.lastName}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="FIRST_NAME">
+          <mat-header-cell mat-sort-header *matHeaderCellDef>{{'app.internal-user.page.table.column.firstName'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.firstName}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="MAIN_MOBILE_PHONE">
+          <mat-header-cell *matHeaderCellDef>{{'app.internal-user.page.table.column.contact'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.contact?.mainMobilePhone}} </mat-cell>
+        </ng-container>
+        <tr *matNoDataRow>
+          <app-loading-container [loadingStatus$]="loadingStatus$">
+            <td  [attr.colspan]="displayedColumns.length" class="center-text">
+              {{'common.table.empty'| translate}}
+            </td>
+          </app-loading-container>
+        </tr>
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>
+      </mat-table>
+    </mat-card-content>
+    <mat-card-footer>
+      <mat-paginator [length]="dataSource.totalElements"
+                     [pageSize]="queryParams.pageSize"
+                     [pageSizeOptions]="pageSizeOptions"
+                     [showFirstLastButtons]="showFirstLastButton"></mat-paginator>
+    </mat-card-footer>
+  </mat-card>
+</div>
+

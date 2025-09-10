@@ -27,7 +27,8 @@ import {SupplierCompanyService} from '../shared/services/supplier-company/suppli
 import {OrderEnum} from '../shared/enum/order.enum';
 import {
   MatCell,
-  MatCellDef, MatColumnDef,
+  MatCellDef,
+  MatColumnDef,
   MatHeaderCell,
   MatHeaderCellDef,
   MatHeaderRow,
@@ -41,20 +42,17 @@ import {LoadingContainerComponent} from '../shared/loading-container/loading-con
 import {LoadingService} from '../shared/services/loading/loading.service';
 import {ErrorHandlerService} from '../shared/services/errorHandler/errorHandler.service';
 import {DatePipe} from '@angular/common';
-import {MatFormField, MatLabel} from '@angular/material/form-field';
-import {MatOption} from '@angular/material/core';
-import {MatSelect} from '@angular/material/select';
+import {MatFormField} from '@angular/material/form-field';
 import {FormsModule} from '@angular/forms';
 
 
 @Component({
-  selector: 'app-company',
+  selector: 'supplier-company',
   imports: [
     MatCard,
     MatCardHeader,
     MatCardActions,
     MatTooltip,
-    MatMiniFabButton,
     MatCardContent,
     MatIcon,
     MatCardTitle,
@@ -72,14 +70,9 @@ import {FormsModule} from '@angular/forms';
     MatSort,
     MatCardFooter,
     MatPaginator,
-    DatePipe,
     MatSortHeader,
     LoadingContainerComponent,
     TranslateModule,
-    MatFormField,
-    MatLabel,
-    MatOption,
-    MatSelect,
     FormsModule,
     MatFabButton
   ],

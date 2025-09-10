@@ -8,7 +8,7 @@ import {
   MatCardTitle
 } from '@angular/material/card';
 import {MatTooltip} from '@angular/material/tooltip';
-import {MatFabButton, MatMiniFabButton} from '@angular/material/button';
+import {MatFabButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
 import {
   MatCell,
@@ -27,17 +27,11 @@ import {MatSort, MatSortHeader, Sort} from '@angular/material/sort';
 import {Observable, Subscription} from 'rxjs';
 import {ActivatedRoute} from '@angular/router';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
-import {DatePipe} from '@angular/common';
 import {TranslateModule} from '@ngx-translate/core';
-import {MatFormField, MatLabel} from '@angular/material/form-field';
-import {MatOption} from '@angular/material/core';
-import {MatSelect} from '@angular/material/select';
 import {FormsModule} from '@angular/forms';
-import {CompanyServicePointModel} from '../../models/company/service-point/company-service-point.model';
 import {SupplierCompanyModel} from '../../models/supplier-company/supplier-company.model';
 import {NotificationService} from '../../shared/services/notification/notification.service';
 import {MatDialog} from '@angular/material/dialog';
-import {openServicePointModal} from '../service-point/service-point-detail/service-point-detail.component';
 import {NotificationEnum} from '../../shared/enum/notification.enum';
 import {LoadingService} from '../../shared/services/loading/loading.service';
 import {SupplierService} from '../../shared/services/company/supplier/supplier.service';
@@ -62,7 +56,6 @@ import {openSupplierDetailModal} from './supplier-detail/supplier-detail.compone
     MatCardHeader,
     MatCardActions,
     MatTooltip,
-    MatMiniFabButton,
     MatCardContent,
     MatIcon,
     MatCardTitle,
@@ -80,14 +73,9 @@ import {openSupplierDetailModal} from './supplier-detail/supplier-detail.compone
     MatSort,
     MatCardFooter,
     MatPaginator,
-    DatePipe,
     MatSortHeader,
     LoadingContainerComponent,
     TranslateModule,
-    MatFormField,
-    MatLabel,
-    MatOption,
-    MatSelect,
     FormsModule,
     MatFabButton
   ],

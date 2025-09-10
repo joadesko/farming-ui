@@ -4,7 +4,6 @@ import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandl
 import {CountryService} from '../../shared/services/country/country.service';
 import {LoadingService} from '../../shared/services/loading/loading.service';
 import {NotificationService} from '../../shared/services/notification/notification.service';
-import {AddressComponent} from '../../address/address.component';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Observable, Subscription, tap} from 'rxjs';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
@@ -29,9 +28,6 @@ import {
 import {CustomDateFnsModule} from '../../shared/material/custom-date-fns.module';
 import {MatInput, MatInputModule} from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
-import {ContactComponent} from '../../contact/contact.component';
-import {AsyncPipe} from '@angular/common';
-import {MatAutocomplete, MatAutocompleteTrigger} from '@angular/material/autocomplete';
 import {RegionModel} from '../../models/country/region.model';
 import {DepartmentModel} from '../../models/country/department.model';
 import {MunicipalityModel} from '../../models/country/municipality.model';
@@ -57,17 +53,12 @@ import {SupplierCompanyService} from '../../shared/services/supplier-company/sup
     MatInputModule,
     MatFormFieldModule,
     MatIconModule,
-    ContactComponent,
-    AddressComponent,
     MatCardActions,
     MatButton,
     LoadingContainerComponent,
     FormGlobalErrorsComponent,
     TranslateModule,
     NgxMaskDirective,
-    AsyncPipe,
-    MatAutocomplete,
-    MatAutocompleteTrigger,
     MatOption,
     FormControlErrorsComponent,
     MatSelect

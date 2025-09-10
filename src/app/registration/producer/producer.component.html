@@ -11,23 +11,19 @@
         </ng-container>
         <ng-container matColumnDef="FIRST_NAME">
           <mat-header-cell mat-sort-header *matHeaderCellDef>{{'app.producer.table.column.name'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{getProducerNames(row)}} </mat-cell>
+          <mat-cell *matCellDef="let row"> {{row.firstName}} </mat-cell>
         </ng-container>
-        <ng-container matColumnDef="dateOfBirth">
-          <mat-header-cell *matHeaderCellDef>{{'app.producer.table.column.dateOfBirth'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{row.dateOfBirth | date : 'yyyy-MM-dd'}} </mat-cell>
-        </ng-container>
-        <ng-container matColumnDef="mainMobilePhone">
+        <ng-container matColumnDef="MAIN_MOBILE_PHONE">
           <mat-header-cell *matHeaderCellDef>{{'app.producer.table.column.contact'| translate}}</mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.contact?.mainMobilePhone}} </mat-cell>
         </ng-container>
-        <ng-container matColumnDef="numberOfFields">
+        <ng-container matColumnDef="NUMBER_OF_FIELDS">
           <mat-header-cell *matHeaderCellDef>{{'app.producer.table.column.numberOfFields'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{getNumberOfFields(row)}} </mat-cell>
+          <mat-cell *matCellDef="let row"> {{row.numberOfFields}} </mat-cell>
         </ng-container>
-        <ng-container matColumnDef="numberOfVerifiedFields">
+        <ng-container matColumnDef="NUMBER_OF_VERIFIED_FIELDS">
           <mat-header-cell *matHeaderCellDef>{{'app.producer.table.column.numberOfVerifiedFields'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{getNumberOfVerifiedFields(row)}} </mat-cell>
+          <mat-cell *matCellDef="let row"> {{row.numberOfVerifiedFields}} </mat-cell>
         </ng-container>
         <tr *matNoDataRow>
           <app-loading-container [loadingStatus$]="loadingStatus$">

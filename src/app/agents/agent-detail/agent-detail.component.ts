@@ -7,8 +7,6 @@ import {MatInput, MatInputModule} from '@angular/material/input';
 import {CustomDateFnsModule} from '../../shared/material/custom-date-fns.module';
 
 import {MatIconModule} from '@angular/material/icon';
-import {AddressComponent} from '../../address/address.component';
-import {ContactComponent} from '../../contact/contact.component';
 import {MatButton} from '@angular/material/button';
 import {triggerValidation} from '../../shared/utils/formUtils';
 import {Contact} from '../../models/contact.model';
@@ -31,7 +29,7 @@ import {NotificationEnum} from '../../shared/enum/notification.enum';
 import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
 import {AgentService} from '../../shared/services/agent/agent.service';
 import {AgentTypeModel} from '../../models/agent/agent-type.model';
-import {MatAutocompleteTrigger, MatOption} from '@angular/material/autocomplete';
+import {MatOption} from '@angular/material/autocomplete';
 import {FormControlErrorsComponent} from '../../shared/form-control-errors/form-control-errors.component';
 import {AgentModel} from '../../models/agent/agent.model';
 import {MatSelect} from '@angular/material/select';
@@ -56,15 +54,12 @@ import {DistrictModelModel} from '../../models/country/district.model';
     MatInputModule,
     MatFormFieldModule,
     MatIconModule,
-    ContactComponent,
-    AddressComponent,
     MatCardActions,
     MatButton,
     LoadingContainerComponent,
     FormGlobalErrorsComponent,
     TranslateModule,
     NgxMaskDirective,
-    MatAutocompleteTrigger,
     MatOption,
     FormControlErrorsComponent,
     MatSelect

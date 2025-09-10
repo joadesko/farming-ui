@@ -1,99 +1,34 @@
-<div class="password-container">
-
-</div>
 <div class="profile-detail-container">
-  <mat-card appearance="outlined">
+  <mat-card appearance="raised">
     <div class="header-container">
       <mat-card-header>
-        <mat-card-title>{{'app.user.profile' | translate}}</mat-card-title>
+        <mat-card-title>{{ 'app.user.profile' | translate }}</mat-card-title>
       </mat-card-header>
-      <button mat-flat-button (click)="onChangePassword()" class="reset-password" color="primary">Modifier mot de passe</button>
+      <button mat-flat-button (click)="onChangePassword()" class="reset-password" color="primary">
+        {{ 'app.profile.update-password' | translate }}
+      </button>
     </div>
 
     <mat-card-content>
       <form [formGroup]="form">
         <div class="user-profile-form-fields">
-          <div class="identity-container">
-            <div class="identity-container-1">
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.user.form.label.lastName' | translate}}</mat-label>
-                <input matInput formControlName="lastName"/>
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label>{{'app.user.form.label.firstName'| translate}}</mat-label>
-                <input matInput formControlName="firstName"/>
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label>{{'app.user.form.label.middleName'| translate }}</mat-label>
-                <input matInput formControlName="middleName"/>
-              </mat-form-field>
-            </div>
-            <div class="separator"></div>
-            <div class="identity-container-2">
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.user.form.label.dateOfBirth'| translate }}</mat-label>
-                <input matInput formControlName="dateOfBirth" [matDatepicker]="dateOfBirthPicker">
-                <mat-datepicker-toggle matSuffix [for]="dateOfBirthPicker"></mat-datepicker-toggle>
-                <mat-datepicker  #dateOfBirthPicker></mat-datepicker>
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label>{{'app.user.form.label.placeOfBirth'| translate }}</mat-label>
-                <input matInput formControlName="placeOfBirth"/>
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label>{{'app.user.form.label.cni'| translate }}</mat-label>
-                <input matInput formControlName="cni"/>
-              </mat-form-field>
-            </div>
-          </div>
-          <div class="address-contact-container">
-          <fieldset>
-            <legend>{{'app.user.form.contact.legend' | translate}}</legend>
-            <div  class="contact-fields">
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.user.form.contact.mainMobilePhone' | translate}}</mat-label>
-                <span matTextPrefix>(+221) &nbsp;</span>
-                <input type="tel" matInput formControlName="mainMobilePhone"/>
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.user.form.contact.secondMobilePhone' | translate}}</mat-label>
-                <span matTextPrefix>(+221) &nbsp;</span>
-                <input type="tel" matInput  formControlName="secondMobilePhone"/>
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.user.form.contact.phone' | translate}}</mat-label>
-                <span matTextPrefix>(+221) &nbsp;</span>
-                <input type="tel" matInput formControlName="phone"/>
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.user.form.contact.email' | translate}}</mat-label>
-                <input type="email" matInput formControlName="email">
-              </mat-form-field>
-            </div>
-          </fieldset>
-          <div class="separator"></div>
-          <fieldset >
-              <legend>{{'app.user.form.address.legend' | translate}}</legend>
-              <div  class="address-fields">
-                <mat-form-field appearance="fill">
-                  <mat-label>{{'app.user.form.address.region' | translate}}</mat-label>
-                  <input matInput formControlName="regionName"/>
-                </mat-form-field>
-                <mat-form-field appearance="fill">
-                  <mat-label>{{'app.user.form.address.department' | translate}}</mat-label>
-                  <input matInput formControlName="departmentName"/>
-                </mat-form-field>
-                <mat-form-field appearance="fill">
-                  <mat-label>{{'app.user.form.address.city' | translate}}</mat-label>
-                  <input matInput formControlName="cityName"/>
-                </mat-form-field>
-                <mat-form-field>
-                  <mat-label>{{'app.user.form.address.streetDistrict' | translate}}</mat-label>
-                  <input matInput formControlName="streetDistrict"/>
-                </mat-form-field>
-              </div>
-            </fieldset>
-          </div>
+          <mat-form-field appearance="fill">
+            <mat-label>{{ 'app.user.form.label.lastName' | translate }}</mat-label>
+            <input matInput formControlName="lastName"/>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ 'app.user.form.label.firstName'| translate }}</mat-label>
+            <input matInput formControlName="firstName"/>
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>{{ 'app.user.form.contact.mainMobilePhone' | translate }}</mat-label>
+            <span matTextPrefix>(+221) &nbsp;</span>
+            <input type="tel" matInput formControlName="mainMobilePhone"/>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ 'app.user.form.label.cni'| translate }}</mat-label>
+            <input matInput formControlName="cni"/>
+          </mat-form-field>
         </div>
       </form>
     </mat-card-content>

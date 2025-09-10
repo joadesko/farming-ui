@@ -9,7 +9,11 @@
       "service-point": "Point de service",
       "submission": "Soumissions",
       "company": "Compagnie",
-      "company-supplier": "Contrôleurs"
+      "company-supplier": "Contrôleurs",
+      "administration": "Administration"
+    },
+    "profile": {
+      "update-password": "Modifier mot de passe"
     },
     "account" : {
       "login" : {
@@ -110,6 +114,47 @@
           "cni": "Numéro de la carte d'identité nationale",
           "mainPhone": "Numéro de téléphone principal",
           "agentType": "Type d'agent"
+        },
+        "action": {
+          "button": {
+            "cancel": "Annuler",
+            "save": "Enregistrer"
+          }
+        }
+      }
+    },
+    "internal-user" : {
+      "page": {
+        "profile": "Profil",
+        "title" : "Liste des Utilisateurs",
+        "add": "Ajouter un utilisateur",
+        "table" : {
+          "column" : {
+            "lastName": "Nom",
+            "firstName": "Prénom(s)",
+            "contact": "Contact"
+          }
+        }
+      },
+      "form" : {
+        "title": "Création / Modification de l'utilisateur",
+        "label": {
+          "lastName": "Nom",
+          "firstName": "Prénom(s)",
+          "cni": "Numéro de la carte d'identité nationale",
+          "mainPhone": "Numéro de téléphone principal",
+          "handlePermission": "Gestion des permissions",
+          "selectedAll": "Tout Sélectionner",
+          "deselectedAll": "Tout Déselectionner",
+          "role": {
+            "CREATE_AGENT": "Créer Agent",
+            "CREATE_SUPPLIER_COMPANY":  "Créer Fournisseurs",
+            "CREATE_CAMPAIGN": "Créer Campagne",
+            "PUBLISH_CAMPAIGN": "Publier Campagne",
+            "ALLOCATE_FERTILIZER": "Affecter des quotas d'engrais",
+            "APPROVE_FERTILIZER_REQUEST": "Approuver des demandes d'engrais",
+            "VIEW_STATISTICS": "Voir les statistiques"
+          }
         },
         "action": {
           "button": {

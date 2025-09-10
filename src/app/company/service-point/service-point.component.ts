@@ -10,7 +10,7 @@ import {
 import {MatIcon} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
 import {TranslateModule} from '@ngx-translate/core';
-import {MatFabButton, MatMiniFabButton} from '@angular/material/button';
+import {MatFabButton} from '@angular/material/button';
 import {ActivatedRoute} from '@angular/router';
 import {Observable, Subscription} from 'rxjs';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
@@ -28,10 +28,6 @@ import {
   MatRowDef,
   MatTable
 } from '@angular/material/table';
-import {DatePipe} from '@angular/common';
-import {MatFormField, MatLabel} from '@angular/material/form-field';
-import {MatOption} from '@angular/material/core';
-import {MatSelect} from '@angular/material/select';
 import {FormsModule} from '@angular/forms';
 import {ServicePointService} from '../../shared/services/company/service-point/service-point.service';
 import {
@@ -63,7 +59,6 @@ import {MatDialog} from '@angular/material/dialog';
     MatCardHeader,
     MatCardActions,
     MatTooltip,
-    MatMiniFabButton,
     MatCardContent,
     MatIcon,
     MatCardTitle,
@@ -84,10 +79,6 @@ import {MatDialog} from '@angular/material/dialog';
     MatSortHeader,
     LoadingContainerComponent,
     TranslateModule,
-    MatFormField,
-    MatLabel,
-    MatOption,
-    MatSelect,
     FormsModule,
     MatFabButton
   ],
