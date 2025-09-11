@@ -13,8 +13,3 @@ export class  ServicePointParamsModel {
   ) {}
 }
 
-export class ServicePointCriteriaModel {
-  constructor(
-    public companyId: number | null = null
-  ) {}
-}

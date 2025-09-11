@@ -36,7 +36,6 @@ import {NotificationEnum} from '../../shared/enum/notification.enum';
 import {LoadingService} from '../../shared/services/loading/loading.service';
 import {SupplierService} from '../../shared/services/company/supplier/supplier.service';
 import {
-  CompanySupplierCriteriaModel,
   CompanySupplierParamsModel,
   SupplierColumnEnum
 } from '../../models/company/supplier/company-supplier-param.model';
@@ -48,6 +47,7 @@ import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
 import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
 import {CompanyUserModel} from '../../models/company/supplier/company-user.model';
 import {openSupplierDetailModal} from './supplier-detail/supplier-detail.component';
+import {CompanyCriteria} from '../../models/company/company-criteria.model';
 
 @Component({
   selector: 'app-agents',
@@ -92,7 +92,7 @@ readonly displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'MOBILE_PHONE'];
   pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
   showFirstLastButton = true;
   queryParams: CompanySupplierParamsModel = new CompanySupplierParamsModel();
-  criteria: CompanySupplierCriteriaModel = new CompanySupplierCriteriaModel();
+  criteria: CompanyCriteria = new CompanyCriteria();
 
   dataSource!: TableDatasourceModel<CompanyUserModel>;
   loadingStatus$: Observable<LoadingStatusEnum>;

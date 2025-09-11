@@ -5,10 +5,10 @@ import {firstValueFrom, map, Observable} from 'rxjs';
 import {PageResponse} from '../../../../models/tableDatasource/page-response.model';
 import {instanceToPlain, plainToInstance} from 'class-transformer';
 import {
-  ServicePointCriteriaModel,
   ServicePointParamsModel
 } from '../../../../models/company/service-point/company-service-point-params.model';
 import {CompanyServicePointModel} from '../../../../models/company/service-point/company-service-point.model';
+import {CompanyCriteria} from '../../../../models/company/company-criteria.model';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +17,7 @@ export class ServicePointService {
   http = inject(HttpClient);
 
 
-  search(queryParams: ServicePointParamsModel, criteria: ServicePointCriteriaModel): Observable<PageResponse<CompanyServicePointModel>> {
+  search(queryParams: ServicePointParamsModel, criteria: CompanyCriteria): Observable<PageResponse<CompanyServicePointModel>> {
     const url = `${environment.apiRoot}/company-service-points`;
     return this.http
       .put<PageResponse<CompanyServicePointModel>>(url, instanceToPlain(criteria), {

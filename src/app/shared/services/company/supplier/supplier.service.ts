@@ -5,10 +5,10 @@ import {PageResponse} from '../../../../models/tableDatasource/page-response.mod
 import {environment} from '../../../../../environments/environment';
 import {instanceToPlain, plainToInstance} from 'class-transformer';
 import {
-  CompanySupplierCriteriaModel,
   CompanySupplierParamsModel
 } from '../../../../models/company/supplier/company-supplier-param.model';
 import {CompanyUserModel} from '../../../../models/company/supplier/company-user.model';
+import {CompanyCriteria} from '../../../../models/company/company-criteria.model';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +18,7 @@ export class SupplierService {
   http = inject(HttpClient);
 
 
-  search(queryParams: CompanySupplierParamsModel, criteria: CompanySupplierCriteriaModel): Observable<PageResponse<CompanyUserModel>> {
+  search(queryParams: CompanySupplierParamsModel, criteria: CompanyCriteria): Observable<PageResponse<CompanyUserModel>> {
     const url = `${environment.apiRoot}/suppliers`;
     return this.http
       .put<PageResponse<CompanyUserModel>>(url, instanceToPlain(criteria), {

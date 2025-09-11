@@ -32,7 +32,6 @@ import {FormsModule} from '@angular/forms';
 import {ServicePointService} from '../../shared/services/company/service-point/service-point.service';
 import {
   ServicePointColumnEnum,
-  ServicePointCriteriaModel,
   ServicePointParamsModel
 } from '../../models/company/service-point/company-service-point-params.model';
 import {
@@ -51,6 +50,7 @@ import {NotificationEnum} from '../../shared/enum/notification.enum';
 import {openServicePointModal} from './service-point-detail/service-point-detail.component';
 import {NotificationService} from '../../shared/services/notification/notification.service';
 import {MatDialog} from '@angular/material/dialog';
+import {CompanyCriteria} from '../../models/company/company-criteria.model';
 
 @Component({
   selector: 'app-service-point',
@@ -95,7 +95,7 @@ readonly displayedColumns = ['NAME', 'ADDRESS', 'LOCALIZATION'];
 pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
 showFirstLastButton = true;
 queryParams: ServicePointParamsModel = new ServicePointParamsModel();
-criteria: ServicePointCriteriaModel = new ServicePointCriteriaModel();
+criteria: CompanyCriteria = new CompanyCriteria();
 
 dataSource!: TableDatasourceModel<CompanyServicePointModel>;
 loadingStatus$: Observable<LoadingStatusEnum>;
