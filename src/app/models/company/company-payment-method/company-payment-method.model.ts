@@ -3,7 +3,7 @@ export class CompanyPaymentMethod {
               public companyId: number | null = null,
               public paymentMethodId: number | null = null,
               public paymentMethod: string | null = null,
-              public references: string[] | null = null,
+              public phoneNumbers: string[] | null = null,
               ){}
 }
 

@@ -1,0 +1,33 @@
+<div class="payment-method-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title role="heading" class="table-title">{{'app.company-payment-method.page.title'| translate}}</mat-card-title>
+      <mat-card-actions>
+        <button matTooltip="{{'app.company-payment-method.page.add'| translate}}"  color="primary" mat-fab (click)="onAddPaymentMethod()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+        <ng-container matColumnDef="PAYMENT_METHOD">
+          <mat-header-cell *matHeaderCellDef>{{'app.company-payment-method.page.table.column.paymentMethod'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.paymentMethod}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="REFERENCES">
+          <mat-header-cell *matHeaderCellDef>{{'app.company-payment-method.page.table.column.references'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{formatPhoneNumbers(row)}} </mat-cell>
+        </ng-container>
+        <tr *matNoDataRow>
+          <app-loading-container [loadingStatus$]="loadingStatus$">
+            <td  [attr.colspan]="displayedColumns.length" class="center-text">
+              {{'common.table.empty'| translate}}
+            </td>
+          </app-loading-container>
+        </tr>
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>
+      </mat-table>
+    </mat-card-content>
+  </mat-card>
+</div>

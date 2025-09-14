@@ -34,8 +34,8 @@ export class AgentService {
   }
 
   async retrieveAgentTypes(): Promise<AgentTypeModel[]> {
-    const agentTypes = this.http.get<AgentTypeModel[]>(`${environment.apiRoot}/agent-types`);
-    return firstValueFrom(agentTypes);
+    const agentTypes$ = this.http.get<AgentTypeModel[]>(`${environment.apiRoot}/agent-types`);
+    return firstValueFrom(agentTypes$);
   }
 
 

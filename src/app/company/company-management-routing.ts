@@ -1,7 +1,5 @@
 import {Routes} from '@angular/router';
 import {isUserAuthenticated} from '../shared/guard/access.guard';
-import {supplierCompanyResolver} from '../shared/services/supplier-company/supplier-company.resolver';
-import {agentResolver} from '../shared/services/agent/agent.resolver';
 import {companyResolver} from '../shared/services/company/company.resolver';
 
 export const companyManagementRoutes: Routes = [
@@ -17,6 +15,14 @@ export const companyManagementRoutes: Routes = [
   {
     path: 'service-point',
     loadComponent: () => import('./service-point/service-point.component').then(mod =>mod.ServicePointComponent),
+    canActivate: [isUserAuthenticated],
+    resolve: {
+      company : companyResolver
+    }
+  },
+  {
+    path: 'payment-method',
+    loadComponent: () => import('./payment-method/payment-method.component').then(mod =>mod.PaymentMethodComponent),
     canActivate: [isUserAuthenticated],
     resolve: {
       company : companyResolver

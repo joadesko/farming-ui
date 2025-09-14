@@ -10,6 +10,7 @@
       "submission": "Soumissions",
       "company": "Compagnie",
       "company-supplier": "Contrôleurs",
+      "company-payment-method": "méthode de paiement",
       "administration": "Administration"
     },
     "profile": {
@@ -178,7 +179,7 @@
       },
       "form": {
         "info": "Information de la compagnie",
-        "title": "Création  / Modification de fournisseur",
+        "title": "Création / Modification de fournisseur",
         "label": {
           "company": "Compagnie",
           "registrationNumber": "NINEA",
@@ -207,13 +208,46 @@
         }
       },
       "form": {
-        "title": "Création  / Modification de point de service",
+        "title": "Création / Modification de point de service",
         "label": {
           "name": "Nom"
         },
         "action": {
           "button": {
             "cancel": "Annuler",
+            "save": "Enregistrer"
+          }
+        }
+      }
+    },
+    "company-payment-method": {
+      "page": {
+        "title": "Méthodes de paiement",
+        "add": "Ajouter une méthode de paiement",
+        "table": {
+          "column": {
+            "paymentMethod": "Méthode de paiement",
+            "references": "Références"
+          }
+        }
+      },
+      "form": {
+        "title": "Création / Modification des méthodes de paiement",
+        "label": {
+          "paymentMethod": "Méthode de paiement",
+          "reference": "Référence",
+          "phoneNumber": "Numéro de téléphone",
+          "action": "Action",
+          "delete": "Supprimer"
+        },
+        "table": {
+          "title": "Références",
+          "action": "Ajouter"
+        },
+        "action": {
+          "button": {
+            "cancel": "Annuler",
+            "delete": "Supprimer",
             "save": "Enregistrer"
           }
         }
