@@ -73,7 +73,7 @@ import {Router} from '@angular/router';
   templateUrl: './submission.component.html',
   standalone: true,
   styleUrl: './submission.component.scss',
-  providers: [LoadingService]
+
 })
 export class SubmissionComponent implements OnInit,AfterViewInit,  OnDestroy{
   campaigns: CampaignModel[] = [];

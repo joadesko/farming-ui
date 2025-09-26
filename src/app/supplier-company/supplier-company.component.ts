@@ -10,7 +10,7 @@ import {
 import {MatIcon} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
 import {TranslateModule} from '@ngx-translate/core';
-import {MatFabButton, MatMiniFabButton} from '@angular/material/button';
+import {MatFabButton} from '@angular/material/button';
 import {Router} from '@angular/router';
 import {TableDatasourceModel} from '../models/tableDatasource/table-datasource.model';
 import {Observable, Subscription} from 'rxjs';
@@ -41,8 +41,6 @@ import {
 import {LoadingContainerComponent} from '../shared/loading-container/loading-container/loading-container.component';
 import {LoadingService} from '../shared/services/loading/loading.service';
 import {ErrorHandlerService} from '../shared/services/errorHandler/errorHandler.service';
-import {DatePipe} from '@angular/common';
-import {MatFormField} from '@angular/material/form-field';
 import {FormsModule} from '@angular/forms';
 
 
@@ -79,7 +77,7 @@ import {FormsModule} from '@angular/forms';
   templateUrl: './supplier-company.component.html',
   standalone: true,
   styleUrl: './supplier-company.component.scss',
-  providers: [LoadingService]
+
 })
 export class SupplierCompanyComponent implements OnInit, AfterViewInit, OnDestroy {
   private supplierCompanyService = inject(SupplierCompanyService);

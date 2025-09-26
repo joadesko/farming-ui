@@ -75,8 +75,7 @@ import {AgentCriteriaModel} from '../models/agent/agent-page.model';
     MatFabButton
   ],
   templateUrl: './agents.component.html',
-  styleUrl: './agents.component.scss',
-  providers: [LoadingService]
+  styleUrl: './agents.component.scss'
 })
 export class AgentsComponent implements OnInit, AfterViewInit, OnDestroy {
   private agentService = inject(AgentService);

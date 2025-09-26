@@ -3,6 +3,7 @@ import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {SupplierCompanyModel} from '../../../models/supplier-company/supplier-company.model';
 import {environment} from '../../../../environments/environment';
 import {firstValueFrom} from 'rxjs';
+import {PaymentMethod} from '../../../models/payment-method/payment-method.model';
 
 @Injectable({
   providedIn: 'root'

@@ -77,7 +77,7 @@ import {InternalUserService} from '../shared/services/internal-user/internal-use
   templateUrl: './internal-user.component.html',
   standalone: true,
   styleUrl: './internal-user.component.scss',
-  providers: [LoadingService]
+
 })
 export class InternalUserComponent implements OnInit, AfterViewInit, OnDestroy {
   private internalUserService = inject(InternalUserService);

@@ -12,12 +12,12 @@ export const campaignManagementRoutes: Routes = [
   },
   {
     path: 'add',
-    loadComponent: () => import('./campaign-detail/campaign-detail.component').then(mod =>mod.CampaignDetailComponent),
+    loadComponent: () => import('./campaign-step/campaign-step.component').then(mod =>mod.CampaignStepComponent),
     canActivate: [isUserAuthenticated],
   },
   {
     path: ':campaignId',
-    loadComponent: () => import('./campaign-detail/campaign-detail.component').then(mod =>mod.CampaignDetailComponent),
+    loadComponent: () => import('./campaign-step/campaign-step.component').then(mod =>mod.CampaignStepComponent),
     canActivate: [isUserAuthenticated],
     resolve: {
       campaign : campaignResolver

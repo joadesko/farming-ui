@@ -81,8 +81,7 @@ import {CompanyCriteria} from '../../models/company/company-criteria.model';
   ],
   templateUrl: './supplier.component.html',
   standalone: true,
-  styleUrl: './supplier.component.scss',
-  providers: [LoadingService]
+  styleUrl: './supplier.component.scss'
 })
 export class SupplierComponent implements OnInit, AfterViewInit, OnDestroy {
 private supplierService = inject(SupplierService);

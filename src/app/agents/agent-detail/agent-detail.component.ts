@@ -67,7 +67,7 @@ import {DistrictModelModel} from '../../models/country/district.model';
   templateUrl: './agent-detail.component.html',
   standalone: true,
   styleUrl: './agent-detail.component.scss',
-  providers: [LoadingService, provideNgxMask()]
+  providers: [provideNgxMask()]
 })
 export class AgentDetailComponent implements OnInit, OnDestroy {
   protected formBuilder = inject(FormBuilder);

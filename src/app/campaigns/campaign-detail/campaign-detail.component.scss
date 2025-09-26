@@ -1,34 +1,33 @@
-.campaign-detail-container {
-  mat-card{
-    mat-card-header{
-      mat-card-title{
-        margin-bottom: 2rem;
-      }
-    }
-    mat-card-actions {
-      display: flex;
-      justify-content: start;
-      :first-child {
-        margin-right: 2rem;
-        margin-left: 2rem;
-      }
-    }
-  }
-  .campaign-detail-form-fields{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    mat-form-field {
-      width: 48%;
-      padding: 5px;
-      margin-bottom: 0.5rem;
-    }
-    .campaign-date-ranges {
+form {
+  width: 50%;
+  mat-card-content {
+    .campaign-detail-form-fields {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-    }
 
+      .campaign-date-ranges {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        :first-child {
+          margin-right: 2rem;
+        }
+
+        mat-form-field {
+          width: 50%;
+        }
+      }
+
+    }
   }
 
+  mat-card-actions {
+    display: flex;
+    justify-content: start;
+
+    :first-child {
+      margin-right: 2rem;
+    }
+  }
 }

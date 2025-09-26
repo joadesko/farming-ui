@@ -1,0 +1,20 @@
+<div class="campaign-step-container">
+  <mat-card appearance="outlined">
+    <mat-horizontal-stepper class="mat-elevation-z5"
+                            labelPosition="bottom"
+                            [linear]="true" [formGroup]="stepsForm">
+      <mat-step [stepControl]="stepsForm">
+        <ng-template matStepLabel>Campagne</ng-template>
+        <app-campaign-detail></app-campaign-detail>
+      </mat-step>
+      <mat-step [stepControl]="stepsForm">
+        <ng-template matStepLabel>Allocation du Gouvernement</ng-template>
+        <app-campaign-government-allocation></app-campaign-government-allocation>
+      </mat-step>
+      <mat-step>
+        <ng-template matStepLabel>Répartition compagnie</ng-template>
+        <app-campaign-company-allocation></app-campaign-company-allocation>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </mat-card>
+</div>

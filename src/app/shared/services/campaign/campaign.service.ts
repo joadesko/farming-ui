@@ -6,6 +6,12 @@ import {environment} from '../../../../environments/environment';
 import {plainToInstance} from 'class-transformer';
 import {CampaignParamsModel} from '../../../models/campaign/campaignParams.model';
 import {CampaignModel} from '../../../models/campaign/campaign.model';
+import {
+  CampaignGovernmentAllocationFertilizerModel
+} from '../../../models/campaign/government-allocation/campaign-government-allocation-fertilizer.model';
+import {
+  CampaignCompanyAllocationFertilizerModel
+} from '../../../models/campaign/company-allocation/campaign-company-allocation-fertilizer.model';
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +19,17 @@ import {CampaignModel} from '../../../models/campaign/campaign.model';
 export class CampaignService {
 
   http = inject(HttpClient);
+
+  private _campaign: CampaignModel | null = null;
+
+
+  getCampaign(): CampaignModel | null {
+    return this._campaign;
+  }
+
+  setCampaign(value: CampaignModel | null) {
+    this._campaign = value;
+  }
 
   retrieveCampaigns(queryParams: CampaignParamsModel): Observable<PageResponse<CampaignModel>> {
     const url = `${environment.apiRoot}/campaigns`;
@@ -48,6 +65,25 @@ export class CampaignService {
     return firstValueFrom(campaign$);
   }
 
+  async createGovernmentAllocation(governmentAllocation: CampaignGovernmentAllocationFertilizerModel) : Promise<CampaignGovernmentAllocationFertilizerModel> {
+    const allocationData$ = this.http.post<CampaignGovernmentAllocationFertilizerModel>(`${environment.apiRoot}/campaigns/government-allocation`, governmentAllocation);
+    return firstValueFrom(allocationData$);
+  }
+
+  async updateGovernmentAllocation(governmentAllocation: CampaignGovernmentAllocationFertilizerModel) : Promise<CampaignGovernmentAllocationFertilizerModel> {
+    const allocationData$ = this.http.put<CampaignGovernmentAllocationFertilizerModel>(`${environment.apiRoot}/campaigns/government-allocation`, governmentAllocation);
+    return firstValueFrom(allocationData$);
+  }
+
+  async createCompanyAllocation(companyAllocation: CampaignCompanyAllocationFertilizerModel) : Promise<CampaignCompanyAllocationFertilizerModel> {
+    const allocationData$ = this.http.post<CampaignCompanyAllocationFertilizerModel>(`${environment.apiRoot}/campaigns/company-allocation`, companyAllocation);
+    return firstValueFrom(allocationData$);
+  }
+
+  async updateCompanyAllocation(companyAllocation: CampaignCompanyAllocationFertilizerModel) : Promise<CampaignCompanyAllocationFertilizerModel> {
+    const allocationData$ = this.http.put<CampaignCompanyAllocationFertilizerModel>(`${environment.apiRoot}/campaigns/company-allocation`, companyAllocation);
+    return firstValueFrom(allocationData$);
+  }
 
 
 }

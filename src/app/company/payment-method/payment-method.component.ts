@@ -62,9 +62,7 @@ import {NotificationEnum} from '../../shared/enum/notification.enum';
   ],
   templateUrl: './payment-method.component.html',
   standalone: true,
-  styleUrl: './payment-method.component.scss',
-  providers: [LoadingService]
-
+  styleUrl: './payment-method.component.scss'
 })
 export class PaymentMethodComponent implements OnInit {
   private paymentMethodService = inject(PaymentMethodService);

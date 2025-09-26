@@ -84,8 +84,7 @@ import {CompanyCriteria} from '../../models/company/company-criteria.model';
   ],
   templateUrl: './service-point.component.html',
   standalone: true,
-  styleUrl: './service-point.component.scss',
-  providers: [LoadingService]
+  styleUrl: './service-point.component.scss'
 })
 export class ServicePointComponent implements OnInit, AfterViewInit, OnDestroy {
 private servicePointService = inject(ServicePointService);

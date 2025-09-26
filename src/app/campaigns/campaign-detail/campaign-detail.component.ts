@@ -1,10 +1,10 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {AbstractControl, FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {AbstractControl, FormBuilder, FormGroupDirective, ReactiveFormsModule, Validators} from '@angular/forms';
 import {CampaignService} from '../../shared/services/campaign/campaign.service';
 import {subMonths} from 'date-fns';
 import {CdkTextareaAutosize} from '@angular/cdk/text-field';
 import {MatFormField, MatFormFieldModule, MatLabel} from '@angular/material/form-field';
-import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
+import {MatCardActions, MatCardContent} from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
 import {dateRangeValidator} from '../../shared/validator/dateRangeValidator';
 import {triggerValidation} from '../../shared/utils/formUtils';
@@ -25,17 +25,16 @@ import {LoadingContainerComponent} from '../../shared/loading-container/loading-
 import {NotificationService} from '../../shared/services/notification/notification.service';
 import {Observable} from 'rxjs';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
-import {NotificationEnum} from '../../shared/enum/notification.enum';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
+import {MatStepper} from '@angular/material/stepper';
+import {FormControlErrorsComponent} from '../../shared/form-control-errors/form-control-errors.component';
+import {NotificationEnum} from '../../shared/enum/notification.enum';
 
 @Component({
   selector: 'app-campaign-detail',
   imports: [
     CustomDateFnsModule,
     CdkTextareaAutosize,
-    MatCard,
-    MatCardTitle,
-    MatCardHeader,
     ReactiveFormsModule,
     MatCardContent,
     MatFormField,
@@ -48,22 +47,26 @@ import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandl
     MatButton,
     TranslateModule,
     FormGlobalErrorsComponent,
-    LoadingContainerComponent
+    LoadingContainerComponent,
+    FormControlErrorsComponent
   ],
   templateUrl: './campaign-detail.component.html',
   standalone: true,
   styleUrl: './campaign-detail.component.scss',
-  providers: [LoadingService]
+
 })
 export class CampaignDetailComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
+  private formGroupDirective = inject(FormGroupDirective);
+  private stepper = inject(MatStepper);
   private errorHandler = inject(ErrorHandlerService);
   private campaignService = inject(CampaignService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private loadingService = inject(LoadingService);
   private notificationService = inject(NotificationService);
-  form = this.createForm();
+  campaignForm = this.createForm();
+
   private createdBy: string | null = null;
   private updatedBy: string | null = null;
   private campaignData!: CampaignModel;
@@ -74,6 +77,7 @@ export class CampaignDetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.getUserSessionData();
+    this.formGroupDirective.form.addControl('campaignForm', this.campaignForm);
     this.campaignData = this.route.snapshot.data["campaign"];
     if (this.campaignData) {
       this.createdBy = this.campaignData.createdBy;
@@ -82,13 +86,15 @@ export class CampaignDetailComponent implements OnInit {
   }
 
   get campaignId(){
-    return this.form.controls.campaignId;
+    return this.campaignForm.controls.campaignId;
   }
-  get name(){
-    return this.form.controls.name;
+
+  get name() {
+    return this.campaignForm.controls.name;
   }
-  get dateRanges(){
-    return this.form.controls.dateRanges;
+
+  get dateRanges() {
+    return this.campaignForm.controls.dateRanges;
   }
 
   get startedOn(){
@@ -99,30 +105,30 @@ export class CampaignDetailComponent implements OnInit {
   }
 
   get description(){
-    return this.form.controls.description;
+    return this.campaignForm.controls.description;
   }
 
   async onCancel() {
     await this.router.navigate(['/campaigns']);
   }
 
-  async save() {
+  async saveCampaign() {
     this.errors = [];
-    triggerValidation(this.form);
-    if (this.form.valid) {
+    triggerValidation(this.campaignForm);
+    if (this.campaignForm.valid) {
       this.loadingService.initLoadingCount();
       try {
         const campaign = this.convertFormToModel();
         if (campaign.campaignId != null) {
-          await this.campaignService.updateCampaign(campaign);
+          //await this.campaignService.updateCampaign(campaign);
           this.loadingService.decrementLoadingCount();
           this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
         } else {
-          await this.campaignService.createCampaign(campaign);
+           // this.campaignService.setCampaign(await this.campaignService.createCampaign(campaign));
           this.loadingService.decrementLoadingCount();
           this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
         }
-        await this.router.navigate(['/campaigns']);
+        this.stepper.next();
       } catch (error: any) {
         if (error.error?.errorCode) {
           this.loadingService.decrementLoadingCount();
@@ -153,15 +159,16 @@ export class CampaignDetailComponent implements OnInit {
       campaignId: this.formBuilder.control<number | null>(null),
       name: this.formBuilder.control<string | null>(null, Validators.required),
       dateRanges: this.formBuilder.group(
-{
-        startedOn: this.formBuilder.control<Date | null>(subMonths(new Date().setHours(0, 0, 0, 0), 0), Validators.required),
-        endedOn: this.formBuilder.control<Date | null>(null, ),
+        {
+          startedOn: this.formBuilder.control<Date | null>(subMonths(new Date().setHours(0, 0, 0, 0), 0), Validators.required),
+          endedOn: this.formBuilder.control<Date | null>(null,),
         },
-{validators: dateRangeValidator('startedOn', 'endedOn',null, true), updateOn: 'submit'}
+        {validators: dateRangeValidator('startedOn', 'endedOn', null, true), updateOn: 'submit'}
       ),
       description: this.formBuilder.control<string | null>(null),
     });
   }
+
   private convertFormToModel() {
     return new CampaignModel(
       this.campaignId.value,
@@ -176,8 +183,8 @@ export class CampaignDetailComponent implements OnInit {
 
   private getUserSessionData() {
     const json = localStorage.getItem(USER_STORAGE_KEY);
-    if(json){
-      const sessionModel =  JSON.parse(json) as SessionModel;
+    if (json) {
+      const sessionModel = JSON.parse(json) as SessionModel;
       this.createdBy = sessionModel.userId;
       this.updatedBy = sessionModel.userId;
     }

@@ -1,0 +1,20 @@
+.government-allocation-container {
+  mat-card-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+  }
+}
+
+.action-button-container {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+
+  :first-child {
+    margin-right: 2rem;
+  }
+}
+
+

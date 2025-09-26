@@ -67,8 +67,7 @@ import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
   templateUrl: './supplier-detail.component.html',
   standalone: true,
   styleUrl: './supplier-detail.component.scss',
-  providers: [LoadingService, provideNgxMask()]
-
+  providers: [provideNgxMask()]
 })
 export class SupplierDetailComponent implements OnInit {
   private formBuilder = inject(FormBuilder);

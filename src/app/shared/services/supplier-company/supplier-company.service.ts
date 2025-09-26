@@ -7,6 +7,7 @@ import {instanceToPlain, plainToInstance} from 'class-transformer';
 import {SupplierCompanyParamsModel} from '../../../models/supplier-company/supplier-company-params.model';
 import {SupplierCompanyModel} from '../../../models/supplier-company/supplier-company.model';
 import {AgentModel} from '../../../models/agent/agent.model';
+import {CompanyModel} from '../../../models/company/company.model';
 
 @Injectable({
   providedIn: 'root'
@@ -46,5 +47,11 @@ export class SupplierCompanyService {
     const supplierCompany$ = this.http.get<SupplierCompanyModel>(
       `${environment.apiRoot}/suppliers-companies/${companyId}`);
     return await firstValueFrom(supplierCompany$);
+  }
+
+  async retrieveAllCompanies(): Promise<CompanyModel[]> {
+    const companies$ = this.http.get<CompanyModel[]>(
+      `${environment.apiRoot}/suppliers-companies-list`);
+    return await firstValueFrom(companies$);
   }
 }

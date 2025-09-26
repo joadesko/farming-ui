@@ -53,7 +53,7 @@ type Login = {
   templateUrl: './login.component.html',
   standalone: true,
   styleUrl: './login.component.scss',
-  providers: [LoadingService, provideNgxMask()]
+  providers: [provideNgxMask()]
 })
 export class LoginComponent {
   private formBuilder = inject(FormBuilder);

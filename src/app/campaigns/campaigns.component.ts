@@ -68,7 +68,6 @@ import {TranslateModule} from "@ngx-translate/core";
         LoadingContainerComponent,
         TranslateModule
     ],
-  providers: [LoadingService],
   templateUrl: './campaigns.component.html',
   standalone: true,
   styleUrl: './campaigns.component.scss'

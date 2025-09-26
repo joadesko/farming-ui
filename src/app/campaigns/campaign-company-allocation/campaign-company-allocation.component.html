@@ -1,0 +1,113 @@
+<form [formGroup]="companyAllocationForm" class="company-allocation-container">
+  <mat-card-content>
+    <app-loading-container [loadingStatus$]="loadingStatus$" [templateRef]="content"/>
+    <ng-template #content>
+      @if (errors.length != 0) {
+        <app-form-global-errors class="adi-global-error" [errors]="errors"/>
+      }
+    </ng-template>
+    <div class="header-container">
+      <div class="company-search-container">
+        <mat-form-field appearance="fill">
+          <mat-label>{{'app.form.address.district' | translate}}</mat-label>
+          <mat-select formControlName="companyId">
+            @for (supplier of suppliers; track supplier) {
+              <mat-option [value]="supplier.companyId">{{supplier.companyName}}</mat-option>
+            }
+          </mat-select>
+          <mat-error>
+            <app-form-control-errors [control]="companyId"></app-form-control-errors>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <mat-card-header>
+        <mat-card-title role="heading">Table d'allocation d'engrais</mat-card-title>
+        <mat-card-actions>
+          <button matTooltip="Ajouter un type d'engrais" color="primary" mat-fab
+                  (click)="onAddAllocationFertilizerType()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card-header>
+    </div>
+    <div class="company-allocation-table">
+      <mat-table [dataSource]="dataSource" class="mat-elevation-z8"
+                 formArrayName="governmentFertilizerAllocationArray">
+        <ng-container matColumnDef="FERTILIZER_TYPE">
+          <mat-header-cell class="mdc-floating-label--required"
+                           *matHeaderCellDef>Type d'engrais
+          </mat-header-cell>
+          <mat-cell *matCellDef="let i = index">
+            <ng-container formGroupName="{{i}}">
+              <mat-form-field>
+                <mat-select formControlName="fertilizerTypeId">
+                  @for (fType of fertilizerTypes; track fType) {
+                    <mat-option [value]="fType.id">{{ fType.name }}</mat-option>
+                  }
+                </mat-select>
+                <mat-error>
+                  <app-form-control-errors [control]="getFertilizerType(i)"></app-form-control-errors>
+                </mat-error>
+              </mat-form-field>
+            </ng-container>
+          </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="GRANTED_QUANTITY">
+          <mat-header-cell class="mdc-floating-label--required"
+                           *matHeaderCellDef>Quantité allouée
+          </mat-header-cell>
+          <mat-cell *matCellDef="let i = index">
+            <ng-container formGroupName="{{i}}">
+              <mat-form-field>
+                <input matInput formControlName="grantedQuantity"/>
+                <mat-error>
+                  <app-form-control-errors [control]="getGrantedQuantity(i)"></app-form-control-errors>
+                </mat-error>
+              </mat-form-field>
+            </ng-container>
+          </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="SELLING_UNIT_PRICE">
+          <mat-header-cell class="mdc-floating-label--required"
+                           *matHeaderCellDef>Prix unitaire de cession
+          </mat-header-cell>
+          <mat-cell *matCellDef="let i = index">
+            <ng-container formGroupName="{{i}}">
+              <mat-form-field>
+                <input matInput formControlName="sellingUnitPrice"/>
+                <mat-error>
+                  <app-form-control-errors [control]="getSellingUnitPrice(i)"></app-form-control-errors>
+                </mat-error>
+              </mat-form-field>
+            </ng-container>
+          </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="ACTION">
+          <mat-header-cell *matHeaderCellDef>{{ 'app.company-payment-method.form.label.action'| translate }}
+          </mat-header-cell>
+          <mat-cell *matCellDef="let i = index">
+            <mat-icon (click)="removeGovernmentFertilizerTYpeAllocation(i)"
+                      matTooltip="{{ 'app.company-payment-method.form.label.delete'| translate }}"
+                      color="warn">delete
+            </mat-icon>
+          </mat-cell>
+        </ng-container>
+        <tr *matNoDataRow>
+          <td [attr.colspan]="displayColumns.length" class="center-text">
+            {{ 'common.table.empty'| translate }}
+          </td>
+        </tr>
+        <mat-header-row *matHeaderRowDef="displayColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayColumns"></mat-row>
+      </mat-table>
+    </div>
+  </mat-card-content>
+  <mat-card-actions class="action-button-container">
+    <button mat-raised-button color="basic"
+            (click)="onCancel()">{{ 'app.campaign.form.button.cancel'| translate }}
+    </button>
+    <button mat-raised-button color="primary"
+            (click)="saveCompanyAllocation()">{{ 'app.campaign.form.button.save'| translate }}
+    </button>
+  </mat-card-actions>
+</form>

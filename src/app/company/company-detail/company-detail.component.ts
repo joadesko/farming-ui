@@ -44,7 +44,7 @@ import {MatOption, MatSelect} from '@angular/material/select';
   templateUrl: './company-detail.component.html',
   standalone: true,
   styleUrl: './company-detail.component.scss',
-  providers: [LoadingService, provideNgxMask()]
+  providers: [provideNgxMask()]
 
 })
 export class CompanyDetailComponent implements OnInit, OnDestroy {

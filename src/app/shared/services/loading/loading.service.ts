@@ -2,7 +2,9 @@ import { Injectable } from '@angular/core';
 import {BehaviorSubject} from 'rxjs';
 import {LoadingStatusEnum} from '../../enum/loadingStatus.enum';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class LoadingService {
   loadingStatusSub: BehaviorSubject<LoadingStatusEnum> = new BehaviorSubject<LoadingStatusEnum>(LoadingStatusEnum.SUCCESS);
   private loadingCount = 0;

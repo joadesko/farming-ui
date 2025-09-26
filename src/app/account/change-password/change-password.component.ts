@@ -55,8 +55,7 @@ type changePassword = {
   ],
   templateUrl: './change-password.component.html',
   standalone: true,
-  styleUrl: './change-password.component.scss',
-  providers: [LoadingService]
+  styleUrl: './change-password.component.scss'
 
 })
 export class ChangePasswordComponent {

@@ -38,7 +38,7 @@ import {NotificationEnum} from '../shared/enum/notification.enum';
   templateUrl: './profile.component.html',
   standalone: true,
   styleUrl: './profile.component.scss',
-  providers: [LoadingService]
+
 })
 export class ProfileComponent implements OnInit {
   private formBuilder = inject(FormBuilder);

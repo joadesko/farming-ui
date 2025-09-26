@@ -59,7 +59,7 @@ import {ProducerColumnEnum, ProducerParamsModel} from '../../models/producer/pro
   templateUrl: './producer.component.html',
   standalone: true,
   styleUrl: './producer.component.scss',
-  providers: [LoadingService]
+
 })
 export class ProducerComponent implements OnInit, AfterViewInit, OnDestroy {
   private producerService = inject(ProducerService);

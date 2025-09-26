@@ -17,9 +17,10 @@ export class CampaignModel {
   public endedOn: Date | null;
   public createdBy: string | null;
   public updatedBy: string | null;
+  public published: boolean | null;
 
 
-  constructor(campaignId: number | null, name: string | null, description: string | null, startedOn: Date | null, endedOn: Date | null, createdBy: string | null, updatedBy: string | null) {
+  constructor(campaignId: number | null, name: string | null, description: string | null, startedOn: Date | null, endedOn: Date | null, createdBy: string | null, updatedBy: string | null, published: boolean | null = null) {
     this.campaignId = campaignId;
     this.name = name;
     this.description = description;
@@ -27,5 +28,6 @@ export class CampaignModel {
     this.endedOn = endedOn;
     this.createdBy = createdBy;
     this.updatedBy = updatedBy;
+    this.published = published;
   }
 }

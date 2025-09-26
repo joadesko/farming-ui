@@ -55,7 +55,7 @@ interface PaymentReferencesFormModel {
 }
 
 class PaymentReferencesModel {
-  constructor(public phoneNumber: string | null = null,) {
+  constructor(public phoneNumber: string | null = null) {
   }
 }
 
@@ -107,7 +107,7 @@ class PaymentReferencesModel {
   templateUrl: './payment-method-detail.component.html',
   standalone: true,
   styleUrl: './payment-method-detail.component.scss',
-  providers: [LoadingService, provideNgxMask()]
+  providers: [provideNgxMask()]
 
 })
 export class PaymentMethodDetailComponent implements OnInit, OnDestroy {
@@ -257,7 +257,7 @@ export class PaymentMethodDetailComponent implements OnInit, OnDestroy {
     this.references.setValidators(Validators.required);
     this.references.controls.forEach((ref: FormGroup<PaymentReferencesFormModel>) => {
       ref.controls.phoneNumber.setValidators(Validators.required);
-    })
+    });
     triggerValidation(this.form);
   }
 
