@@ -111,9 +111,6 @@ export class AgentDetailComponent implements OnInit, OnDestroy {
         this.populateForm(this.agentData);
       }
     });
-
-
-
   }
 
   ngOnDestroy(): void {

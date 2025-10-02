@@ -8,8 +8,9 @@
       "suppliers-companies": "Fournisseurs",
       "service-point": "Point de service",
       "submission": "Soumissions",
-      "company": "Compagnie",
-      "company-supplier": "Contrôleurs",
+      "company": "Fournisseur",
+      "company-supplier": "Agents-Fournisseurs",
+      "company-campaign-allocation": "Allocation",
       "company-payment-method": "méthode de paiement",
       "administration": "Administration"
     },
@@ -195,6 +196,13 @@
         }
       }
     },
+    "company-campaign-allocation": {
+      "page": {
+        "title": "Allocation des engrais",
+        "campaign": "Campagnes"
+      }
+
+    },
     "company-service-point": {
       "page": {
         "title": "Liste des points de service",
@@ -255,9 +263,9 @@
     },
     "company-supplier" : {
       "page": {
-        "add": "Ajouter un contrôleur",
+        "add": "Ajouter un agent-fournisseur",
         "table" : {
-          "title" : "Liste des contrôleurs",
+          "title" : "Liste des agents-fournisseurs",
           "column" : {
             "lastName": "Nom",
             "firstName": "Prénom(s)",
@@ -266,7 +274,7 @@
         }
       },
       "form" : {
-        "title": "Création / Modification de contrôleur",
+        "title": "Création / Modification d'agent-fournisseur",
         "label": {
           "lastName": "Nom",
           "firstName": "Prénom(s)",
@@ -274,7 +282,7 @@
           "mainPhone": "Numéro de téléphone principal",
           "profile": {
             "admin" : "Admin",
-            "controller" : "Contrôleur"
+            "controller" : "Agent-Fournisseur"
           }
 
         },
@@ -342,13 +350,29 @@
         }
       }
     },
+    "campaign-step": {
+      "step": {
+        "campaign": "Campagne",
+        "government-allocation": "Allocation du Gouvernement",
+        "company-distribution": "Répartition aux Fournisseurs"
+      }
+    },
+    "confirmation": {
+      "title": "Confirmer",
+      "button" : {
+        "cancel": "Annuler",
+        "validate": "Valider"
+      }
+    },
     "campaign": {
+      "publish": "Vous voulez-vous publier la campagne?",
       "form": {
         "errors": {
           "required": "Ce champ est obligatoire.",
           "invalidPeriod": "La date de début doit être antérieure à la date de fin.",
           "CAMP00001": "Une campagne est en cours. Veuillez la clôturer.",
-          "CAMP00002": "La date de fin de campagne ne doit pas être antérieure à la date de début."
+          "CAMP00002": "La date de fin de campagne ne doit pas être antérieure à la date de début.",
+          "CAMP00003": "Aucune campagne trouvée."
         },
         "title": "Création / Modification de Campagne",
         "label" : {
@@ -369,6 +393,54 @@
           "name": "Nom",
           "startedDate": "Date de début",
           "endedDate": "Date de fin"
+        }
+      }
+    },
+    "campaign-government-allocation": {
+      "form": {
+        "label": {
+          "fertilizer-table": "Types d'engrais",
+          "add-fertilizer-type": "Ajouter un type d'engrais",
+          "delete": "Supprimer"
+        },
+        "table": {
+          "columns": {
+            "fertilizer-type": "Type d'engrais",
+            "supplier-price": "Prix fournisseur (FCFA / T ou L)",
+            "subsidized-price": "Subvention (FCFA / T ou L)",
+            "subsidy-rate": "Taux de subvention(%)",
+            "selling-unit-price": "Prix unitaire de cession (FCFA / Sac ou L)"
+          }
+        },
+        "button": {
+          "action": "Action",
+          "cancel": "Annuler",
+          "save": "Enregistrer",
+          "previous": "Précédent"
+        }
+      }
+    },
+    "campaign-company-allocation": {
+      "form": {
+        "label": {
+          "company": "Fournisseur",
+          "fertilizer-table": "Types d'engrais",
+          "add-fertilizer-type": "Ajouter un type d'engrais",
+          "delete": "Supprimer"
+        },
+        "table": {
+          "columns": {
+            "fertilizer-type": "Type d'engrais",
+            "granted-quantity": "Quantité accordée",
+            "selling-unit-price": "Prix unitaire de cession (FCFA / Sac ou L)"
+          }
+        },
+        "button": {
+          "action": "Action",
+          "cancel": "Annuler",
+          "save": "Enregistrer",
+          "previous": "Précédent",
+          "publish": "Publier la campagne"
         }
       }
     },

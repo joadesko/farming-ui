@@ -19,13 +19,6 @@ export class LoadingService {
     this.sendStatusUpdateEvent();
   }
 
-  incrementLoadingCount(): void {
-    if (this.loadingCount === 0) {
-      throw new Error('Service was not initialized with initLoadingCount');
-    }
-    this.loadingCount++;
-    this.sendStatusUpdateEvent();
-  }
 
   decrementLoadingCount(status: LoadingStatusEnum = LoadingStatusEnum.SUCCESS): void {
     this.loadingCount--;

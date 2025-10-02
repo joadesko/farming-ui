@@ -1,0 +1,19 @@
+.campaign-allocation-container {
+  mat-card {
+    mat-card-header {
+      display: flex;
+      justify-content: center;
+    }
+
+    mat-card-content {
+      .campaign-search-container {
+        display: flex;
+        justify-content: center;
+        mat-form-field {
+          width: 40%;
+        }
+
+      }
+    }
+  }
+}

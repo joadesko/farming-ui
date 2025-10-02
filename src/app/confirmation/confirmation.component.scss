@@ -1,0 +1,12 @@
+.confirmation-container {
+  mat-card {
+    mat-card-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      mat-dialog-actions{
+        gap: 1.5rem;
+      }
+    }
+  }
+}

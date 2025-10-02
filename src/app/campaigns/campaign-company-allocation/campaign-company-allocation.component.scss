@@ -1,0 +1,36 @@
+.company-allocation-container {
+  mat-card-content {
+    .header-container {
+      display: flex;
+      flex-direction: column;
+
+      .company-search-container {
+        display: flex;
+        justify-content: center;
+
+        mat-form-field {
+          width: 35%;
+        }
+      }
+      mat-card-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5rem;
+        margin-bottom: 0.5rem;
+      }
+    }
+    .table-container{
+      width: 80%;
+      display: flex;
+      justify-content: center;
+    }
+  }
+  .action-button-container {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+  }
+}

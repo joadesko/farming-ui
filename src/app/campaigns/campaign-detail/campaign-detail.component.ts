@@ -22,13 +22,11 @@ import {
   IFormGlobalError
 } from '../../shared/form-global-errors/form-global-errors.component';
 import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
-import {NotificationService} from '../../shared/services/notification/notification.service';
 import {Observable} from 'rxjs';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
 import {MatStepper} from '@angular/material/stepper';
 import {FormControlErrorsComponent} from '../../shared/form-control-errors/form-control-errors.component';
-import {NotificationEnum} from '../../shared/enum/notification.enum';
 
 @Component({
   selector: 'app-campaign-detail',
@@ -64,7 +62,6 @@ export class CampaignDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private loadingService = inject(LoadingService);
-  private notificationService = inject(NotificationService);
   campaignForm = this.createForm();
 
   private createdBy: string | null = null;
@@ -80,12 +77,13 @@ export class CampaignDetailComponent implements OnInit {
     this.formGroupDirective.form.addControl('campaignForm', this.campaignForm);
     this.campaignData = this.route.snapshot.data["campaign"];
     if (this.campaignData) {
+      this.campaignService.campaignSignal.set(this.campaignData);
       this.createdBy = this.campaignData.createdBy;
       this.populateForm(this.campaignData);
     }
   }
 
-  get campaignId(){
+  get campaignId() {
     return this.campaignForm.controls.campaignId;
   }
 
@@ -97,14 +95,15 @@ export class CampaignDetailComponent implements OnInit {
     return this.campaignForm.controls.dateRanges;
   }
 
-  get startedOn(){
+  get startedOn() {
     return this.dateRanges.controls.startedOn;
   }
-  get endedOn(){
+
+  get endedOn() {
     return this.dateRanges.controls.endedOn;
   }
 
-  get description(){
+  get description() {
     return this.campaignForm.controls.description;
   }
 
@@ -120,15 +119,16 @@ export class CampaignDetailComponent implements OnInit {
       try {
         const campaign = this.convertFormToModel();
         if (campaign.campaignId != null) {
-          //await this.campaignService.updateCampaign(campaign);
+           await this.campaignService.updateCampaign(campaign);
           this.loadingService.decrementLoadingCount();
-          this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
+          this.stepper.next();
         } else {
-           // this.campaignService.setCampaign(await this.campaignService.createCampaign(campaign));
+           this.campaignService.createCampaign(campaign).then(value => {
+             this.campaignService.campaignSignal.set(value);
+             this.stepper.next();
+           });
           this.loadingService.decrementLoadingCount();
-          this.notificationService.sendNotification('success', NotificationEnum.SUCCESS);
         }
-        this.stepper.next();
       } catch (error: any) {
         if (error.error?.errorCode) {
           this.loadingService.decrementLoadingCount();
@@ -144,12 +144,13 @@ export class CampaignDetailComponent implements OnInit {
     }
   }
 
-    getErrors(control: AbstractControl): string[] {
+  getErrors(control: AbstractControl): string[] {
     if (this.isNotValid(control) && control.errors) {
-      return Object.keys(control.errors as Object).map((key:string) => this._prefix + key);
+      return Object.keys(control.errors as Object).map((key: string) => this._prefix + key);
     }
     return [];
   }
+
   isNotValid(control: AbstractControl) {
     return !control.valid && control.touched;
   }
@@ -161,7 +162,7 @@ export class CampaignDetailComponent implements OnInit {
       dateRanges: this.formBuilder.group(
         {
           startedOn: this.formBuilder.control<Date | null>(subMonths(new Date().setHours(0, 0, 0, 0), 0), Validators.required),
-          endedOn: this.formBuilder.control<Date | null>(null,),
+          endedOn: this.formBuilder.control<Date | null>(null),
         },
         {validators: dateRangeValidator('startedOn', 'endedOn', null, true), updateOn: 'submit'}
       ),

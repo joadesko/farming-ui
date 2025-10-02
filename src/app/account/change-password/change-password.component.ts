@@ -97,6 +97,7 @@ export class ChangePasswordComponent {
         try {
           const changePassword = {userId: this.data, password: this.newPassword.value} as ChangePasswordModel
           await this.accountService.changePassword(changePassword);
+          this.loadingService.decrementLoadingCount();
           this.dialogRef.close(true);
         } catch (error: any) {
           this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);

@@ -7,6 +7,7 @@ import {CampaignDetailComponent} from '../campaign-detail/campaign-detail.compon
 import {
   CampaignGovernmentAllocationComponent
 } from '../campaign-government-allocation/campaign-government-allocation.component';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-campaign-step',
@@ -18,8 +19,8 @@ import {
     MatStepper,
     CampaignDetailComponent,
     MatCard,
-    MatStepLabel
-
+    MatStepLabel,
+    TranslateModule,
   ],
   templateUrl: './campaign-step.component.html',
   standalone: true,

@@ -36,6 +36,14 @@ export const companyManagementRoutes: Routes = [
       company : companyResolver
     }
   },
+  {
+    path: 'campaign-allocation',
+    loadComponent: () => import('./campaign-allocation/campaign-allocation.component').then(mod =>mod.CampaignAllocationComponent),
+    canActivate: [isUserAuthenticated],
+    resolve: {
+      company : companyResolver
+    }
+  },
 
 
 ]

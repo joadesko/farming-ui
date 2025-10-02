@@ -179,7 +179,7 @@ export class PaymentMethodDetailComponent implements OnInit, OnDestroy {
     })
   );
 
-  async onCancel() {
+   onCancel() {
     this.dialogRef.close();
   }
 

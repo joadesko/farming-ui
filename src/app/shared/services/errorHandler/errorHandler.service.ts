@@ -11,7 +11,6 @@ export class ErrorHandlerService {
   private notificationService = inject(NotificationService);
 
   handle(error: any): Observable<any[]> {
-    console.log(error);
     if (error instanceof HttpErrorResponse && error.status === 401) {
       this.notificationService.sendNotification('common.error.sessionExpiredError', NotificationEnum.ERROR);
     } else {

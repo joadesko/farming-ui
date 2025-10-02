@@ -93,7 +93,8 @@ export class SignUpComponent {
         try {
           const signUp: SignUpModel = this.signUpForm.value as SignUpModel;
           await this.accountService.signUp(signUp);
-          await this.router.navigate(['/login']);
+          this.loadingService.decrementLoadingCount();
+          this.onCancel();
         }catch (error : any)  {
           if (error.error?.errorCode) {
             this.loadingService.decrementLoadingCount();
