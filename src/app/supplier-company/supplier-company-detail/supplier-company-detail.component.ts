@@ -327,11 +327,8 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
         this.adminId.value,
         this.adminFirstName.value,
         this.adminLastName.value,
-        null,
-        null,
         this.adminCni.value,
         this.buildAdminContact(),
-        null,
         this.createdBy,
         this.updatedBy,
       )

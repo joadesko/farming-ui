@@ -16,7 +16,7 @@ export class ProducerModel extends UserModel {
               lastModified: Date | null,
               fields: FieldModel[] | null,
   ) {
-    super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdBy, updatedBy);
+    super(userId, firstName, lastName, cni, contact, createdBy, updatedBy)
     this.fields = fields;
   }
 }

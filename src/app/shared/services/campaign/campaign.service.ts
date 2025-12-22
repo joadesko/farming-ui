@@ -5,14 +5,13 @@ import {PageResponse} from '../../../models/tableDatasource/page-response.model'
 import {environment} from '../../../../environments/environment';
 import {plainToInstance} from 'class-transformer';
 import {CampaignParamsModel} from '../../../models/campaign/campaignParams.model';
-import {CAMPAIGN_ID, CampaignModel} from '../../../models/campaign/campaign.model';
+import {CampaignModel} from '../../../models/campaign/campaign.model';
 import {
   CampaignGovernmentAllocationFertilizerModel
 } from '../../../models/campaign/government-allocation/campaign-government-allocation-fertilizer.model';
 import {
   CampaignCompanyAllocationFertilizerModel
 } from '../../../models/campaign/company-allocation/campaign-company-allocation-fertilizer.model';
-import {USER_STORAGE_KEY} from '../../../models/account/login.model';
 
 @Injectable({
   providedIn: 'root'

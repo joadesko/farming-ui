@@ -7,8 +7,8 @@ export class AgentPageModel extends UserModel {
   public agentType: string | null;
 
 
-  constructor(userId: string | null, firstName: string | null, lastName: string | null, dateOfBirth: Date | null, placeOfBirth: string | null, cni: string | null, contact: Contact | null,  address: Address | null, createdBy: string | null, updatedBy: string | null, agentTypeId: number | null, agentType: string | null) {
-   super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdBy, updatedBy)
+  constructor(userId: string | null, firstName: string | null, lastName: string | null, dateOfBirth: Date | null, placeOfBirth: string | null, cni: string | null, contact: Contact | null, createdBy: string | null, updatedBy: string | null, agentTypeId: number | null, agentType: string | null) {
+    super(userId, firstName, lastName,cni, contact, createdBy, updatedBy)
     this.agentTypeId = agentTypeId;
     this.agentType = agentType;
   }

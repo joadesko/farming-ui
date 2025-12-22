@@ -1,6 +1,16 @@
 <div class="app-container">
+
   <div class="app-header-container">
-    <app-header></app-header>
+    @if (isDirectionUser()) {
+      <app-direction-header></app-direction-header>
+    }
+    @else if (isSddrUser()) {
+      <app-sddr-header></app-sddr-header>
+    } @else if (isSupplier()) {
+      <app-company-header></app-company-header>
+    } @else {
+      <app-other-profile-header></app-other-profile-header>
+    }
   </div>
   <div class="app-page-container">
     <router-outlet></router-outlet>

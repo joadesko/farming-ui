@@ -1,0 +1,20 @@
+.sddr-container {
+  mat-card{
+    mat-card-header {
+      justify-content: center;
+      mat-card-title{
+        margin-top: 1rem;
+      }
+      margin-bottom: 2rem;
+    }
+    mat-card-content {
+      mat-table {
+        margin-bottom: 2rem;
+        .selectable-row{
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+}

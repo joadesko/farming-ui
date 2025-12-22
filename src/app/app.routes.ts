@@ -1,6 +1,9 @@
 import {Routes} from '@angular/router';
 import {AccountComponent} from './account/account.component';
 import {isUserAuthenticated} from './shared/guard/access.guard';
+import {directionResolver} from './shared/services/direction/direction.resolver';
+import {campaignResolver} from './shared/services/campaign/campaign.resolver';
+import {sddrResolver} from './shared/services/sddr/sddr.resolver';
 
 export const routes: Routes = [
   {
@@ -9,12 +12,12 @@ export const routes: Routes = [
     loadComponent: () => import('./home/home.component').then(mod => mod.HomeComponent),
   },
   {
-    path: 'administration',
-    loadComponent: () => import('./internal-user/internal-user.component').then(mod => mod.InternalUserComponent)
-  },
+    path: 'direction',
+    loadChildren: () => import('./direction/direction-management-routing').then(mod => mod.directionManagementRoutes),
+   },
   {
-    path: 'agents',
-    loadChildren: () => import('./agents/agent-management-routing').then(mod => mod.agentManagementRoutes),
+    path: 'sddrs',
+    loadChildren: () => import('./sddr/sddr-management-routing').then(mod => mod.sddrManagementRouting),
   },
   {
     path: 'producers',

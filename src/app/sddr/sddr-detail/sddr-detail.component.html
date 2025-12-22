@@ -1,0 +1,36 @@
+<form [formGroup]="sddrForm" class="sddr-detail-container">
+  <mat-card-content>
+    <app-loading-container [loadingStatus$]="loadingStatus$" [templateRef]="content"/>
+    <ng-template #content>
+      @if (errors.length != 0) {
+        <app-form-global-errors class="adi-global-error" [errors]="errors"/>
+      }
+    </ng-template>
+    <div class="sddr-detail-form-fields">
+      <mat-form-field appearance="fill">
+        <mat-label>{{ 'app.sddr-detail.form.label.sddr' | translate }}</mat-label>
+        <input matInput formControlName="name"/>
+        <mat-error>
+          <app-form-control-errors [control]="name"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+      <fieldset class="department-container">
+        <legend>{{ 'app.sddr-detail.form.label.departments' | translate }}</legend>
+        <mat-chip-set>
+          @for (department of departments; track department) {
+            <mat-chip>{{department.name}}</mat-chip>
+          }
+        </mat-chip-set>
+      </fieldset>
+    </div>
+
+  </mat-card-content>
+  <mat-card-actions class="action-button-container">
+    <button mat-raised-button color="basic" (click)="onCancel()">{{ 'app.sddr-detail.form.button.cancel'| translate }}
+    </button>
+    <button mat-raised-button color="primary"
+            (click)="save()">{{ 'app.sddr-detail.form.button.save'| translate }}
+    </button>
+  </mat-card-actions>
+</form>
+

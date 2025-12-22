@@ -1,0 +1,32 @@
+<div class="sddr-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title role="heading" class="table-title">{{'app.sddr.page.title'| translate}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
+        <ng-container matColumnDef="NUMBER">
+          <mat-header-cell *matHeaderCellDef>{{'app.sddr.page.table.column.number'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.id}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="NAME">
+          <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.sddr.page.table.column.name'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.name}} </mat-cell>
+        </ng-container>
+        <tr *matNoDataRow>
+          <app-loading-container [loadingStatus$]="loadingStatus$">
+            <td colspan="9999">{{'common.table.empty'| translate}}</td>
+          </app-loading-container>
+        </tr>
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>
+      </mat-table>
+    </mat-card-content>
+    <mat-card-footer>
+      <mat-paginator [length]="dataSource.totalElements"
+                     [pageSize]="queryParams.pageSize"
+                     [pageSizeOptions]="pageSizeOptions"
+                     [showFirstLastButtons]="showFirstLastButton"></mat-paginator>
+    </mat-card-footer>
+  </mat-card>
+</div>

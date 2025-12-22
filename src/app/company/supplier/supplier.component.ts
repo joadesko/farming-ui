@@ -50,7 +50,7 @@ import {openSupplierDetailModal} from './supplier-detail/supplier-detail.compone
 import {CompanyCriteria} from '../../models/company/company-criteria.model';
 
 @Component({
-  selector: 'app-agents',
+  selector: 'app-direction-agent',
   imports: [
     MatCard,
     MatCardHeader,

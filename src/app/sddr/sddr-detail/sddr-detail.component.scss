@@ -1,0 +1,16 @@
+.sddr-detail-container {
+  mat-card-content {
+    .sddr-detail-form-fields{
+      display: flex;
+      flex-direction: column;
+      width: 40%;
+    }
+  }
+  .action-button-container {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+  }
+}

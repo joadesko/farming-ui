@@ -1,14 +1,12 @@
-import {Component, inject, OnInit, ViewChild} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {CampaignModel} from '../../models/campaign/campaign.model';
 import {SubmissionService} from '../../shared/services/submission/submission.service';
 import {LoadingService} from '../../shared/services/loading/loading.service';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
-import {ActivatedRoute, Router} from '@angular/router';
-import {Observable, Subscription} from 'rxjs';
+import {ActivatedRoute} from '@angular/router';
+import {Observable} from 'rxjs';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
-import {MatPaginator} from '@angular/material/paginator';
 import {TranslateModule} from '@ngx-translate/core';
-import {FormControlErrorsComponent} from '../../shared/form-control-errors/form-control-errors.component';
 import {
   MatCell,
   MatCellDef,
@@ -23,12 +21,11 @@ import {
   MatTable,
   MatTableDataSource
 } from '@angular/material/table';
-import {MatFormField, MatInput} from '@angular/material/input';
+import {MatFormField} from '@angular/material/input';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatDivider} from '@angular/material/divider';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {MatOption, MatSelect} from '@angular/material/select';
-import {MatIcon} from '@angular/material/icon';
 import {
   CompanyAllocationFertilizerModel
 } from '../../models/campaign/company-allocation/company-allocation-fertilizer.model';

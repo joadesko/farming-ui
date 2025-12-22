@@ -1,0 +1,43 @@
+<header>
+  <div class="right-menu">
+    @if (isLoggedIn()) {
+      <a class="menu-item" mat-button routerLink="/direction" routerLinkActive="menu-item-active" [routerLinkActiveOptions]="{ exact: true }">
+        <span>{{ 'app.direction-header.direction' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/sddrs" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.sddr' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="direction/agents" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.agent' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/suppliers-companies" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.suppliers-companies' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/campaigns" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.campaign' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/producers" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.producer' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/submissions" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.submission' | translate }}</span>
+      </a>
+    }
+  </div>
+  <div class="left-menu">
+    @if (isLoggedIn()) {
+      <a class="menu-item" mat-button routerLink="/profile" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.profile' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button (click)="onLogout()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>{{ 'app.direction-header.logout' | translate }}</span>
+      </a>
+    } @else {
+      <a class="menu-item" mat-button routerLink="/login" routerLinkActive="menu-item-active">
+        <mat-icon>account_circle</mat-icon>
+        <span>{{ 'app.direction-header.login' | translate }}</span>
+      </a>
+    }
+  </div>
+</header>

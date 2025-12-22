@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Agriculture - Application",
-    "header": {
+    "direction-header": {
       "agent": "Agents",
       "campaign": "Campagnes",
       "producer": "Producteurs",
@@ -12,7 +12,11 @@
       "company-supplier": "Agents-Fournisseurs",
       "company-campaign-allocation": "Allocation",
       "company-payment-method": "méthode de paiement",
-      "administration": "Administration"
+      "sddr": "sddr",
+      "direction": "Direction",
+      "profile": "Profil",
+      "login": "Connexion",
+      "logout": "Déconnexion"
     },
     "profile": {
       "update-password": "Modifier mot de passe"
@@ -107,6 +111,7 @@
         }
       },
       "form" : {
+        "disableAccount": "Voulez-vous désactiver le compte de cet agent?",
         "title": "Création / Modification de l'agent",
         "label": {
           "lastName": "Nom",
@@ -120,12 +125,13 @@
         "action": {
           "button": {
             "cancel": "Annuler",
-            "save": "Enregistrer"
+            "save": "Enregistrer",
+            "disableUser": "Désactiver le compte"
           }
         }
       }
     },
-    "internal-user" : {
+    "direction-user" : {
       "page": {
         "profile": "Profil",
         "title" : "Liste des Utilisateurs",
@@ -357,6 +363,40 @@
         "company-distribution": "Répartition aux Fournisseurs"
       }
     },
+    "sddr-step": {
+      "step": {
+        "sddr": "Sddr",
+        "sddr-admin": "Administrateur"
+      }
+    },
+
+    "sddr-detail": {
+      "form": {
+        "label": {
+          "sddr": "sddr",
+          "departments": "departements"
+        },
+        "button": {
+          "cancel": "Annuler",
+          "save": "Enregistrer"
+        }
+      }
+    },
+    "sddr-admin-user": {
+      "form": {
+        "label": {
+          "lastName": "Nom",
+          "firstName": "Prénom(s)",
+          "cni": "Numéro de la carte d'identité nationale",
+          "mainPhone": "Numéro de téléphone principal"
+        },
+        "button": {
+          "cancel": "Annuler",
+          "previous": "Précédent",
+          "save": "Enregistrer"
+        }
+      }
+    },
     "confirmation": {
       "title": "Confirmer",
       "button" : {
@@ -454,6 +494,17 @@
           "contact": "Contact",
           "numberOfFields": "Nombre de champs",
           "numberOfVerifiedFields": "Nombre de champs vérifiés"
+        }
+      }
+    },
+    "sddr": {
+      "page": {
+        "title": "Liste des SDDR",
+        "table": {
+          "column": {
+            "number": "Numéro",
+            "name": "Nom"
+          }
         }
       }
     },

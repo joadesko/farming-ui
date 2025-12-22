@@ -1,6 +1,5 @@
 import {Routes} from '@angular/router';
 import {isUserAuthenticated} from '../shared/guard/access.guard';
-import {userResolver} from '../shared/services/user/user.resolver';
 import {campaignResolver} from '../shared/services/campaign/campaign.resolver';
 
 export const campaignManagementRoutes: Routes = [

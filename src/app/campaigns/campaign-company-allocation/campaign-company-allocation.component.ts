@@ -154,7 +154,6 @@ export class CampaignCompanyAllocationComponent implements OnInit, OnDestroy {
            this.governmentAllocationFertilizers = data.allocationData;
            this.governmentAllocationFertilizers.forEach(governmentAllocationFertilizer => {
              this.availableFertilizerTypes.push(governmentAllocationFertilizer.fertilizerType);
-
            })
          }
         })

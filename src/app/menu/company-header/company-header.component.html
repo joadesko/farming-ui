@@ -1,0 +1,37 @@
+<header>
+  <div class="right-menu">
+    @if (isLoggedIn()) {
+      <a class="menu-item" mat-button routerLink="/company" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.company' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/company/payment-method" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.company-payment-method' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/company/service-point" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.service-point' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/company/supplier" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.company-supplier' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button routerLink="/company/campaign-allocation" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.company-campaign-allocation' | translate }}</span>
+      </a>
+    }
+  </div>
+  <div class="left-menu">
+    @if (isLoggedIn()) {
+      <a class="menu-item" mat-button routerLink="/profile" routerLinkActive="menu-item-active">
+        <span>{{ 'app.direction-header.profile' | translate }}</span>
+      </a>
+      <a class="menu-item" mat-button (click)="onLogout()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>{{ 'app.direction-header.logout' | translate }}</span>
+      </a>
+    } @else {
+      <a class="menu-item" mat-button routerLink="/login" routerLinkActive="menu-item-active">
+        <mat-icon>account_circle</mat-icon>
+        <span>{{ 'app.direction-header.login' | translate }}</span>
+      </a>
+    }
+  </div>
+</header>

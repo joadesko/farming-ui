@@ -1,0 +1,23 @@
+header {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 1rem;
+  background-color: #537635;
+  .right-menu {
+    margin-right: auto;
+    margin-left: 5px;
+  }
+  .right-menu > .menu-item, .left-menu >.menu-item {
+    text-transform: uppercase;
+    cursor:pointer;
+    color: white;
+
+  }
+  .right-menu > .menu-item.menu-item-active, .left-menu >.menu-item.menu-item-active {
+    text-decoration: underline;
+  }
+}
+
+

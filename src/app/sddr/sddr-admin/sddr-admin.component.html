@@ -1,0 +1,61 @@
+<form [formGroup]="form" class="sddr-admin-container">
+  <mat-card-content>
+    <app-loading-container [loadingStatus$]="loadingStatus$" [templateRef]="content"/>
+    <ng-template #content>
+      @if (errors.length != 0) {
+        <app-form-global-errors class="adi-global-error" [errors]="errors"/>
+      }
+    </ng-template>
+    <div class="sddr-admin-form-fields">
+      <mat-form-field appearance="fill">
+        <mat-label>{{ 'app.sddr-admin-user.form.label.lastName' | translate }}</mat-label>
+        <input matInput formControlName="lastName"/>
+        <mat-error>
+          <app-form-control-errors [control]="lastName"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'app.sddr-admin-user.form.label.firstName'| translate }}</mat-label>
+        <input matInput formControlName="firstName"/>
+        <mat-error>
+          <app-form-control-errors [control]="firstName"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'app.sddr-admin-user.form.label.cni'| translate }}</mat-label>
+        <input matInput
+               mask="0-AAA-AAAA-AAAAA"
+               [dropSpecialCharacters]="false"
+               formControlName="cni"
+               (input)="onInputUppercase()"/>
+        <mat-error>
+          <app-form-control-errors [control]="cni"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>{{ 'app.sddr-admin-user.form.label.mainPhone' | translate }}</mat-label>
+        <input type="tel"
+               matInput
+               mask="00-000-00-00"
+               prefix="(+221) "
+               [dropSpecialCharacters]="false"
+               formControlName="mainMobilePhone"/>
+        <mat-error>
+          <app-form-control-errors [control]="mainMobilePhone"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+  </mat-card-content>
+  <mat-card-actions class="action-button-container">
+    <button mat-raised-button color="basic" (click)="onCancel()">{{ 'app.sddr-admin-user.form.button.cancel'| translate }}
+    </button>
+    <button mat-raised-button color="basic"
+            (click)="onPrevious()">{{ 'app.sddr-admin-user.form.button.previous'| translate }}
+    </button>
+    <button mat-raised-button color="primary"
+            (click)="save()">{{ 'app.sddr-admin-user.form.button.save'| translate }}
+    </button>
+  </mat-card-actions>
+</form>
+

@@ -18,7 +18,7 @@ export class UserModel {
   public updatedBy: string | null;
 
 
-  constructor(userId: string | null, firstName: string | null, lastName: string | null, dateOfBirth: Date | null, placeOfBirth: string | null, cni: string | null, contact: Contact | null, address: Address | null, createdBy: string | null, updatedBy: string | null) {
+  constructor(userId: string | null, firstName: string | null, lastName: string | null, cni: string | null, contact: Contact | null, createdBy: string | null = null, updatedBy: string | null = null, dateOfBirth: Date | null = null, placeOfBirth: string | null = null, address: Address | null = null) {
     this.userId = userId;
     this.firstName = firstName;
     this.lastName = lastName;
@@ -26,9 +26,9 @@ export class UserModel {
     this.placeOfBirth = placeOfBirth;
     this.cni = cni;
     this.contact = contact;
-    this.address = address;
     this.createdBy = createdBy;
     this.updatedBy = updatedBy;
+    this.address = address;
   }
 }
 
