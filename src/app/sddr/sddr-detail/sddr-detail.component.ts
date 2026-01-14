@@ -86,13 +86,6 @@ export class SddrDetailComponent implements OnInit {
     return this.sddrForm.controls.name;
   }
 
-  private sddrFormToModel() {
-    new SddrModel(
-      this.id.value,
-      this.name.value
-    )
-  }
-
   async onCancel() {
     await this.router.navigate(['/sddrs']);
   }

@@ -171,7 +171,6 @@ private companyId: number | null = null;
        address.region,
        address.department,
        address.municipality,
-       address.district
      ].filter(Boolean).join(", ");
      if (address.otherAddress) {
        fullAddress = fullAddress.concat(` (${address?.otherAddress}) `);

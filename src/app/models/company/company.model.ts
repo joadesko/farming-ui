@@ -9,7 +9,7 @@ export class CompanyModel {
   public address: Address | null;
 
 
-  constructor(companyId: number | null, companyName: string | null, registrationNumber: string | null, contact: Contact | null, address: Address | null) {
+  constructor(companyId: number | null = null, companyName: string | null = null, registrationNumber: string | null = null, contact: Contact | null = null, address: Address | null = null) {
     this.companyId = companyId;
     this.companyName = companyName;
     this.registrationNumber = registrationNumber;

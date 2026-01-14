@@ -76,7 +76,7 @@
         </button>
         @if (showDisableUserAccount) {
           <button mat-raised-button color="warn"
-                  (click)="disableUserAccount()">{{ 'app.agent.form.action.button.disableUser' | translate }}
+                  (click)="updateUserAccount()">{{ handleUserAccount| translate }}
           </button>
         }
       </mat-dialog-actions>

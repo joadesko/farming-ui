@@ -11,12 +11,12 @@ export const controllerManagementRoutes: Routes = [
   },
   {
     path: 'add',
-    loadComponent: () => import('./supplier-company-detail/supplier-company-detail.component').then(mod =>mod.SupplierCompanyDetailComponent),
+    loadComponent: () => import('./supplier-company-step/supplier-company-step.component').then(mod =>mod.SupplierCompanyStepComponent),
     canActivate: [isUserAuthenticated],
   },
   {
     path: ':supplierCompanyId',
-    loadComponent: () => import('./supplier-company-detail/supplier-company-detail.component').then(mod =>mod.SupplierCompanyDetailComponent),
+    loadComponent: () => import('./supplier-company-step/supplier-company-step.component').then(mod =>mod.SupplierCompanyStepComponent),
     canActivate: [isUserAuthenticated],
     resolve: {
       supplierCompany : supplierCompanyResolver

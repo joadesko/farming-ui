@@ -1,5 +1,4 @@
 import {AfterViewInit, Component, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {UserModel} from '../../models/user/user.model';
 import {MatCard, MatCardContent, MatCardFooter, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {MatTooltip} from '@angular/material/tooltip';
 import {MatFabButton} from '@angular/material/button';
@@ -22,7 +21,7 @@ import {AgentColumnEnum, AgentParamsModel} from '../../models/agent/agent-params
 import {TableDatasourceModel} from '../../models/tableDatasource/table-datasource.model';
 import {Observable, Subscription} from 'rxjs';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute} from '@angular/router';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
 import {PageResponse} from '../../models/tableDatasource/page-response.model';
 import {OrderEnum} from '../../shared/enum/order.enum';
@@ -44,7 +43,6 @@ import {MatDialog} from '@angular/material/dialog';
 import {DirectionModel} from '../../models/direction/direction.model';
 import {DirectionAgentCriteriaModel} from '../../models/direction/direction-agent-page.model';
 import {DirectionAgentService} from '../../shared/services/direction/direction-agent.service';
-import {openDirectionUserDetailModal} from '../direction-user/direction-user-detail/direction-user-detail.component';
 import {NotificationEnum} from '../../shared/enum/notification.enum';
 
 @Component({

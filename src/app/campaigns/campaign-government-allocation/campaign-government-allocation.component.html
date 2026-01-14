@@ -8,12 +8,14 @@
     </ng-template>
     <mat-card-header>
       <mat-card-title role="heading">{{ 'app.campaign-government-allocation.form.label.fertilizer-table'| translate }}</mat-card-title>
-      <mat-card-actions>
-        <button matTooltip="{{ 'app.campaign-government-allocation.form.label.add-fertilizer-type'| translate }}" color="primary" mat-fab
-                (click)="addAllocationFertilizerType()">
-          <mat-icon>add</mat-icon>
-        </button>
-      </mat-card-actions>
+      @if (!campaignPublished) {
+        <mat-card-actions>
+          <button matTooltip="{{ 'app.campaign-government-allocation.form.label.add-fertilizer-type'| translate }}" color="primary" mat-fab
+                  (click)="addAllocationFertilizerType()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </mat-card-actions>
+      }
     </mat-card-header>
     <mat-table [dataSource]="dataSource" class="mat-elevation-z8"
                formArrayName="governmentFertilizerAllocationArray">
@@ -100,19 +102,19 @@
         <mat-header-cell *matHeaderCellDef>{{ 'app.company-payment-method.form.label.action'| translate }}
         </mat-header-cell>
         <mat-cell *matCellDef="let i = index">
-          <mat-icon (click)="removeGovernmentFertilizerTYpeAllocation(i)"
+          <mat-icon (click)="removeGovernmentFertilizerTypeAllocation(i)"
                     matTooltip="{{ 'app.company-payment-method.form.label.delete'| translate }}"
                     color="warn">delete
           </mat-icon>
         </mat-cell>
       </ng-container>
       <tr *matNoDataRow>
-        <td [attr.colspan]="displayColumns.length" class="center-text">
+        <td [attr.colspan]="getDisplayColumns().length" class="center-text">
           {{ 'common.table.empty'| translate }}
         </td>
       </tr>
-      <mat-header-row *matHeaderRowDef="displayColumns"></mat-header-row>
-      <mat-row *matRowDef="let row; columns: displayColumns"></mat-row>
+      <mat-header-row *matHeaderRowDef="getDisplayColumns()"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: getDisplayColumns()"></mat-row>
     </mat-table>
   </mat-card-content>
   <mat-card-actions class="action-button-container">

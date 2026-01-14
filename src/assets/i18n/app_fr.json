@@ -21,8 +21,8 @@
     "profile": {
       "update-password": "Modifier mot de passe"
     },
-    "account" : {
-      "login" : {
+    "account": {
+      "login": {
         "form": {
           "errors": {
             "required": "Ce champ est obligatoire.",
@@ -33,7 +33,7 @@
             "username": "Nom d'utilisateur",
             "password": "Mot de passe"
           },
-          "button" : {
+          "button": {
             "cancel": "Annuler",
             "connexion": "Connexion"
           }
@@ -47,14 +47,14 @@
             "ACCOUNT002": "Le compte n'existe pas.",
             "ACCOUNT003": "Compte déjà activé"
           },
-          "title" : "Activer le compte",
+          "title": "Activer le compte",
           "label": {
             "mainMobilePhone": "Numéro de téléphone principal",
             "cni": "Numéro de la carte d'identité",
-            "newPassword" : "Mot de passe",
+            "newPassword": "Mot de passe",
             "confirmPassword": "Confirmer mot de passe"
           },
-          "button" : {
+          "button": {
             "cancel": "Annuler",
             "activate": "Activer"
           }
@@ -66,12 +66,12 @@
             "required": "Ce champ est obligatoire.",
             "PASSWORD001": "Les deux mots de passe ne sont pas identiques"
           },
-          "title" : "Modifier votre mot de passe",
+          "title": "Modifier votre mot de passe",
           "label": {
-            "newPassword" : "Nouveau mot de passe",
+            "newPassword": "Nouveau mot de passe",
             "confirmPassword": "Confirmer mot de passe"
           },
-          "button" : {
+          "button": {
             "cancel": "Annuler",
             "save": "Enregistrer"
           }
@@ -96,13 +96,13 @@
       },
       "success": "Enregistrement réussi"
     },
-    "agent" : {
+    "agent": {
       "page": {
         "agentType": "Type d'agent",
         "add": "Ajouter un agent",
-        "table" : {
-          "title" : "Liste des Agents",
-          "column" : {
+        "table": {
+          "title": "Liste des Agents",
+          "column": {
             "lastName": "Nom",
             "firstName": "Prénom(s)",
             "contact": "Contact",
@@ -110,8 +110,9 @@
           }
         }
       },
-      "form" : {
-        "disableAccount": "Voulez-vous désactiver le compte de cet agent?",
+      "form": {
+        "disableUserAccount": "Voulez-vous désactiver le compte de cet agent?",
+        "enableUserAccount": "Voulez-vous réactiver le compte de cet agent?",
         "title": "Création / Modification de l'agent",
         "label": {
           "lastName": "Nom",
@@ -126,25 +127,26 @@
           "button": {
             "cancel": "Annuler",
             "save": "Enregistrer",
-            "disableUser": "Désactiver le compte"
+            "disableUserAccount": "Désactiver le compte",
+            "enableUserAccount": "Réactiver le compte"
           }
         }
       }
     },
-    "direction-user" : {
+    "direction-user": {
       "page": {
         "profile": "Profil",
-        "title" : "Liste des Utilisateurs",
+        "title": "Liste des Utilisateurs",
         "add": "Ajouter un utilisateur",
-        "table" : {
-          "column" : {
+        "table": {
+          "column": {
             "lastName": "Nom",
             "firstName": "Prénom(s)",
             "contact": "Contact"
           }
         }
       },
-      "form" : {
+      "form": {
         "title": "Création / Modification de l'utilisateur",
         "label": {
           "lastName": "Nom",
@@ -156,7 +158,7 @@
           "deselectedAll": "Tout Déselectionner",
           "role": {
             "CREATE_AGENT": "Créer Agent",
-            "CREATE_SUPPLIER_COMPANY":  "Créer Fournisseurs",
+            "CREATE_SUPPLIER_COMPANY": "Créer Fournisseurs",
             "CREATE_CAMPAIGN": "Créer Campagne",
             "PUBLISH_CAMPAIGN": "Publier Campagne",
             "ALLOCATE_FERTILIZER": "Affecter des quotas d'engrais",
@@ -185,20 +187,41 @@
         }
       },
       "form": {
+        "button": {
+          "search": "Rechercher",
+          "reset": "Réinitialiser"
+        }
+      }
+    },
+    "supplier-company-detail": {
+      "form": {
         "info": "Information de la compagnie",
         "title": "Création / Modification de fournisseur",
         "label": {
+          "supplier": "Fournisseur",
           "company": "Compagnie",
           "registrationNumber": "NINEA",
           "mainPhone": "Numéro de téléphone",
-          "email": "Email",
-          "admin": {
-            "title": "Personne contact",
-            "lastName": "Nom",
-            "firstName": "Prénom(s)",
-            "mainPhone": "Numéro de téléphone",
-            "cni":"Numéro de la carte d'identité"
-          }
+          "email": "Email"
+        },
+        "button": {
+          "cancel": "Annuler",
+          "save": "Enregistrer"
+        }
+      }
+    },
+    "supplier-company-admin": {
+      "form": {
+        "label": {
+          "lastName": "Nom",
+          "firstName": "Prénom(s)",
+          "mainPhone": "Numéro de téléphone",
+          "cni": "Numéro de la carte d'identité"
+        },
+        "button": {
+          "cancel": "Annuler",
+          "previous": "Précédent",
+          "save": "Enregistrer"
         }
       }
     },
@@ -207,7 +230,6 @@
         "title": "Allocation des engrais",
         "campaign": "Campagnes"
       }
-
     },
     "company-service-point": {
       "page": {
@@ -267,19 +289,19 @@
         }
       }
     },
-    "company-supplier" : {
+    "company-supplier": {
       "page": {
         "add": "Ajouter un agent-fournisseur",
-        "table" : {
-          "title" : "Liste des agents-fournisseurs",
-          "column" : {
+        "table": {
+          "title": "Liste des agents-fournisseurs",
+          "column": {
             "lastName": "Nom",
             "firstName": "Prénom(s)",
             "contact": "Contact"
           }
         }
       },
-      "form" : {
+      "form": {
         "title": "Création / Modification d'agent-fournisseur",
         "label": {
           "lastName": "Nom",
@@ -287,10 +309,9 @@
           "cni": "Numéro de la carte d'identité nationale",
           "mainPhone": "Numéro de téléphone principal",
           "profile": {
-            "admin" : "Admin",
-            "controller" : "Agent-Fournisseur"
+            "admin": "Admin",
+            "controller": "Agent-Fournisseur"
           }
-
         },
         "action": {
           "button": {
@@ -327,7 +348,7 @@
           "placeOfBirth": "Lieu de naissance",
           "cni": "Numéro de la carte d'identité nationale"
         },
-        "contact" : {
+        "contact": {
           "legend": "Contact",
           "mainMobilePhone": "Numéro de téléphone principal",
           "secondMobilePhone": "Numéro de téléphone secondaire",
@@ -360,7 +381,7 @@
       "step": {
         "campaign": "Campagne",
         "government-allocation": "Allocation du Gouvernement",
-        "company-distribution": "Répartition aux Fournisseurs"
+        "publish-campaign": "Publier la campagne"
       }
     },
     "sddr-step": {
@@ -369,7 +390,12 @@
         "sddr-admin": "Administrateur"
       }
     },
-
+    "supplier-company-step": {
+      "step": {
+        "company": "Compagnie",
+        "company-admin": "Administrateur"
+      }
+    },
     "sddr-detail": {
       "form": {
         "label": {
@@ -399,7 +425,7 @@
     },
     "confirmation": {
       "title": "Confirmer",
-      "button" : {
+      "button": {
         "cancel": "Annuler",
         "validate": "Valider"
       }
@@ -415,11 +441,11 @@
           "CAMP00003": "Aucune campagne trouvée."
         },
         "title": "Création / Modification de Campagne",
-        "label" : {
+        "label": {
           "name": "Nom",
-          "startedDate" : "Date de début",
-          "endedDate" : "Date de fin",
-          "description" : "Description"
+          "startedDate": "Date de début",
+          "endedDate": "Date de fin",
+          "description": "Description"
         },
         "button": {
           "cancel": "Annuler",
@@ -458,6 +484,13 @@
           "save": "Enregistrer",
           "previous": "Précédent"
         }
+      }
+    },
+    "publish-campaign": {
+      "button": {
+        "cancel": "Annuler",
+        "publish": "Publier",
+        "previous": "Précédent"
       }
     },
     "campaign-company-allocation": {
@@ -510,7 +543,7 @@
     },
     "submission": {
       "page": {
-        "title" : "submission",
+        "title": "submission",
         "campaign": "Campagnes",
         "status": "État de la soumission",
         "table": {
@@ -523,7 +556,7 @@
         }
       }
     },
-    "analyzeSubmission" : {
+    "analyzeSubmission": {
       "grantRequestApprovedMessage": "Cette demande est approuvée.",
       "grantRequestRejectReason": "Raison : ",
       "grantRequestRejectMessage": "Cette demande est refusée.",
@@ -571,7 +604,7 @@
           },
           "title": "Refus de la demande",
           "label": {
-            "reason" : "raison du refus"
+            "reason": "raison du refus"
           },
           "button": {
             "cancel": "Annuler",
@@ -581,5 +614,4 @@
       }
     }
   }
-
 }

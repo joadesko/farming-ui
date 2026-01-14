@@ -1,73 +1,28 @@
-.supplier-company-detail-container{
-  mat-card{
-    mat-card-header{
-      margin-bottom: 1rem;
-    }
-    mat-card-content {
-      form{
-        .form-fields-container{
-          display: flex;
-          .left-container{
-            display: flex;
-            flex-direction: column;
-            flex: 2;
-            .left-container-top, .left-container-bottom {
-              display: flex;
-              flex-direction: row;
-              :first-child {
-                margin-right: 1rem;
-              }
-              mat-form-field{
-                width: 50%;
-              }
-            }
-            .address-container{
-              display: flex;
-              flex-direction: column;
-              .address-container-top, .address-container-center {
-                display: flex;
-                flex-direction: row;
-                :first-child {
-                  margin-right: 1rem;
-                }
-                mat-form-field{
-                  width: 50%;
-                }
-              }
-              .address-container-bottom {
-                mat-form-field{
-                  width: 100%;
-                }
-              }
-            }
-          }
-          .separator {
-            flex: 0.1;
-          }
-          .right-container{
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            fieldset{
-              display: flex;
-              flex-direction: column;
-              mat-form-field{
-                margin-bottom: 0.5rem;
-              }
-            }
-          }
-        }
-      }
-    }
-    mat-card-actions {
-      margin-top: 1.5rem;
+.company-detail-container {
+  mat-card-content {
+    .company-form-fields-container {
       display: flex;
-      justify-content: center;
-      :first-child {
-        margin-right: 2rem;
+      flex-direction: row;
+      gap: 4rem;
+      .company-info-container {
+        display: flex;
+        flex-direction: column;
+        width: 40%;
+      }
+
+      .company-address-container {
+        display: flex;
+        flex-direction: column;
+        width: 40%;
       }
     }
-
   }
 
+  .action-button-container {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+  }
 }

@@ -1,9 +1,6 @@
 import {Routes} from '@angular/router';
 import {AccountComponent} from './account/account.component';
 import {isUserAuthenticated} from './shared/guard/access.guard';
-import {directionResolver} from './shared/services/direction/direction.resolver';
-import {campaignResolver} from './shared/services/campaign/campaign.resolver';
-import {sddrResolver} from './shared/services/sddr/sddr.resolver';
 
 export const routes: Routes = [
   {

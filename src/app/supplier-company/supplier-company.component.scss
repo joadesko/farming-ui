@@ -1,5 +1,18 @@
 .supplier-company-container {
   mat-card{
+    .company-search-container{
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      mat-form-field{
+        width: 30%;
+      }
+      mat-card-actions{
+        gap: 4rem;
+      }
+      margin-bottom: 2rem;
+    }
     mat-card-header {
       display: flex;
       justify-content: center;
@@ -7,6 +20,8 @@
       gap: 5rem;
     }
     mat-card-content {
+      height: 50vh;
+      overflow: auto;
       margin-top: 0.5rem;
       mat-table {
         margin-bottom: 2rem;

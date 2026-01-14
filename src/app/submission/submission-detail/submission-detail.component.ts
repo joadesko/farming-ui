@@ -67,7 +67,7 @@ import {triggerValidation} from '../../shared/utils/formUtils';
   templateUrl: './submission-detail.component.html',
   standalone: true,
   styleUrl: './submission-detail.component.scss',
-  providers: [LoadingService, provideNgxMask()]
+  providers: [provideNgxMask()]
 })
 export class SubmissionDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);

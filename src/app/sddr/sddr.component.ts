@@ -85,7 +85,6 @@ export class SddrComponent implements OnInit, AfterViewInit, OnDestroy {
       null,
       (args: void | any[]) : Observable<PageResponse<SddrModel>> => {
         if (args) {
-          console.log(args);
           return this.sddrService.retrieveSddr(args[0]);
         } else {
           throw new Error('Wrong number of arguments');

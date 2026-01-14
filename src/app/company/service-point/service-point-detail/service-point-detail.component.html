@@ -53,17 +53,6 @@
                 <app-form-control-errors [control]="municipality"></app-form-control-errors>
               </mat-error>
             </mat-form-field>
-            <mat-form-field appearance="fill">
-              <mat-label>{{ 'app.form.address.district' | translate }}</mat-label>
-              <mat-select formControlName="district">
-                @for (dis of districts; track dis) {
-                  <mat-option [value]="dis.districtId">{{ dis.name }}</mat-option>
-                }
-              </mat-select>
-              <mat-error>
-                <app-form-control-errors [control]="district"></app-form-control-errors>
-              </mat-error>
-            </mat-form-field>
             <mat-form-field>
               <mat-label>{{ 'app.form.address.otherAddress' | translate }}</mat-label>
               <input matInput formControlName="otherAddress"/>

@@ -5,8 +5,6 @@ export class Address  {
               public department: string | null = null,
               public municipalityCode: number | null = null,
               public municipality: string | null = null,
-              public districtCode: number | null = null,
-              public district: string | null = null,
               public otherAddress: string | null = null) {
   }
 }

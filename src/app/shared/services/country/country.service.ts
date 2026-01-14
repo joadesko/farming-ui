@@ -5,31 +5,24 @@ import {CountryModel} from '../../../models/country/country.model';
 import {HttpClient} from '@angular/common/http';
 import {Contact} from '../../../models/contact.model';
 import {Address} from '../../../models/address.model';
+import {RegionModel} from '../../../models/country/region.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CountryService {
   private http = inject(HttpClient);
-  private contactData: Contact | null = null;
-  private addressData: Address | null = null;
 
   async getCountryData(countryCode: string) : Promise<CountryModel> {
     const url = `${environment.apiRoot}/country/${countryCode}`;
     const country$ = this.http.get<CountryModel>(url);
     return firstValueFrom(country$);
   }
-  setContact(contact: Contact | null) : void {
-    this.contactData = contact;
-  }
-  setAddress(address: Address | null) : void {
-    this.addressData = address;
-  }
-  getContact(): Contact | null {
-    return this.contactData;
-  }
-  getAddress(): Address | null {
-    return this.addressData;
+
+  async getRegionsData() : Promise<RegionModel[]> {
+    const url = `${environment.apiRoot}/regions`;
+    const regions$ = this.http.get<RegionModel[]>(url);
+    return firstValueFrom(regions$);
   }
 
 }

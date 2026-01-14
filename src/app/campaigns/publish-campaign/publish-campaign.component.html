@@ -1,0 +1,11 @@
+<mat-card-actions class="action-button-container">
+  <button mat-raised-button color="basic"
+          (click)="onCancel()">{{ 'app.publish-campaign.button.cancel'| translate }}
+  </button>
+  <button mat-raised-button color="basic"
+          (click)="onPrevious()">{{ 'app.publish-campaign.button.previous'| translate }}
+  </button>
+  <button mat-raised-button color="primary"
+          (click)="publishCampaign()">{{ 'app.publish-campaign.button.publish'| translate }}
+  </button>
+</mat-card-actions>

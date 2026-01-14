@@ -1,0 +1,16 @@
+<div class="supplier-company-step-container">
+  <mat-card appearance="outlined">
+    <mat-horizontal-stepper class="mat-elevation-z5"
+                            labelPosition="bottom"
+                            [linear]="true" [formGroup]="stepsForm">
+      <mat-step [stepControl]="stepsForm">
+        <ng-template matStepLabel>{{'app.supplier-company-step.step.company' | translate}}</ng-template>
+        <app-supplier-company-detail></app-supplier-company-detail>
+      </mat-step>
+      <mat-step [stepControl]="stepsForm">
+        <ng-template matStepLabel>{{'app.supplier-company-step.step.company-admin' | translate}}</ng-template>
+        <app-supplier-company-admin></app-supplier-company-admin>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </mat-card>
+</div>

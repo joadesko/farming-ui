@@ -9,12 +9,10 @@ export class ServicePointAddress extends Address {
                department: string | null = null,
                municipalityCode: number | null = null,
                municipality: string | null = null,
-               districtCode: number | null = null,
-               district: string | null = null,
                otherAddress: string | null = null,
                lat: number | null = null,
                lon: number | null = null) {
-    super(regionCode, region, departmentCode, department,municipalityCode, municipality, districtCode, district, otherAddress);
+    super(regionCode, region, departmentCode, department,municipalityCode, municipality, otherAddress);
     this.lat = lat;
     this.lon = lon;
   }

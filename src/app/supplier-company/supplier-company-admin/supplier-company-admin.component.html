@@ -1,0 +1,59 @@
+<form [formGroup]="form" class="company-admin-container">
+  <mat-card-content>
+    <app-loading-container [loadingStatus$]="loadingStatus$" [templateRef]="content"/>
+    <ng-template #content>
+      @if (errors.length != 0) {
+        <app-form-global-errors class="adi-global-error" [errors]="errors"/>
+      }
+    </ng-template>
+    <div class="company-admin-form-fields-container">
+      <mat-form-field appearance="fill">
+        <mat-label>{{'app.supplier-company-admin.form.label.lastName'| translate}}</mat-label>
+        <input matInput formControlName="adminFirstName"/>
+        <mat-error>
+          <app-form-control-errors [control]="adminFirstName"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>{{'app.supplier-company-admin.form.label.firstName'| translate}}</mat-label>
+        <input matInput formControlName="adminLastName"/>
+        <mat-error>
+          <app-form-control-errors [control]="adminLastName"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>{{'app.supplier-company-admin.form.label.mainPhone' | translate}}</mat-label>
+        <input type="tel"
+               matInput
+               mask="00-000-00-00"
+               prefix="(+221) "
+               [dropSpecialCharacters]="false"
+               formControlName="adminPhone"/>
+        <mat-error>
+          <app-form-control-errors [control]="adminPhone"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>{{'app.supplier-company-admin.form.label.cni'| translate }}</mat-label>
+        <input matInput
+               mask="0-AAA-AAAA-AAAAA"
+               [dropSpecialCharacters]="false"
+               formControlName="adminCni"
+               (input)="onInputUppercase()"/>
+        <mat-error>
+          <app-form-control-errors [control]="adminCni"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </mat-card-content>
+  <mat-card-actions class="action-button-container">
+    <button mat-raised-button color="basic"
+            (click)="onCancel()">{{ 'app.supplier-company-admin.form.button.cancel' | translate }}
+    </button>
+    <button mat-raised-button color="basic"
+            (click)="onPrevious()">{{ 'app.supplier-company-admin.form.button.previous'| translate }}
+    </button>
+    <button mat-raised-button color="primary" (click)="save()">{{ 'app.supplier-company-admin.form.button.save' | translate }}
+    </button>
+  </mat-card-actions>
+</form>

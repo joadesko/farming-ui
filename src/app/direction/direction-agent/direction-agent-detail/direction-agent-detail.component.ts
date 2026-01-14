@@ -43,6 +43,7 @@ import {
 import {DirectionAgentModel} from '../../../models/direction/direction-agent.model';
 import {DirectionAgentService} from '../../../shared/services/direction/direction-agent.service';
 import {AgentTypeService} from '../../../shared/services/agent-type/agent-type.service';
+import {AccountService} from '../../../shared/services/account/account.service';
 
 @Component({
   selector: 'app-direction-agent-detail',
@@ -80,6 +81,7 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
   private formBuilder = inject(FormBuilder);
   private errorHandler = inject(ErrorHandlerService);
   private directionAgentService = inject(DirectionAgentService);
+  private accountService = inject(AccountService);
   private agentTypeService = inject(AgentTypeService);
   private loadingService = inject(LoadingService);
   private notificationService = inject(NotificationService);
@@ -91,7 +93,9 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
   errors: IFormGlobalError[] = [];
   showDisableUserAccount = false;
   private dialog = inject(MatDialog);
-  private readonly disable_account_confirmation: string = "app.agent.form.disableAccount";
+  private  handle_account_confirmation: string = "app.agent.form.disableUserAccount";
+  handleUserAccount = "app.agent.form.action.button.enableUserAccount";
+
 
   private _prefix: string = "app.form.errors.";
   private _form_success: string = "app.form.success";
@@ -104,7 +108,14 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
     if (this.data.userId) {
       this.directionAgentService.retrieveDirectionAgent(this.data.userId).then(
         (directionAgentModel: DirectionAgentModel) => {
-          this.showDisableUserAccount = true;
+          if (this.data.accountLocked != null) {
+            this.showDisableUserAccount = true;
+            if (this.data.accountLocked) {
+              this.handleUserAccount = "app.agent.form.action.button.enableUserAccount"
+            }
+          } else {
+             this.handleUserAccount = "app.agent.form.action.button.disableUserAccount";
+          }
           this.populateForm(directionAgentModel);
         }
       )
@@ -184,24 +195,26 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
     }
   }
 
-  disableUserAccount() {
-    openConfirmationModal(this.dialog, this.disable_account_confirmation)
+  updateUserAccount() {
+    if (this.data.accountLocked) {
+      this.handle_account_confirmation = "app.agent.form.enableUserAccount";
+    } else {
+      this.handle_account_confirmation = "app.agent.form.disableUserAccount";
+    }
+    openConfirmationModal(this.dialog, this.handle_account_confirmation)
       .subscribe(async (value) => {
         if (value) {
-          this.errors = [];
+          let accountLocked = !this.data.accountLocked;
+          let userId = this.data.userId;
           this.loadingService.initLoadingCount();
           try {
+            await this.accountService.updateAccount({userId, accountLocked})
             this.loadingService.decrementLoadingCount();
             this.notificationService.sendNotification(this._form_success, NotificationEnum.SUCCESS);
             this.dialogRef.close();
           } catch (error: any) {
-            if (error.error?.errorCode) {
-              this.loadingService.decrementLoadingCount();
-              this.errors.push(new IFormGlobalError(this._prefix + error.error.errorCode));
-            } else {
               this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
               this.errorHandler.handle(error);
-            }
           }
         }
       });

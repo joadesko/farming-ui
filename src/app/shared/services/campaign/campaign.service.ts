@@ -19,18 +19,7 @@ import {
 export class CampaignService {
 
   http = inject(HttpClient);
-
-  private _campaign = new CampaignModel();
   campaignSignal = signal<CampaignModel>(new CampaignModel());
-
-
-  getCampaign(): CampaignModel {
-    return this._campaign;
-  }
-
-  setCampaign(value: CampaignModel) {
-    this._campaign = value;
-  }
 
   retrieveCampaigns(queryParams: CampaignParamsModel): Observable<PageResponse<CampaignModel>> {
     const url = `${environment.apiRoot}/campaigns`;

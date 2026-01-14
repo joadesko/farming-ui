@@ -123,6 +123,7 @@ export class CampaignGovernmentAllocationComponent implements OnInit {
   displayColumns: string[] = ['FERTILIZER_TYPE', 'SUPPLIER_PRICE', 'SUBSIDIZED_PRICE', 'SUBSIDY_RATE', 'SELLING_UNIT_PRICE', 'ACTION'];
   dataSource: MatTableDataSource<GovernmentAllocationFertilizerFormData> = new MatTableDataSource<GovernmentAllocationFertilizerFormData>([]);
   private campaignData!: CampaignModel;
+  campaignPublished: boolean | null = null;
 
   constructor() {
     effect(() => {
@@ -130,6 +131,10 @@ export class CampaignGovernmentAllocationComponent implements OnInit {
       if (this.campaignData.campaignId) {
         this.retrieveCampaignGovernmentAllocationData(this.campaignData.campaignId).then(data => {
           this.populateForm(data);
+          if (this.campaignData.published) {
+            this.campaignPublished = this.campaignData.published;
+            this.governmentAllocationForm.disable();
+          }
         })
       }
     });
@@ -154,7 +159,7 @@ export class CampaignGovernmentAllocationComponent implements OnInit {
     this.dataSource.data = this.formArrayToModel();
   }
 
-  removeGovernmentFertilizerTYpeAllocation(index: number) {
+  removeGovernmentFertilizerTypeAllocation(index: number) {
     this.governmentFertilizerAllocationArray.removeAt(index);
     this.dataSource.data = this.formArrayToModel();
   }
@@ -217,7 +222,18 @@ export class CampaignGovernmentAllocationComponent implements OnInit {
       ),
 
     });
+  }
 
+  getDisplayColumns() {
+    if (!this.campaignPublished) {
+      return this.displayColumns;
+    }
+    const displayColumnsCopy: String[] = [...this.displayColumns];
+    const indexOf = displayColumnsCopy.indexOf("ACTION");
+    if (indexOf > -1) {
+      displayColumnsCopy.splice(indexOf, 1);
+    }
+    return displayColumnsCopy;
   }
 
   async onCancel() {
@@ -230,26 +246,30 @@ export class CampaignGovernmentAllocationComponent implements OnInit {
 
   async saveGovernmentAllocation() {
     if (this.campaignData.campaignId) {
-      this.errors = [];
-      this.setValidators();
-      if (this.governmentAllocationForm.valid) {
-        this.loadingService.initLoadingCount();
-        try {
-          const governmentAllocation = this.convertFormToModel();
-          await this.campaignService.handleGovernmentAllocation(governmentAllocation);
-          this.loadingService.decrementLoadingCount();
-          this.stepper.next();
-        } catch (error: any) {
-          if (error.error?.errorCode) {
-            this.loadingService.decrementLoadingCount();
-            this.errors.push(new IFormGlobalError(this._prefix + error.error.errorCode));
-          } else {
-            this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
-            this.errorHandler.handle(error);
-          }
-        }
+      if (this.campaignData.published) {
+        await this.router.navigate(['/campaigns']);
       } else {
-        this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
+        this.errors = [];
+        this.setValidators();
+        if (this.governmentAllocationForm.valid) {
+          this.loadingService.initLoadingCount();
+          try {
+            const governmentAllocation = this.convertFormToModel();
+            await this.campaignService.handleGovernmentAllocation(governmentAllocation);
+            this.loadingService.decrementLoadingCount();
+            this.stepper.next();
+          } catch (error: any) {
+            if (error.error?.errorCode) {
+              this.loadingService.decrementLoadingCount();
+              this.errors.push(new IFormGlobalError(this._prefix + error.error.errorCode));
+            } else {
+              this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
+              this.errorHandler.handle(error);
+            }
+          }
+        } else {
+          this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
+        }
       }
     } else {
       this.errors.push(new IFormGlobalError(this.campaign_not_found));

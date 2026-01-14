@@ -1,162 +1,81 @@
-<div class="supplier-company-detail-container">
-  <mat-card appearance="outlined">
-    <mat-card-header>
-      <mat-card-title>{{'app.supplier-company.form.title' | translate}}</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <app-loading-container [loadingStatus$]="loadingStatus$" [templateRef]="content"/>
-      <ng-template #content>
-        @if (errors.length != 0) {
-          <app-form-global-errors class="adi-global-error" [errors]="errors" />
-        }
-      </ng-template>
-      <form [formGroup]="form">
-        <div class="form-fields-container">
-          <div class="left-container">
-            <div class="left-container-top">
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.supplier-company.form.label.company' | translate}}</mat-label>
-                <input matInput formControlName="companyName"/>
-                <mat-error>
-                  <app-form-control-errors [control]="companyName"></app-form-control-errors>
-                </mat-error>
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.supplier-company.form.label.registrationNumber'| translate}}</mat-label>
-                <input matInput formControlName="registrationNumber"/>
-                <mat-error>
-                  <app-form-control-errors [control]="registrationNumber"></app-form-control-errors>
-                </mat-error>
-              </mat-form-field>
-            </div>
-            <div class="left-container-bottom">
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.supplier-company.form.label.mainPhone' | translate}}</mat-label>
-                <input type="tel"
-                       matInput
-                       mask="00-000-00-00"
-                       prefix="(+221) "
-                       [dropSpecialCharacters]="false"
-                       formControlName="companyPhone"/>
-                <mat-error>
-                  <app-form-control-errors [control]="companyPhone"></app-form-control-errors>
-                </mat-error>
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.supplier-company.form.label.email'| translate}}</mat-label>
-                <input matInput formControlName="companyEmail"/>
-                <mat-error>
-                  <app-form-control-errors [control]="companyEmail"></app-form-control-errors>
-                </mat-error>
-              </mat-form-field>
-            </div>
-            <div class="address-container">
-              <div class="address-container-top">
-                <mat-form-field appearance="fill">
-                  <mat-label>{{'app.form.address.region' | translate}}</mat-label>
-                  <mat-select formControlName="region">
-                    @for (reg of regions; track reg) {
-                      <mat-option [value]="reg.regionId">{{reg.name}}</mat-option>
-                    }
-                  </mat-select>
-                  <mat-error>
-                    <app-form-control-errors [control]="region"></app-form-control-errors>
-                  </mat-error>
-                </mat-form-field>
-                <mat-form-field appearance="fill">
-                  <mat-label>{{'app.form.address.department' | translate}}</mat-label>
-                  <mat-select formControlName="department">
-                    @for (dep of departments; track dep) {
-                      <mat-option [value]="dep.departmentId">{{dep.name}}</mat-option>
-                    }
-                  </mat-select>
-                  <mat-error>
-                    <app-form-control-errors [control]="department"></app-form-control-errors>
-                  </mat-error>
-                </mat-form-field>
-              </div>
-              <div class="address-container-center">
-                <mat-form-field appearance="fill">
-                  <mat-label>{{'app.form.address.municipality' | translate}}</mat-label>
-                  <mat-select formControlName="municipality">
-                    @for (mun of municipalities; track mun) {
-                      <mat-option [value]="mun.municipalityId">{{mun.name}}</mat-option>
-                    }
-                  </mat-select>
-                  <mat-error>
-                    <app-form-control-errors [control]="municipality"></app-form-control-errors>
-                  </mat-error>
-                </mat-form-field>
-                <mat-form-field appearance="fill">
-                  <mat-label>{{'app.form.address.district' | translate}}</mat-label>
-                  <mat-select formControlName="district">
-                    @for (dis of districts; track dis) {
-                      <mat-option [value]="dis.districtId">{{dis.name}}</mat-option>
-                    }
-                  </mat-select>
-                  <mat-error>
-                    <app-form-control-errors [control]="district"></app-form-control-errors>
-                  </mat-error>
-                </mat-form-field>
-              </div>
-              <div class="address-container-bottom">
-                <mat-form-field>
-                  <mat-label>{{'app.form.address.otherAddress' | translate}}</mat-label>
-                  <input matInput formControlName="otherAddress"/>
-                </mat-form-field>
-              </div>
-            </div>
-          </div>
-          <div class="separator"></div>
-          <div class="right-container">
-            <fieldset  class="company-admin-container">
-              <legend>{{'app.supplier-company.form.label.admin.title' | translate}}</legend>
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.supplier-company.form.label.admin.lastName'| translate}}</mat-label>
-                <input matInput formControlName="adminFirstName"/>
-                <mat-error>
-                  <app-form-control-errors [control]="adminFirstName"></app-form-control-errors>
-                </mat-error>
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.supplier-company.form.label.admin.firstName'| translate}}</mat-label>
-                <input matInput formControlName="adminLastName"/>
-                <mat-error>
-                  <app-form-control-errors [control]="adminLastName"></app-form-control-errors>
-                </mat-error>
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.supplier-company.form.label.admin.mainPhone' | translate}}</mat-label>
-                <input type="tel"
-                       matInput
-                       mask="00-000-00-00"
-                       prefix="(+221) "
-                       [dropSpecialCharacters]="false"
-                       formControlName="adminPhone"/>
-                <mat-error>
-                  <app-form-control-errors [control]="adminPhone"></app-form-control-errors>
-                </mat-error>
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>{{'app.supplier-company.form.label.admin.cni'| translate }}</mat-label>
-                <input matInput
-                       mask="0-AAA-AAAA-AAAAA"
-                       [dropSpecialCharacters]="false"
-                       formControlName="adminCni"
-                       (input)="onInputUppercase()"/>
-                <mat-error>
-                  <app-form-control-errors [control]="adminCni"></app-form-control-errors>
-                </mat-error>
-              </mat-form-field>
-            </fieldset>
-          </div>
-        </div>
-      </form>
-    </mat-card-content>
-    <mat-card-actions>
-      <button mat-raised-button color="basic" (click)="onCancel()">{{'app.agent.form.action.button.cancel' | translate}}</button>
-      <button mat-raised-button color="primary" (click)="save()">{{'app.agent.form.action.button.save' | translate}}</button>
-    </mat-card-actions>
-  </mat-card>
-
-</div>
+<form [formGroup]="form" class="company-detail-container">
+  <mat-card-content>
+    <app-loading-container [loadingStatus$]="loadingStatus$" [templateRef]="content"/>
+    <ng-template #content>
+      @if (errors.length != 0) {
+        <app-form-global-errors class="adi-global-error" [errors]="errors"/>
+      }
+    </ng-template>
+    <div class="company-form-fields-container">
+      <div class="company-info-container">
+        <mat-form-field appearance="fill">
+          <mat-label>{{ 'app.supplier-company-detail.form.label.company' | translate }}</mat-label>
+          <input matInput formControlName="companyName"/>
+          <mat-error>
+            <app-form-control-errors [control]="companyName"></app-form-control-errors>
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>{{ 'app.supplier-company-detail.form.label.registrationNumber'| translate }}</mat-label>
+          <input matInput formControlName="registrationNumber"/>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>{{ 'app.supplier-company-detail.form.label.mainPhone' | translate }}</mat-label>
+          <input type="tel"
+                 matInput
+                 mask="00-000-00-00"
+                 prefix="(+221) "
+                 [dropSpecialCharacters]="false"
+                 formControlName="companyPhone"/>
+          <mat-error>
+            <app-form-control-errors [control]="companyPhone"></app-form-control-errors>
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>{{'app.supplier-company-detail.form.label.email'| translate}}</mat-label>
+          <input matInput formControlName="companyEmail"/>
+          <mat-error>
+            <app-form-control-errors [control]="companyEmail"></app-form-control-errors>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="company-address-container">
+        <mat-form-field appearance="fill">
+          <mat-label>{{'app.form.address.region' | translate}}</mat-label>
+          <mat-select formControlName="region">
+            @for (reg of regions; track reg) {
+              <mat-option [value]="reg.regionId">{{reg.name}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>{{'app.form.address.department' | translate}}</mat-label>
+          <mat-select formControlName="department">
+            @for (dep of departments; track dep) {
+              <mat-option [value]="dep.departmentId">{{dep.name}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>{{'app.form.address.municipality' | translate}}</mat-label>
+          <mat-select formControlName="municipality">
+            @for (mun of municipalities; track mun) {
+              <mat-option [value]="mun.municipalityId">{{mun.name}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{'app.form.address.otherAddress' | translate}}</mat-label>
+          <input matInput formControlName="otherAddress"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-card-content>
+  <mat-card-actions class="action-button-container">
+    <button mat-raised-button color="basic"
+            (click)="onCancel()">{{ 'app.supplier-company-detail.form.button.cancel' | translate }}
+    </button>
+    <button mat-raised-button color="primary" (click)="save()">{{ 'app.supplier-company-detail.form.button.save' | translate }}
+    </button>
+  </mat-card-actions>
+</form>

@@ -42,7 +42,6 @@ export class SddrService {
   }
 
   async updateSddr(sddrModel: SddrModel) : Promise<SddrModel> {
-    console.log(instanceToPlain(sddrModel));
     const sddr$ = this.http.put<SddrModel>(`${environment.apiRoot}/sddrs/${sddrModel.id}`, instanceToPlain(sddrModel));
     return firstValueFrom(sddr$);
   }

@@ -16,9 +16,10 @@ export class UserModel {
   public address: Address | null;
   public createdBy: string | null;
   public updatedBy: string | null;
+  public accountLocked: boolean | null;
 
 
-  constructor(userId: string | null, firstName: string | null, lastName: string | null, cni: string | null, contact: Contact | null, createdBy: string | null = null, updatedBy: string | null = null, dateOfBirth: Date | null = null, placeOfBirth: string | null = null, address: Address | null = null) {
+  constructor(userId: string | null, firstName: string | null, lastName: string | null, cni: string | null, contact: Contact | null, createdBy: string | null = null, updatedBy: string | null = null, dateOfBirth: Date | null = null, placeOfBirth: string | null = null, address: Address | null = null, accountLocked: boolean | null = null) {
     this.userId = userId;
     this.firstName = firstName;
     this.lastName = lastName;
@@ -29,6 +30,7 @@ export class UserModel {
     this.createdBy = createdBy;
     this.updatedBy = updatedBy;
     this.address = address;
+    this.accountLocked = accountLocked;
   }
 }
 

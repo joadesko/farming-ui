@@ -12,3 +12,9 @@ export class  SupplierCompanyParamsModel{
     public pageSize = 10,
   ) {}
 }
+
+export class SupplierCompanyCriteriaModel {
+  constructor(
+    public companyName: string | null = null,
+  ) {}
+}

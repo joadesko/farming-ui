@@ -1,5 +1,5 @@
 import {Component, inject, OnDestroy, OnInit} from '@angular/core';
-import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormBuilder, FormGroupDirective, ReactiveFormsModule, Validators} from '@angular/forms';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
 import {CountryService} from '../../shared/services/country/country.service';
 import {LoadingService} from '../../shared/services/loading/loading.service';
@@ -7,14 +7,10 @@ import {NotificationService} from '../../shared/services/notification/notificati
 import {ActivatedRoute, Router} from '@angular/router';
 import {Observable, Subscription, tap} from 'rxjs';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
-import {NotificationEnum} from '../../shared/enum/notification.enum';
 import {triggerValidation} from '../../shared/utils/formUtils';
 import {Contact} from '../../models/contact.model';
-import {Address} from '../../models/address.model';
-import {USER_STORAGE_KEY} from '../../models/account/login.model';
-import {SessionModel} from '../../models/account/session.model';
 import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
-import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
+import {MatCardActions, MatCardContent} from '@angular/material/card';
 import {MatFormField, MatFormFieldModule, MatLabel} from '@angular/material/form-field';
 import {FormControlErrorsComponent} from '../../shared/form-control-errors/form-control-errors.component';
 import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
@@ -31,20 +27,15 @@ import {MatIconModule} from '@angular/material/icon';
 import {RegionModel} from '../../models/country/region.model';
 import {DepartmentModel} from '../../models/country/department.model';
 import {MunicipalityModel} from '../../models/country/municipality.model';
-import {DistrictModelModel} from '../../models/country/district.model';
-import {CountryEnum} from '../../models/country/country.enum';
-import {SupplierCompanyModel} from '../../models/supplier-company/supplier-company.model';
 import {CompanyModel} from '../../models/company/company.model';
-import {UserModel} from '../../models/user/user.model';
 import {SupplierCompanyService} from '../../shared/services/supplier-company/supplier-company.service';
+import {Address} from '../../models/address.model';
+import {MatStepper} from '@angular/material/stepper';
 
 @Component({
   selector: 'app-supplier-company-detail',
   imports: [
     CustomDateFnsModule,
-    MatCard,
-    MatCardTitle,
-    MatCardHeader,
     ReactiveFormsModule,
     MatCardContent,
     MatFormField,
@@ -56,35 +47,36 @@ import {SupplierCompanyService} from '../../shared/services/supplier-company/sup
     MatCardActions,
     MatButton,
     LoadingContainerComponent,
-    FormGlobalErrorsComponent,
     TranslateModule,
     NgxMaskDirective,
-    MatOption,
     FormControlErrorsComponent,
+    FormGlobalErrorsComponent,
+    MatSelect,
+    MatOption,
+    MatOption,
+    MatSelect,
     MatSelect
   ],
   templateUrl: './supplier-company-detail.component.html',
   standalone: true,
   styleUrl: './supplier-company-detail.component.scss',
-  providers: [LoadingService, provideNgxMask()]
+  providers: [provideNgxMask()]
 })
 export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
   private formBuilder = inject(FormBuilder);
+  private formGroupDirective = inject(FormGroupDirective);
   private errorHandler = inject(ErrorHandlerService);
   private supplierCompanyService = inject(SupplierCompanyService);
   private countryService = inject(CountryService);
   private loadingService = inject(LoadingService);
+  private stepper = inject(MatStepper);
   private notificationService = inject(NotificationService);
-  private subscription: Subscription[] = [];
   form = this.createForm();
-  private createdBy: string | null = null;
-  private updatedBy: string | null = null;
-  private supplierCompanyData!: SupplierCompanyModel;
   errors: IFormGlobalError[] = [];
   regions: RegionModel[] = [];
   departments: DepartmentModel[] = [];
   municipalities: MunicipalityModel[] = [];
-  districts: DistrictModelModel[] = [];
+  private subscription: Subscription[] = [];
 
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -96,23 +88,21 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
 
 
   ngOnInit(): void {
-    this.getUserSessionData();
+    this.formGroupDirective.form.addControl('companyForm', this.form);
     this.subscription.push(this.regionValueChange$.subscribe(), this.departmentValueChange$.subscribe(),
-      this.municipalityValueChange$.subscribe(), this.districtValueChange$.subscribe());
+      this.municipalityValueChange$.subscribe());
+    let supplierCompanyData = this.route.snapshot.data[this.routeDataName];
     this.loadCountryData().then(() => {
-      this.supplierCompanyData = this.route.snapshot.data[this.routeDataName];
-      if (this.supplierCompanyData && this.supplierCompanyData.companyAdmin) {
-        this.createdBy = this.supplierCompanyData.companyAdmin.createdBy;
-        this.populateForm(this.supplierCompanyData);
+      if (supplierCompanyData.company) {
+        this.supplierCompanyService.companySignal.set(supplierCompanyData.company);
+        this.populateForm(supplierCompanyData.company);
       }
     });
-
   }
 
   ngOnDestroy(): void {
     this.subscription.forEach(subscription => subscription.unsubscribe());
   }
-
 
   get companyId() {
     return this.form.controls.companyId;
@@ -154,40 +144,16 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
   get municipalityName() {
     return this.form.controls.municipalityName;
   }
-  get district() {
-    return this.form.controls.district;
-  }
-  get districtName() {
-    return this.form.controls.districtName;
-  }
+
   get otherAddress() {
     return this.form.controls.otherAddress;
-  }
-  get adminId() {
-    return this.form.controls.adminId;
-  }
-  get adminFirstName() {
-    return this.form.controls.adminFirstName;
-  }
-  get adminLastName() {
-    return this.form.controls.adminLastName;
-  }
-  get adminPhone() {
-    return this.form.controls.adminPhone;
-  }
-  get adminCni() {
-    return this.form.controls.adminCni;
-  }
-
-  async onCancel() {
-    await this.router.navigate([this.path]);
   }
 
   regionValueChange$ = this.region.valueChanges.pipe(
     tap((newValue) => {
       if (newValue) {
         const selectedRegion = this.regions.find((reg) => reg.regionId === newValue);
-        if(selectedRegion) {
+        if (selectedRegion) {
           this.regionName.setValue(selectedRegion.name);
           this.departments = selectedRegion.departments ?? [];
         }
@@ -199,7 +165,7 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
     tap((newValue) => {
       if (newValue) {
         const selectedDepartment = this.departments.find((department) => department.departmentId === +newValue);
-        if(selectedDepartment) {
+        if (selectedDepartment) {
           this.departmentName.setValue(selectedDepartment.name);
           this.municipalities = selectedDepartment.municipalities ?? [];
         }
@@ -210,53 +176,35 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
     tap((newValue) => {
       if (newValue) {
         const selectedMunicipality = this.municipalities.find((mun) => mun.municipalityId === +newValue);
-        if(selectedMunicipality) {
+        if (selectedMunicipality) {
           this.municipalityName.setValue(selectedMunicipality.name);
-          this.districts =  selectedMunicipality.districts ?? [];
-        }
-      }
-    })
-  );
-  districtValueChange$ = this.district.valueChanges.pipe(
-    tap((newValue) => {
-      if (newValue) {
-        const selectedDistrict = this.districts.find((dis) => dis.districtId === +newValue);
-        if(selectedDistrict) {
-          this.districtName.setValue(selectedDistrict.name);
         }
       }
     })
   );
 
-  private async loadCountryData() {
-    this.loadingService.initLoadingCount();
-    try {
-      const countryData = await this.countryService.getCountryData(CountryEnum.CODE);
-      this.regions = countryData.regions ?? [];
-      this.loadingService.decrementLoadingCount();
-    } catch (error) {
-      this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
-      this.errorHandler.handle(error);
-    }
+
+  async onCancel() {
+    await this.router.navigate([this.path]);
   }
+
   async save() {
     this.errors = [];
     this.setValidators();
     if (this.form.valid) {
       this.loadingService.initLoadingCount();
       try {
-        const supplierCompany = this.convertFormToModel();
-        const supplierCompanyId = supplierCompany.company?.companyId;
-        if (supplierCompanyId) {
-          await this.supplierCompanyService.updateSupplierCompany(supplierCompanyId, supplierCompany);
+        const companyModel = this.convertFormToModel();
+        if (companyModel.companyId) {
+          await this.supplierCompanyService.updateSupplierCompany(companyModel);
           this.loadingService.decrementLoadingCount();
-          this.notificationService.sendNotification(this._form_success, NotificationEnum.SUCCESS);
         } else {
-          await this.supplierCompanyService.createSupplierCompany(supplierCompany);
+          this.supplierCompanyService.createSupplierCompany(companyModel).then(value => {
+            this.supplierCompanyService.companySignal.set(value);
+          });
           this.loadingService.decrementLoadingCount();
-          this.notificationService.sendNotification(this._form_success, NotificationEnum.SUCCESS);
         }
-        await this.router.navigate([this.path]);
+        this.stepper.next();
       } catch (error: any) {
         if (error.error?.errorCode) {
           this.loadingService.decrementLoadingCount();
@@ -268,13 +216,6 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
       }
     } else {
       this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
-    }
-  }
-
-  onInputUppercase() {
-    const value = this.adminCni.value;
-    if (value) {
-      this.adminCni.setValue(value.toUpperCase(), {emitEvent: false});
     }
   }
 
@@ -291,59 +232,31 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
       departmentName: this.formBuilder.control<string | null>(null),
       municipality: this.formBuilder.control<number | null>(null),
       municipalityName: this.formBuilder.control<string | null>(null),
-      district: this.formBuilder.control<number | null>(null),
-      districtName: this.formBuilder.control<string | null>(null),
       otherAddress: this.formBuilder.control<string | null>(null),
-      adminId: this.formBuilder.control<string | null>(null),
-      adminFirstName: this.formBuilder.control<string | null>(null),
-      adminLastName: this.formBuilder.control<string | null>(null),
-      adminPhone: this.formBuilder.control<string | null>(null),
-      adminCni: this.formBuilder.control<string | null>(null),
     });
   }
 
   private setValidators() {
     this.companyName.setValidators(Validators.required);
-    this.registrationNumber.setValidators(Validators.required);
     this.companyEmail.setValidators([Validators.required, Validators.email]);
     this.companyPhone.setValidators(Validators.required);
-    this.adminFirstName.setValidators(Validators.required);
-    this.adminLastName.setValidators(Validators.required);
-    this.adminPhone.setValidators(Validators.required);
-    this.adminCni.setValidators(Validators.required);
     triggerValidation(this.form);
   }
 
   private convertFormToModel() {
-    return new SupplierCompanyModel(
-      new CompanyModel(
+    return new CompanyModel(
         this.companyId.value,
         this.companyName.value,
         this.registrationNumber.value,
         this.buildCompanyContact(),
         this.buildCompanyAddress()
-      ),
-      new UserModel(
-        this.adminId.value,
-        this.adminFirstName.value,
-        this.adminLastName.value,
-        this.adminCni.value,
-        this.buildAdminContact(),
-        this.createdBy,
-        this.updatedBy,
-      )
-    );
+    )
   }
 
   private buildCompanyContact() {
     const contact: Contact = new Contact();
     contact.mainMobilePhone = this.companyPhone.value;
     contact.email = this.companyEmail.value;
-    return contact;
-  }
-  private buildAdminContact() {
-    const contact: Contact = new Contact();
-    contact.mainMobilePhone = this.adminPhone.value;
     return contact;
   }
 
@@ -355,51 +268,37 @@ export class SupplierCompanyDetailComponent implements OnInit, OnDestroy {
       this.departmentName.value,
       this.municipality.value,
       this.municipalityName.value,
-      this.district.value,
-      this.districtName.value,
       this.otherAddress.value,
     )
   }
 
-  private getUserSessionData() {
-    const json = localStorage.getItem(USER_STORAGE_KEY);
-    if (json) {
-      const sessionModel = JSON.parse(json) as SessionModel;
-      this.createdBy = sessionModel.userId;
-      this.updatedBy = sessionModel.userId;
-    }
+  private populateForm(data: CompanyModel) {
+      this.companyId.setValue(data.companyId);
+      this.companyName.setValue(data.companyName);
+      this.registrationNumber.setValue(data.registrationNumber);
+      if (data.contact) {
+        this.companyEmail.setValue(data.contact.email);
+        this.companyPhone.setValue(data.contact.mainMobilePhone);
+      }
+      if (data.address) {
+        this.region.setValue(data.address.regionCode);
+        this.regionName.setValue(data.address.region);
+        this.department.setValue(data.address.departmentCode);
+        this.departmentName.setValue(data.address.department);
+        this.municipality.setValue(data.address.municipalityCode);
+        this.municipalityName.setValue(data.address.municipality);
+        this.otherAddress.setValue(data.address.otherAddress);
+      }
   }
-
-  private populateForm(data: SupplierCompanyModel) {
-    if (data.company) {
-      this.companyId.setValue(data.company.companyId);
-      this.companyName.setValue(data.company.companyName);
-      this.registrationNumber.setValue(data.company.registrationNumber);
-      if (data.company.contact) {
-        this.companyEmail.setValue(data.company.contact.email);
-        this.companyPhone.setValue(data.company.contact.mainMobilePhone);
-      }
-      if (data.company.address) {
-        this.region.setValue(data.company.address.regionCode);
-        this.regionName.setValue(data.company.address.region);
-        this.department.setValue(data.company.address.departmentCode);
-        this.departmentName.setValue(data.company.address.department);
-        this.municipality.setValue(data.company.address.municipalityCode);
-        this.municipalityName.setValue(data.company.address.municipality);
-        this.district.setValue(data.company.address.districtCode);
-        this.districtName.setValue(data.company.address.district);
-        this.otherAddress.setValue(data.company.address.otherAddress);
-      }
+  private async loadCountryData() {
+    this.loadingService.initLoadingCount();
+    try {
+      const regionsData = await this.countryService.getRegionsData();
+      this.regions = regionsData ?? [];
+      this.loadingService.decrementLoadingCount();
+    } catch (error) {
+      this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
+      this.errorHandler.handle(error);
     }
-    if (data.companyAdmin) {
-      this.adminId.setValue(data.companyAdmin.userId);
-      this.adminFirstName.setValue(data.companyAdmin.firstName);
-      this.adminLastName.setValue(data.companyAdmin.lastName);
-      if (data.companyAdmin.contact) {
-        this.adminPhone.setValue(data.companyAdmin.contact.mainMobilePhone);
-      }
-      this.adminCni.setValue(data.companyAdmin.cni);
-    }
-
   }
 }

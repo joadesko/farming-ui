@@ -1,5 +1,19 @@
 <div class="supplier-company-container">
-  <mat-card appearance="outlined">
+  <mat-card appearance="raised">
+    <form [formGroup]="form" class="company-search-container">
+      <mat-form-field appearance="fill">
+        <mat-label>{{'app.supplier-company.form.label.supplier' | translate}}</mat-label>
+        <input matInput formControlName="companyName"/>
+        <mat-error>
+          <app-form-control-errors [control]="companyName"></app-form-control-errors>
+        </mat-error>
+      </mat-form-field>
+      <mat-card-actions>
+        <button mat-raised-button color="basic" (click)="onReset()">{{'app.supplier-company.form.button.reset' | translate}}</button>
+        <button mat-raised-button color="primary" (click)="onSearch()">{{'app.supplier-company.form.button.search' | translate}}</button>
+      </mat-card-actions>
+    </form>
+    <mat-divider></mat-divider>
     <mat-card-header>
       <mat-card-title role="heading">{{'app.supplier-company.page.title'| translate}}</mat-card-title>
         <mat-card-actions>
@@ -12,15 +26,15 @@
       <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
         <ng-container matColumnDef="COMPANY_NAME">
           <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.supplier-company.page.table.column.company'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{row.company.companyName}} </mat-cell>
+          <mat-cell *matCellDef="let row"> {{row.companyName}} </mat-cell>
         </ng-container>
         <ng-container matColumnDef="REGISTRATION_NUMBER">
           <mat-header-cell mat-sort-header *matHeaderCellDef>{{'app.supplier-company.page.table.column.registrationNumber'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{row.company.registrationNumber}} </mat-cell>
+          <mat-cell *matCellDef="let row"> {{row.registrationNumber}} </mat-cell>
         </ng-container>
         <ng-container matColumnDef="MAIN_PHONE">
           <mat-header-cell *matHeaderCellDef>{{'app.supplier-company.page.table.column.contact'| translate}}</mat-header-cell>
-          <mat-cell *matCellDef="let row"> {{row.company.contact?.mainMobilePhone}} </mat-cell>
+          <mat-cell *matCellDef="let row"> {{row.contact?.mainMobilePhone}} </mat-cell>
         </ng-container>
         <tr *matNoDataRow>
           <app-loading-container [loadingStatus$]="loadingStatus$">

@@ -24,8 +24,8 @@ export class AppComponent implements OnInit, OnDestroy {
   private appConfigService = inject(AppConfigService);
   private translateService = inject(TranslateService);
   private profileCode!: string;
-  private readonly directionProfile = [ProfileEnum.DIRECTION_ADMIN, ProfileEnum.DIRECTION_USER];
-  private readonly sddrProfile = [ProfileEnum.SDDR_ADMIN, ProfileEnum.SDDR_USER];
+  private readonly directionProfile = [ProfileEnum.DIRECTION_SUPER_ADMIN, ProfileEnum.DIRECTION_ADMIN, ProfileEnum.DIRECTION_USER];
+  private readonly sddrProfile = [ProfileEnum.SDDR_SUPER_ADMIN, ProfileEnum.SDDR_ADMIN, ProfileEnum.SDDR_USER];
   private readonly companyProfile = [ProfileEnum.SUPPLIER_COMPANY_ADMIN, ProfileEnum.SUPPLIER_ADMIN];
 
   ngOnInit(): void {

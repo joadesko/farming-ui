@@ -89,7 +89,7 @@ export class ServicePointDetailComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.subscription.push(this.regionValueChange$.subscribe(), this.departmentValueChange$.subscribe(),
-      this.municipalityValueChange$.subscribe(), this.districtValueChange$.subscribe());
+      this.municipalityValueChange$.subscribe());
     this.loadCountryData().then(() => {
       this.populateForm(this.data);
     });
@@ -131,13 +131,6 @@ export class ServicePointDetailComponent implements OnInit, OnDestroy {
     return this.form.controls.municipalityName;
   }
 
-  get district() {
-    return this.form.controls.district;
-  }
-
-  get districtName() {
-    return this.form.controls.districtName;
-  }
 
   get otherAddress() {
     return this.form.controls.otherAddress;
@@ -206,17 +199,6 @@ export class ServicePointDetailComponent implements OnInit, OnDestroy {
         const selectedMunicipality = this.municipalities.find((mun) => mun.municipalityId === +newValue);
         if (selectedMunicipality) {
           this.municipalityName.setValue(selectedMunicipality.name);
-          this.districts = selectedMunicipality.districts ?? [];
-        }
-      }
-    })
-  );
-  districtValueChange$ = this.district.valueChanges.pipe(
-    tap((newValue) => {
-      if (newValue) {
-        const selectedDistrict = this.districts.find((dis) => dis.districtId === +newValue);
-        if (selectedDistrict) {
-          this.districtName.setValue(selectedDistrict.name);
         }
       }
     })
@@ -266,8 +248,6 @@ export class ServicePointDetailComponent implements OnInit, OnDestroy {
         this.departmentName.setValue(data.address.department);
         this.municipality.setValue(data.address.municipalityCode);
         this.municipalityName.setValue(data.address.municipality);
-        this.district.setValue(data.address.districtCode);
-        this.districtName.setValue(data.address.district);
         this.otherAddress.setValue(data.address.otherAddress);
       }
     }
@@ -290,8 +270,6 @@ export class ServicePointDetailComponent implements OnInit, OnDestroy {
       this.departmentName.value,
       this.municipality.value,
       this.municipalityName.value,
-      this.district.value,
-      this.districtName.value,
       this.otherAddress.value
     )
   }

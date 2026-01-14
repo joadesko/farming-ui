@@ -68,7 +68,7 @@ export class CompanyDetailComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.subscription.push(this.regionValueChange$.subscribe(), this.departmentValueChange$.subscribe(),
-      this.municipalityValueChange$.subscribe(), this.districtValueChange$.subscribe());
+      this.municipalityValueChange$.subscribe());
     this.loadCountryData().then(() => {
       this.supplierCompanyData = this.route.snapshot.data[this.routeDataName];
       if (this.supplierCompanyData) {
@@ -178,17 +178,6 @@ export class CompanyDetailComponent implements OnInit, OnDestroy {
         const selectedMunicipality = this.municipalities.find((mun) => mun.municipalityId === +newValue);
         if(selectedMunicipality) {
           this.municipalityName.setValue(selectedMunicipality.name);
-          this.districts =  selectedMunicipality.districts ?? [];
-        }
-      }
-    })
-  );
-  districtValueChange$ = this.district.valueChanges.pipe(
-    tap((newValue) => {
-      if (newValue) {
-        const selectedDistrict = this.districts.find((dis) => dis.districtId === +newValue);
-        if(selectedDistrict) {
-          this.districtName.setValue(selectedDistrict.name);
         }
       }
     })
@@ -246,8 +235,6 @@ export class CompanyDetailComponent implements OnInit, OnDestroy {
         this.departmentName.setValue(data.company.address.department);
         this.municipality.setValue(data.company.address.municipalityCode);
         this.municipalityName.setValue(data.company.address.municipality);
-        this.district.setValue(data.company.address.districtCode);
-        this.districtName.setValue(data.company.address.district);
         this.otherAddress.setValue(data.company.address.otherAddress);
       }
     }

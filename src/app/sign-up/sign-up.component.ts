@@ -42,7 +42,7 @@ type SignUp = {
   templateUrl: './sign-up.component.html',
   standalone: true,
   styleUrl: './sign-up.component.scss',
-  providers: [LoadingService, provideNgxMask()]
+  providers: [provideNgxMask()]
 })
 export class SignUpComponent {
   private formBuilder = inject(FormBuilder);

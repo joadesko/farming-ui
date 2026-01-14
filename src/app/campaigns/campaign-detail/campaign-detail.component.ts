@@ -1,5 +1,11 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {AbstractControl, FormBuilder, FormGroupDirective, ReactiveFormsModule, Validators} from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  FormGroupDirective,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
 import {CampaignService} from '../../shared/services/campaign/campaign.service';
 import {subMonths} from 'date-fns';
 import {CdkTextareaAutosize} from '@angular/cdk/text-field';
@@ -66,6 +72,7 @@ export class CampaignDetailComponent implements OnInit {
 
   private createdBy: string | null = null;
   private updatedBy: string | null = null;
+  private campaignPublished: boolean | null = null;
   private campaignData!: CampaignModel;
   private readonly _prefix: string = "app.campaign.form.errors.";
   loadingStatus$: Observable<LoadingStatusEnum> = this.loadingService.loadingStatusSub.asObservable();
@@ -80,6 +87,10 @@ export class CampaignDetailComponent implements OnInit {
       this.campaignService.campaignSignal.set(this.campaignData);
       this.createdBy = this.campaignData.createdBy;
       this.populateForm(this.campaignData);
+      if (this.campaignData.published) {
+        this.campaignPublished = this.campaignData.published;
+        this.campaignForm.disable();
+      }
     }
   }
 
@@ -112,36 +123,39 @@ export class CampaignDetailComponent implements OnInit {
   }
 
   async saveCampaign() {
-    this.errors = [];
-    triggerValidation(this.campaignForm);
-    if (this.campaignForm.valid) {
-      this.loadingService.initLoadingCount();
-      try {
-        const campaign = this.convertFormToModel();
-        if (campaign.campaignId != null) {
-           await this.campaignService.updateCampaign(campaign);
+    if (this.campaignPublished) {
+      this.stepper.next();
+    } else {
+      this.errors = [];
+      triggerValidation(this.campaignForm);
+      if (this.campaignForm.valid) {
+        this.loadingService.initLoadingCount();
+        try {
+          const campaign = this.convertFormToModel();
+          if (campaign.campaignId != null) {
+            await this.campaignService.updateCampaign(campaign);
+          } else {
+            this.campaignService.createCampaign(campaign).then(value => {
+              this.campaignService.campaignSignal.set(value);
+            });
+          }
           this.loadingService.decrementLoadingCount();
           this.stepper.next();
-        } else {
-           this.campaignService.createCampaign(campaign).then(value => {
-             this.campaignService.campaignSignal.set(value);
-             this.stepper.next();
-           });
-          this.loadingService.decrementLoadingCount();
+        } catch (error: any) {
+          if (error.error?.errorCode) {
+            this.loadingService.decrementLoadingCount();
+            this.errors.push(new IFormGlobalError(this._prefix + error.error.errorCode));
+          } else {
+            this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
+            this.errorHandler.handle(error);
+          }
         }
-      } catch (error: any) {
-        if (error.error?.errorCode) {
-          this.loadingService.decrementLoadingCount();
-          this.errors.push(new IFormGlobalError(this._prefix + error.error.errorCode));
-        } else {
-          this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
-          this.errorHandler.handle(error);
-        }
+      } else {
+        this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
+        this.getErrors(this.dateRanges).forEach((error) => this.errors.push(new IFormGlobalError(error)));
       }
-    } else {
-      this.errors.unshift(new IFormGlobalError('common.error.invalidForm'));
-      this.getErrors(this.dateRanges).forEach((error) => this.errors.push(new IFormGlobalError(error)));
     }
+
   }
 
   getErrors(control: AbstractControl): string[] {

@@ -9,6 +9,7 @@ import {SessionModel} from '../../../models/account/session.model';
 import {LoginModel, USER_STORAGE_KEY} from '../../../models/account/login.model';
 import {SignUpModel} from '../../../models/account/sign-up.model';
 import {ChangePasswordModel} from '../../../models/account/changePassword.model';
+import {AccountModel} from '../../../models/account/account.model';
 
 
 @Injectable({
@@ -64,6 +65,11 @@ export class AccountService {
   async changePassword(changePasswordData: ChangePasswordModel): Promise<void> {
     const changePassword$ = this.http.put<ChangePasswordModel>(`${environment.apiRoot}/account/new-password`, changePasswordData);
     await firstValueFrom(changePassword$);
+  }
+
+  async updateAccount(accountModel: AccountModel): Promise<void> {
+    const account$ = this.http.put<ChangePasswordModel>(`${environment.apiRoot}/account/${accountModel.userId}`, accountModel);
+    await firstValueFrom(account$);
   }
 
   loadUserFromStorage() {
