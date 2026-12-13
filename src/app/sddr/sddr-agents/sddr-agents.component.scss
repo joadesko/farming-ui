@@ -1,0 +1,50 @@
+.agents-container mat-card-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5rem;
+  flex-wrap: wrap;
+}
+
+.add-agent-container {
+  margin-top: -1rem;
+}
+
+mat-card-content {
+  margin-top: 0.5rem;
+}
+
+.table-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+mat-table {
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+mat-header-row, mat-row {
+  min-width: 400px;
+}
+
+.selectable-row { cursor: pointer; }
+
+.empty-row {
+  display: block;
+  text-align: center;
+  padding: 1rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.agent-dialog mat-card-actions {
+  justify-content: center;
+  button:first-child { margin-right: 2rem; }
+}

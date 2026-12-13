@@ -1,0 +1,12 @@
+{
+  "common": {
+    "table": {
+      "empty": "No data found.",
+      "paginator": {"itemsperpage": "Items per page:", "nextpage": "Next page", "previouspage": "Previous page", "firstpage": "First page", "lastpage": "Last page"}
+    },
+    "error": {
+      "invalidForm": "The form is invalid. Please correct the errors.",
+      "technicalError": "A technical error occurred. Please try again later."
+    }
+  }
+}

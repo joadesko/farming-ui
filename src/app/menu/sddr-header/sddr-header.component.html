@@ -1,10 +1,10 @@
 <header>
   <div class="right-menu">
     @if (isLoggedIn()) {
-      <a class="menu-item" mat-button routerLink="/direction" routerLinkActive="menu-item-active">
+      <a class="menu-item" mat-button routerLink="/sddr" routerLinkActive="menu-item-active" [routerLinkActiveOptions]="{ exact: true }">
         <span>{{ 'app.direction-header.direction' | translate }}</span>
       </a>
-      <a class="menu-item" mat-button routerLink="/direction-agents" routerLinkActive="menu-item-active">
+      <a class="menu-item" mat-button routerLink="/sddr/agents" routerLinkActive="menu-item-active">
         <span>{{ 'app.direction-header.agent' | translate }}</span>
       </a>
     }

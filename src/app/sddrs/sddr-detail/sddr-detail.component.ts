@@ -136,7 +136,10 @@ export class SddrDetailComponent implements OnInit {
   private convertFormToModel() {
     return new SddrModel(
       this.id.value,
-      this.name.value
+      this.name.value,
+      this.sddrData.contact,
+      this.sddrData.address,
+      this.sddrData.departments
     );
   }
 }

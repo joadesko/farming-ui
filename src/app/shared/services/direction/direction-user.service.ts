@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {environment} from '../../../../environments/environment';
 import {firstValueFrom, map, Observable} from 'rxjs';
 import {PageResponse} from '../../../models/tableDatasource/page-response.model';
@@ -14,7 +14,7 @@ export class DirectionUserService {
   http = inject(HttpClient);
 
   search(queryParams: DirectionUserParamsModel, criteria: DirectionUserCriteriaModel): Observable<PageResponse<DirectionUserModel>> {
-    const url = `${environment.apiRoot}/direction-users`;
+    const url = `${environment.apiRoot}/directions/${criteria.directionId}/users`;
     return this.http
       .put<PageResponse<DirectionUserModel>>(url,  instanceToPlain(criteria), {
         params: new HttpParams()
@@ -32,23 +32,19 @@ export class DirectionUserService {
   }
 
   async createDirectionUser(directionUserModel: DirectionUserModel) : Promise<DirectionUserModel> {
-    const directionId = `${directionUserModel.directionId}`;
-    const headers = new HttpHeaders({'directionId': directionId});
-
-    const directionUser$ = this.http.post<DirectionUserModel>(`${environment.apiRoot}/direction-users`,
-      instanceToPlain(directionUserModel),
-      {headers: headers});
+    const directionUser$ = this.http.post<DirectionUserModel>(`${environment.apiRoot}/directions/${directionUserModel.directionId}/users`,
+      instanceToPlain(directionUserModel));
     return firstValueFrom(directionUser$);
   }
 
   async updateDirectionUser(directionUserModel: DirectionUserModel) : Promise<DirectionUserModel> {
-    const internalUser$ = this.http.put<DirectionUserModel>(`${environment.apiRoot}/direction-users/${directionUserModel.userId}`, instanceToPlain(directionUserModel));
+    const internalUser$ = this.http.put<DirectionUserModel>(`${environment.apiRoot}/directions/${directionUserModel.directionId}/users/${encodeURIComponent(directionUserModel.userId!)}`, instanceToPlain(directionUserModel));
     return firstValueFrom(internalUser$);
   }
 
-  async getDirectionUser(directionUserId: string) : Promise<DirectionUserModel> {
+  async getDirectionUser(directionId: number | null, directionUserId: string) : Promise<DirectionUserModel> {
     const internalUser$ = this.http.get<DirectionUserModel>(
-      `${environment.apiRoot}/direction-users/${directionUserId}`);
+      `${environment.apiRoot}/directions/${directionId}/users/${encodeURIComponent(directionUserId)}`);
     return  await firstValueFrom(internalUser$);
 
   }

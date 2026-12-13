@@ -1,0 +1,25 @@
+<mat-card appearance="outlined">
+  <mat-card-header><mat-card-title>{{ 'app.sddr-user.title' | translate }}</mat-card-title></mat-card-header>
+  <mat-card-content>
+    <p>{{ 'app.sddr-user.list-unavailable' | translate }}</p>
+    @if (sddrId == null) {
+      <p>{{ 'app.sddr-user.sddr-unavailable' | translate }}</p>
+    } @else {
+      <div class="lookup">
+        <mat-form-field><mat-label>{{ 'app.sddr-user.user-id' | translate }}</mat-label><input matInput [formControl]="lookupId"></mat-form-field>
+        <button mat-raised-button type="button" [disabled]="busy" (click)="lookup()">{{ 'app.sddr-user.search' | translate }}</button>
+        <button mat-button type="button" [disabled]="busy" (click)="reset()">{{ 'app.sddr-user.new-admin' | translate }}</button>
+      </div>
+      <h3>{{ (user ? 'app.sddr-user.edit-admin' : 'app.sddr-user.create-admin') | translate }}</h3>
+      <p>{{ 'app.sddr-user.permissions' | translate }}</p>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <mat-form-field><mat-label>{{ 'app.sddr-user.last-name' | translate }}</mat-label><input matInput formControlName="lastName" required></mat-form-field>
+        <mat-form-field><mat-label>{{ 'app.sddr-user.first-name' | translate }}</mat-label><input matInput formControlName="firstName" required></mat-form-field>
+        <mat-form-field><mat-label>{{ 'app.sddr-user.cni' | translate }}</mat-label><input matInput formControlName="cni" required></mat-form-field>
+        <mat-form-field><mat-label>{{ 'app.sddr-user.phone' | translate }}</mat-label><input matInput formControlName="mainMobilePhone" required></mat-form-field>
+        <button mat-raised-button color="primary" type="submit" [disabled]="busy">{{ 'app.sddr-user.save' | translate }}</button>
+      </form>
+      @if (message) { <p role="status">{{ message | translate }}</p> }
+    }
+  </mat-card-content>
+</mat-card>

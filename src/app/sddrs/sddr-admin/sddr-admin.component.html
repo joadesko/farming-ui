@@ -54,6 +54,7 @@
             (click)="onPrevious()">{{ 'app.sddr-admin-user.form.button.previous'| translate }}
     </button>
     <button mat-raised-button color="primary"
+            [disabled]="adminLoadPending || adminLoadFailed"
             (click)="save()">{{ 'app.sddr-admin-user.form.button.save'| translate }}
     </button>
   </mat-card-actions>

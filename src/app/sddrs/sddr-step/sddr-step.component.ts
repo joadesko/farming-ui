@@ -7,7 +7,7 @@ import {SddrDetailComponent} from '../sddr-detail/sddr-detail.component';
 import {SddrAdminComponent} from '../sddr-admin/sddr-admin.component';
 
 @Component({
-  selector: 'app-campaign-step',
+  selector: 'app-sddr-step',
   imports: [
     MatStep,
     ReactiveFormsModule,

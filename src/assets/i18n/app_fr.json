@@ -1,6 +1,25 @@
 {
   "app": {
     "title": "Agriculture - Application",
+    "sddr-user": {
+      "menu": "Utilisateurs",
+      "title": "Utilisateurs SDDR",
+      "list-unavailable": "La liste complète des utilisateurs est indisponible : le serveur ne la fournit pas. Vous pouvez créer un administrateur ou le rechercher par identifiant.",
+      "sddr-unavailable": "Impossible de déterminer votre SDDR. La gestion des utilisateurs est indisponible.",
+      "user-id": "Identifiant utilisateur",
+      "search": "Rechercher",
+      "new-admin": "Nouvel administrateur",
+      "edit-admin": "Modifier l’administrateur",
+      "create-admin": "Créer un administrateur",
+      "permissions": "Les permissions sont définies par le serveur et ne sont pas modifiables ici.",
+      "last-name": "Nom",
+      "first-name": "Prénom",
+      "cni": "CNI",
+      "phone": "Téléphone",
+      "save": "Enregistrer",
+      "not-found": "Administrateur introuvable dans ce SDDR.",
+      "saved": "Administrateur enregistré."
+    },
     "direction-header": {
       "agent": "Agents",
       "campaign": "Campagnes",
@@ -12,11 +31,14 @@
       "company-supplier": "Agents-Fournisseurs",
       "company-campaign-allocation": "Allocation",
       "company-payment-method": "méthode de paiement",
-      "sddr": "sddr",
+      "sddr": "SDDR",
       "direction": "Direction",
       "profile": "Profil",
       "login": "Connexion",
       "logout": "Déconnexion"
+    },
+    "sddr-space": {
+      "unavailable": "Cet espace nécessite l'identification de votre SDDR, qui n'est pas encore disponible auprès du serveur."
     },
     "profile": {
       "update-password": "Modifier mot de passe"
@@ -97,6 +119,15 @@
       "success": "Enregistrement réussi"
     },
     "agent": {
+      "sddr": {
+        "all": "Tout",
+        "loading": "Chargement…",
+        "retry": "Réessayer",
+        "edit": "Modifier",
+        "loadError": "Impossible de charger les agents ou la SDDR.",
+        "typesError": "Impossible de charger les types d’agents.",
+        "detailError": "Impossible de charger cet agent."
+      },
       "page": {
         "agentType": "Type d'agent",
         "add": "Ajouter un agent",
@@ -187,6 +218,9 @@
         }
       },
       "form": {
+        "label": {
+          "supplier": "Compagnie"
+        },
         "button": {
           "search": "Rechercher",
           "reset": "Réinitialiser"

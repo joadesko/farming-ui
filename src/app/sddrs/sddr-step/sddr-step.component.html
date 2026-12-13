@@ -3,11 +3,11 @@
     <mat-horizontal-stepper class="mat-elevation-z5"
                             labelPosition="bottom"
                             [linear]="true" [formGroup]="stepsForm">
-      <mat-step [stepControl]="stepsForm">
+      <mat-step [stepControl]="stepsForm.get('sddrForm') || stepsForm">
         <ng-template matStepLabel>{{'app.sddr-step.step.sddr' | translate}}</ng-template>
         <app-sddr-detail></app-sddr-detail>
       </mat-step>
-      <mat-step [stepControl]="stepsForm">
+      <mat-step [stepControl]="stepsForm.get('sddrAdminUserform') || stepsForm">
         <ng-template matStepLabel>{{'app.sddr-step.step.sddr-admin' | translate}}</ng-template>
         <app-sddr-admin></app-sddr-admin>
       </mat-step>

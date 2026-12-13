@@ -71,7 +71,7 @@
         <button mat-raised-button color="basic"
                 (click)="onCancel()">{{ 'app.agent.form.action.button.cancel' | translate }}
         </button>
-        <button mat-raised-button color="primary"
+        <button mat-raised-button color="primary" [disabled]="agentUnavailable"
                 (click)="save()">{{ 'app.agent.form.action.button.save' | translate }}
         </button>
         @if (showDisableUserAccount) {

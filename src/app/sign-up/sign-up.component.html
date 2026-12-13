@@ -29,6 +29,7 @@
         <mat-label>{{'app.account.signUp.form.label.newPassword' | translate}}</mat-label>
         <input matInput [type]="hide() ? 'password' : 'text'"  formControlName="newPassword"/>
         <button
+          type="button"
           mat-icon-button
           matSuffix
           (click)="clickEvent($event)"
@@ -41,6 +42,7 @@
         <mat-label>{{'app.account.signUp.form.label.confirmPassword' | translate}}</mat-label>
         <input matInput [type]="hide() ? 'password' : 'text'" formControlName="confirmPassword"/>
         <button
+          type="button"
           mat-icon-button
           matSuffix
           (click)="clickEvent($event)"
@@ -50,8 +52,8 @@
         </button>
       </mat-form-field>
       <div class="sign-up-actions">
-        <button mat-raised-button color="basic" (click)="onCancel()">{{'app.account.signUp.form.button.cancel' | translate}}</button>
-        <button mat-raised-button color="primary" (click)="signUp()">{{'app.account.signUp.form.button.activate' | translate}}</button>
+        <button type="button" mat-raised-button color="basic" (click)="onCancel()">{{'app.account.signUp.form.button.cancel' | translate}}</button>
+        <button type="button" mat-raised-button color="primary" (click)="signUp()">{{'app.account.signUp.form.button.activate' | translate}}</button>
       </div>
     </form>
   </mat-card-content>

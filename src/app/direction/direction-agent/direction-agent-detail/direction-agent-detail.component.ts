@@ -89,6 +89,8 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
   private subscription: Subscription[] = [];
   private createdBy: string | null = null;
   private updatedBy: string | null = null;
+  private loadedAgent: DirectionAgentModel | null = null;
+  agentUnavailable = false;
   agentTypes: AgentTypeModel[] = [];
   errors: IFormGlobalError[] = [];
   showDisableUserAccount = false;
@@ -106,19 +108,20 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.getUserSessionData();
     if (this.data.userId) {
-      this.directionAgentService.retrieveDirectionAgent(this.data.userId).then(
+      this.agentUnavailable = true;
+      this.directionAgentService.retrieveDirectionAgent(this.data.directionId, this.data.userId).then(
         (directionAgentModel: DirectionAgentModel) => {
+          this.loadedAgent = directionAgentModel;
+          this.agentUnavailable = false;
           if (this.data.accountLocked != null) {
             this.showDisableUserAccount = true;
-            if (this.data.accountLocked) {
-              this.handleUserAccount = "app.agent.form.action.button.enableUserAccount"
-            }
-          } else {
-             this.handleUserAccount = "app.agent.form.action.button.disableUserAccount";
+            this.handleUserAccount = this.data.accountLocked
+              ? "app.agent.form.action.button.enableUserAccount"
+              : "app.agent.form.action.button.disableUserAccount";
           }
           this.populateForm(directionAgentModel);
         }
-      )
+      ).catch(error => this.errorHandler.handle(error));
     }
     this.loadAgentServices().then(value => {
       this.agentTypes = value;
@@ -166,6 +169,9 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
   }
 
   async save(){
+    if (this.agentUnavailable) {
+      return;
+    }
     this.errors = [];
     this.setValidators();
     if (this.form.valid) {
@@ -211,7 +217,7 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
             await this.accountService.updateAccount({userId, accountLocked})
             this.loadingService.decrementLoadingCount();
             this.notificationService.sendNotification(this._form_success, NotificationEnum.SUCCESS);
-            this.dialogRef.close();
+            this.dialogRef.close(true);
           } catch (error: any) {
               this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
               this.errorHandler.handle(error);
@@ -263,7 +269,7 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
   }
 
   private convertFormToModel() {
-    return new DirectionAgentModel(
+    const agent = new DirectionAgentModel(
       null,
       this.agentType.value,
       this.userId.value,
@@ -274,10 +280,14 @@ export class DirectionAgentDetailComponent implements OnInit, OnDestroy {
       this.createdBy,
       this.updatedBy,
     );
+    agent.address = this.loadedAgent?.address ?? null;
+    agent.dateOfBirth = this.loadedAgent?.dateOfBirth ?? null;
+    agent.placeOfBirth = this.loadedAgent?.placeOfBirth ?? null;
+    return agent;
   }
 
   private buildContactData() {
-    const contact: Contact = new Contact();
+    const contact: Contact = Object.assign(new Contact(), this.loadedAgent?.contact);
     contact.mainMobilePhone = this.mainMobilePhone.value;
     return contact;
   }

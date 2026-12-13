@@ -81,8 +81,8 @@ export class DirectionUserDetailComponent implements OnInit {
   errors: IFormGlobalError[] = [];
   private  _prefix: string = "app.form.errors.";
   private  _rolePrefix: string = "app.direction-user.form.label.role.";
-  handlePermissionMessage = "app.direction-user.form.label.selectedAll";
-  allSelected = false;
+  private loadedUser: DirectionUserModel | null = null;
+  rolesUnavailable = false;
   loadingStatus$: Observable<LoadingStatusEnum> = this.loadingService.loadingStatusSub.asObservable();
   roles: FeatureEnum [] = [
     FeatureEnum.CREATE_AGENT,
@@ -100,11 +100,14 @@ export class DirectionUserDetailComponent implements OnInit {
   ngOnInit(): void {
     this.getUserSessionData();
     if (this.data.userId) {
-      this.directionUserService.getDirectionUser(this.data.userId).then(
+      this.rolesUnavailable = true;
+      this.directionUserService.getDirectionUser(this.data.directionId, this.data.userId).then(
         (directionUser: DirectionUserModel) => {
+          this.loadedUser = directionUser;
+          this.rolesUnavailable = !Array.isArray(directionUser.roles);
           this.populateForm(directionUser);
         }
-      )
+      ).catch(error => this.errorHandler.handle(error));
     }
   }
 
@@ -134,6 +137,9 @@ export class DirectionUserDetailComponent implements OnInit {
   }
 
   async save(){
+    if (this.rolesUnavailable) {
+      return;
+    }
     this.errors = [];
     this.setValidators();
     if (this.form.valid) {
@@ -170,14 +176,17 @@ export class DirectionUserDetailComponent implements OnInit {
   }
 
   toggleAll() {
-    if (this.allSelected) {
+    if (this.selectedRoles.value?.length !== this.roles.length) {
       this.selectedRoles.setValue([...this.roles]);
-      this.handlePermissionMessage = "app.direction.form.label.deselectedAll";
     } else {
-      this.selectedRoles.setValue(null);
-      this.handlePermissionMessage = "app.direction.form.label.selectedAll";
+      this.selectedRoles.setValue([]);
     }
-    this.allSelected = !this.allSelected;
+  }
+
+  get handlePermissionMessage() {
+    return this.selectedRoles.value?.length === this.roles.length
+      ? "app.direction-user.form.label.deselectedAll"
+      : "app.direction-user.form.label.selectedAll";
   }
 
   getRoleName(option: FeatureEnum) {
@@ -201,13 +210,12 @@ export class DirectionUserDetailComponent implements OnInit {
     this.lastName.setValidators(Validators.required);
     this.cni.setValidators(Validators.required);
     this.mainMobilePhone.setValidators(Validators.required);
-    this.mainMobilePhone.setValidators(Validators.required);
     this.selectedRoles.setValidators(Validators.required);
     triggerValidation(this.form);
   }
 
   private convertFormToModel() {
-    return new DirectionUserModel(
+    const user = new DirectionUserModel(
       this.userId.value,
       this.firstName.value,
       this.lastName.value,
@@ -218,9 +226,13 @@ export class DirectionUserDetailComponent implements OnInit {
       this.createdBy,
       this.updatedBy,
     );
+    user.address = this.loadedUser?.address ?? null;
+    user.dateOfBirth = this.loadedUser?.dateOfBirth ?? null;
+    user.placeOfBirth = this.loadedUser?.placeOfBirth ?? null;
+    return user;
   }
   private buildContactData() {
-    const contact: Contact = new Contact();
+    const contact: Contact = Object.assign(new Contact(), this.loadedUser?.contact);
     contact.mainMobilePhone =  this.mainMobilePhone.value;
     return contact;
   }

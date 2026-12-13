@@ -41,6 +41,12 @@ export class SddrService {
     return await firstValueFrom(sddr$);
   }
 
+  async getSddrByUserId(userId: string): Promise<SddrModel> {
+    return firstValueFrom(this.http.get<SddrModel>(`${environment.apiRoot}/sddr`, {
+      headers: new HttpHeaders({userId})
+    }));
+  }
+
   async updateSddr(sddrModel: SddrModel) : Promise<SddrModel> {
     const sddr$ = this.http.put<SddrModel>(`${environment.apiRoot}/sddrs/${sddrModel.id}`, instanceToPlain(sddrModel));
     return firstValueFrom(sddr$);

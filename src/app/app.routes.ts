@@ -14,7 +14,7 @@ export const routes: Routes = [
    },
   {
     path: 'sddrs',
-    loadChildren: () => import('./sddr/sddr-management-routing').then(mod => mod.sddrManagementRouting),
+    loadChildren: () => import('./sddrs/sddr-management-routing').then(mod => mod.sddrManagementRouting),
   },
   {
     path: 'producers',
@@ -41,6 +41,10 @@ export const routes: Routes = [
     path: 'profile',
     loadComponent: () => import('./profile/profile.component').then(mod => mod.ProfileComponent),
     canActivate: [isUserAuthenticated]
+  },
+  {
+    path: 'sddr',
+    loadChildren: () => import('./sddr/sddr-direction-management-routing').then(mod => mod.sddrDirectionManagementRouting),
   },
   {path: 'login', component: AccountComponent},
   {

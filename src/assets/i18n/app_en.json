@@ -1,6 +1,50 @@
 {
   "app": {
     "title": "Farming Application",
+    "sddr-user": {
+      "menu": "Users",
+      "title": "SDDR users",
+      "list-unavailable": "The complete user list is unavailable because the server does not provide it. You can create an administrator or search for one by ID.",
+      "sddr-unavailable": "Your SDDR could not be determined. User management is unavailable.",
+      "user-id": "User ID",
+      "search": "Search",
+      "new-admin": "New administrator",
+      "edit-admin": "Edit administrator",
+      "create-admin": "Create administrator",
+      "permissions": "Permissions are defined by the server and cannot be changed here.",
+      "last-name": "Last name",
+      "first-name": "First name",
+      "cni": "National identity card number",
+      "phone": "Phone number",
+      "save": "Save",
+      "not-found": "Administrator not found in this SDDR.",
+      "saved": "Administrator saved."
+    },
+    "agent": {
+      "sddr": {
+        "all": "All",
+        "loading": "Loading…",
+        "retry": "Retry",
+        "edit": "Edit",
+        "loadError": "Unable to load agents or the SDDR.",
+        "typesError": "Unable to load agent types.",
+        "detailError": "Unable to load this agent."
+      },
+      "page": {
+        "agentType": "Agent type",
+        "add": "Add an agent",
+        "table": {
+          "title": "Agents list",
+          "column": {"lastName": "Last name", "firstName": "First name", "contact": "Contact", "agentType": "Agent type"}
+        }
+      },
+      "form": {
+        "title": "Create / Edit agent",
+        "label": {"agentType": "Agent type", "lastName": "Last name", "firstName": "First name", "cni": "National identity card number", "mainPhone": "Primary phone number"},
+        "action": {"button": {"cancel": "Cancel", "save": "Save"}}
+      }
+    },
+    "form": {"errors": {"USER00001": "The identity card number already exists.", "TECHNICAL_ERROR": "Server error. Please try again or contact your administrator."}},
     "header": {
       "agent": "Agents"
     }

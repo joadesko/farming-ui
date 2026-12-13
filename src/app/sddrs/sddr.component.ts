@@ -30,7 +30,7 @@ import {SddrModel} from '../models/sddr/sddr-model';
 import {SddrColumnEnum, SddrParamsModel} from '../models/sddr/sddr-params-model';
 
 @Component({
-  selector: 'app-sddr',
+  selector: 'app-sddrs',
   imports: [
     MatCard,
     MatCardContent,
@@ -94,9 +94,6 @@ export class SddrComponent implements OnInit, AfterViewInit, OnDestroy {
     this.loadDataSource();
   }
   ngAfterViewInit() {
-    this.subscriptions.push(this.sort.sortChange.subscribe(
-      (): number => (this.queryParams.pageIndex = this.paginator.pageIndex = 0)
-    ));
     this.subscriptions.push(
       this.paginator.page.subscribe((value: PageEvent): void => {
         this.queryParams.pageSize = value.pageSize;
@@ -112,6 +109,7 @@ export class SddrComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!sort.active || sort.direction === '') {
       return;
     }
+    this.queryParams.pageIndex = this.paginator.pageIndex = 0;
     this.queryParams.order = sort.direction === 'asc' ? OrderEnum.ASC : OrderEnum.DESC;
     this.queryParams.sortColumn = sort.active as SddrColumnEnum;
     this.loadDataSource();

@@ -24,6 +24,7 @@ import {LoadingService} from '../shared/services/loading/loading.service';
 import {triggerValidation} from '../shared/utils/formUtils';
 import {ErrorHandlerService} from '../shared/services/errorHandler/errorHandler.service';
 import {NgxMaskDirective, provideNgxMask} from "ngx-mask";
+import {ProfileEnum} from '../models/enums/profile.enum';
 
 
 type Login = {
@@ -74,8 +75,12 @@ export class LoginComponent {
       this.loadingService.initLoadingCount();
       try {
         const login = this.loginForm.value as LoginModel;
-        await this.accountService.login(login);
-        await this.router.navigate(['/home']);
+        const session = await this.accountService.login(login);
+        const directionProfiles: string[] = [ProfileEnum.DIRECTION_SUPER_ADMIN, ProfileEnum.DIRECTION_ADMIN, ProfileEnum.DIRECTION_USER];
+        const sddrProfiles: string[] = [ProfileEnum.SDDR_SUPER_ADMIN, ProfileEnum.SDDR_ADMIN, ProfileEnum.SDDR_USER];
+        const destination = directionProfiles.includes(session.profileCode) ? '/direction'
+          : sddrProfiles.includes(session.profileCode) ? '/sddr' : '/';
+        await this.router.navigate([destination]);
       }catch (error : any)  {
         if (error.error?.errorCode) {
           this.loadingService.decrementLoadingCount();

@@ -159,7 +159,7 @@ export class DirectionUserComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   onRowClicked(row: DirectionUserModel) {
-    openDirectionUserDetailModal(this.dialog, row)
+    openDirectionUserDetailModal(this.dialog, Object.assign(new DirectionUserModel(), row, {directionId: this.directionModel.id}))
       .subscribe((value) => {
         if (value) {
           this.notificationService.sendNotification(this._form_success, NotificationEnum.SUCCESS);
@@ -179,6 +179,7 @@ export class DirectionUserComponent implements OnInit, AfterViewInit, OnDestroy 
 
   onProfileCodeChange() {
     this.criteria.profileCode = this.profileCode === '' ? null : this.profileCode;
+    this.queryParams.pageIndex = this.paginator.pageIndex = 0;
     this.loadDataSource();
   }
 

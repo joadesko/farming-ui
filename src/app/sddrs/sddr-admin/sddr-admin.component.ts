@@ -71,6 +71,9 @@ export class SddrAdminComponent implements OnInit {
   private sddrData!: SddrModel;
   private routeDataName = "sddrData";
   private stepper = inject(MatStepper);
+  adminLoadPending = true;
+  adminLoadFailed = false;
+  private existingAdmin: SddrUserModel | null = null;
   loadingStatus$: Observable<LoadingStatusEnum> = this.loadingService.loadingStatusSub.asObservable();
 
 
@@ -81,9 +84,18 @@ export class SddrAdminComponent implements OnInit {
     if (this.sddrData.id) {
       this.sddrUserService.retrieveSddrAdminUser(this.sddrData.id).then(data =>{
         if (data) {
+         this.existingAdmin = data;
          this.populateForm(data)
         }
+      }).catch(error => {
+        this.adminLoadFailed = true;
+        this.errorHandler.handle(error).subscribe();
+      }).finally(() => {
+        this.adminLoadPending = false;
       });
+    } else {
+      this.adminLoadPending = false;
+      this.adminLoadFailed = true;
     }
   }
 
@@ -115,6 +127,9 @@ export class SddrAdminComponent implements OnInit {
   }
 
   async save() {
+    if (this.adminLoadPending || this.adminLoadFailed) {
+      return;
+    }
     this.errors = [];
     this.setValidators();
     if (this.form.valid) {
@@ -169,7 +184,7 @@ export class SddrAdminComponent implements OnInit {
   }
 
   private convertFormToModel() {
-    return new SddrUserModel(
+    const user = new SddrUserModel(
       this.sddrData.id,
       this.userId.value,
       this.firstName.value,
@@ -179,10 +194,17 @@ export class SddrAdminComponent implements OnInit {
       this.createdBy,
       this.updatedBy,
     );
+    if (this.existingAdmin) {
+      user.dateOfBirth = this.existingAdmin.dateOfBirth;
+      user.placeOfBirth = this.existingAdmin.placeOfBirth;
+      user.address = this.existingAdmin.address;
+      user.accountLocked = this.existingAdmin.accountLocked;
+    }
+    return user;
   }
 
   private buildContactData() {
-    const contact: Contact = new Contact();
+    const contact: Contact = Object.assign(new Contact(), this.existingAdmin?.contact);
     contact.mainMobilePhone = this.mainMobilePhone.value;
     return contact;
   }

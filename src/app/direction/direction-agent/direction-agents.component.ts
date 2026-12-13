@@ -161,7 +161,7 @@ export class DirectionAgentsComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   onRowClicked(row: DirectionAgentModel) {
-    openDirectionAgentDetailModal(this.dialog, row)
+    openDirectionAgentDetailModal(this.dialog, Object.assign(new DirectionAgentModel(), row, {directionId: this.directionModel.id}))
       .subscribe((value) => {
         if (value) {
           this.notificationService.sendNotification(this._form_success, NotificationEnum.SUCCESS);
@@ -171,6 +171,7 @@ export class DirectionAgentsComponent implements OnInit, AfterViewInit, OnDestro
 
   onAgentTypeChange() {
     this.criteria.agentTypeId = this.agentTypeId === -1 ? null : this.agentTypeId;
+    this.queryParams.pageIndex = this.paginator.pageIndex = 0;
     this.loadDataSource();
   }
 
@@ -186,7 +187,9 @@ export class DirectionAgentsComponent implements OnInit, AfterViewInit, OnDestro
   private async loadAgentTypes() {
     this.loadingService.initLoadingCount();
     try {
-      return await this.agentService.retrieveAgentTypes();
+      const types = await this.agentService.retrieveAgentTypes();
+      this.loadingService.decrementLoadingCount();
+      return types;
     } catch (error) {
       this.loadingService.decrementLoadingCount(LoadingStatusEnum.FAILED);
       this.errorHandler.handle(error);
