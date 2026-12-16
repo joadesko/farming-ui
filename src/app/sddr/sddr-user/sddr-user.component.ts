@@ -60,7 +60,7 @@ export class SddrUserComponent implements OnInit, AfterViewInit, OnDestroy {
   private notificationService = inject(NotificationService);
   private dialog = inject(MatDialog);
   private _form_success: string = "app.form.success";
-  private routeDataName = "sddrData";
+  private routeDataName = "sddrUserData";
   private route = inject(ActivatedRoute);
   private sddrModel!: SddrModel;
 

@@ -1,6 +1,6 @@
 import {Routes} from '@angular/router';
 import {isUserAuthenticated} from '../shared/guard/access.guard';
-import {sddrResolver} from '../shared/services/sddr/sddr.resolver';
+import {sddrResolver, sddrUserResolver} from '../shared/services/sddr/sddr.resolver';
 
 export const sddrDirectionManagementRouting: Routes = [
   {
@@ -9,7 +9,7 @@ export const sddrDirectionManagementRouting: Routes = [
     loadComponent: () => import('./sddr-user/sddr-user.component').then(mod => mod.SddrUserComponent),
     canActivate: [isUserAuthenticated],
     resolve: {
-      sddrData : sddrResolver
+      sddrUserData : sddrUserResolver
     }
   },
   {
@@ -17,7 +17,7 @@ export const sddrDirectionManagementRouting: Routes = [
     loadComponent: () => import('./sddr-agents/sddr-agents.component').then(mod => mod.SddrAgentsComponent),
     canActivate: [isUserAuthenticated],
     resolve: {
-      sddrData : sddrResolver
+      sddrUserData : sddrUserResolver
     }
   }
 ]
