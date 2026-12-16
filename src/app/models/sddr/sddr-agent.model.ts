@@ -1,19 +1,14 @@
 import {Contact} from '../contact.model';
-import {Address} from '../address.model';
+import {UserModel} from '../user/user.model';
 
-export interface SddrAgentModel {
-  sddrId: number;
-  userId: string | null;
-  firstName: string | null;
-  lastName: string | null;
-  cni: string | null;
-  contact: Contact | null;
-  agentTypeId: number | null;
-  agentType?: string | null;
-  dateOfBirth?: string | null;
-  placeOfBirth?: string | null;
-  address?: Address | null;
-  accountLocked?: boolean | null;
-  createdBy?: string | null;
-  updatedBy?: string | null;
+export class SddrAgentModel extends UserModel {
+  public sddrId: number | null;
+  public agentTypeId: number | null;
+
+
+  constructor(sddrId: number| null = null, agentTypeId: number | null = null, userId: string | null = null, firstName: string | null = null, lastName: string | null = null, cni: string | null = null, contact: Contact | null = null, createdBy: string | null = null, updatedBy: string | null = null) {
+   super(userId, firstName, lastName, cni, contact, createdBy, updatedBy)
+    this.sddrId = sddrId;
+    this.agentTypeId = agentTypeId;
+  }
 }

@@ -4,6 +4,13 @@
     "sddr-user": {
       "menu": "Users",
       "title": "SDDR users",
+      "profile": "Profile",
+      "all": "All",
+      "admin": "Administrator",
+      "user": "User",
+      "edit-limit": "Only SDDR administrators can be edited here.",
+      "load-failed": "Unable to load this administrator.",
+      "cancel": "Cancel",
       "list-unavailable": "The complete user list is unavailable because the server does not provide it. You can create an administrator or search for one by ID.",
       "sddr-unavailable": "Your SDDR could not be determined. User management is unavailable.",
       "user-id": "User ID",

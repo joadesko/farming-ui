@@ -1,90 +1,145 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {AfterViewInit, Component, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormsModule} from '@angular/forms';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatInputModule} from '@angular/material/input';
+import {MatSelectModule} from '@angular/material/select';
+import {MatIconModule} from '@angular/material/icon';
+import {MatTableModule} from '@angular/material/table';
+import {MatPaginator, MatPaginatorModule, PageEvent} from '@angular/material/paginator';
+import {MatSort, MatSortModule, Sort} from '@angular/material/sort';
+import {MatDialog} from '@angular/material/dialog';
 import {TranslateModule} from '@ngx-translate/core';
-import {SddrUserModel} from '../../models/sddr/sddr-user.model';
-import {Contact} from '../../models/contact.model';
-import {SddrUserService} from '../../shared/services/sddr/sddr-user.service';
+import {UserProfileEnum} from '../../models/enums/user-profile.enum';
+import {DirectionUserColumnEnum, DirectionUserParamsModel} from '../../models/direction/direction-user-params-model';
+import {TableDatasourceModel} from '../../models/tableDatasource/table-datasource.model';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
+import {LoadingService} from '../../shared/services/loading/loading.service';
+import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
+import {MatTooltip} from '@angular/material/tooltip';
+import {Observable, Subscription} from 'rxjs';
+import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
+import {NotificationService} from '../../shared/services/notification/notification.service';
+import {PageResponse} from '../../models/tableDatasource/page-response.model';
+import {OrderEnum} from '../../shared/enum/order.enum';
+import {NotificationEnum} from '../../shared/enum/notification.enum';
+import {SddrUserService} from '../../shared/services/sddr/sddr-user.service';
+import {SddrUserCriteriaModel, SddrUserModel} from '../../models/sddr/sddr-user.model';
+import {SddrModel} from '../../models/sddr/sddr-model';
+import {SddrUserProfileModel} from '../../models/sddr/sddr-user-profile.model';
+import {openSddrUserDetailModal} from './sddr-user-detail/sddr-user-detail.component';
 
 @Component({
   selector: 'app-sddr-user',
-  imports: [ReactiveFormsModule, MatButtonModule, MatCardModule, MatFormFieldModule, MatInputModule, TranslateModule],
+  imports: [FormsModule, MatButtonModule, MatCardModule, MatFormFieldModule, MatSelectModule, MatIconModule,
+    MatTableModule, MatPaginatorModule, MatSortModule, TranslateModule, LoadingContainerComponent, MatTooltip],
   templateUrl: './sddr-user.component.html',
   styleUrl: './sddr-user.component.scss'
 })
-export class SddrUserComponent implements OnInit {
+export class SddrUserComponent implements OnInit, AfterViewInit, OnDestroy {
+  private internalUserService = inject(SddrUserService);
+  private errorHandler = inject(ErrorHandlerService)
+  private loadingService = inject(LoadingService);
+  readonly displayedColumns = ['LAST_NAME', 'FIRST_NAME', 'MAIN_MOBILE_PHONE'];
+  pageSizeOptions = [5, 10, 15, 20, 25, 30, 50, 100];
+  showFirstLastButton = true;
+  queryParams: DirectionUserParamsModel = new DirectionUserParamsModel();
+
+  dataSource!: TableDatasourceModel<SddrUserModel>;
+  loadingStatus$: Observable<LoadingStatusEnum>;
+  private subscriptions: Subscription[] = [];
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort!: MatSort;
+  internalUserProfiles: SddrUserProfileModel[] = [
+    new SddrUserProfileModel('', 'Tout'),
+    new SddrUserProfileModel(UserProfileEnum.SDDR_ADMIN, 'Admin')
+  ];
+  profileCode = '';
+  criteria: SddrUserCriteriaModel = new SddrUserCriteriaModel();
+  private notificationService = inject(NotificationService);
+  private dialog = inject(MatDialog);
+  private _form_success: string = "app.form.success";
+  private routeDataName = "sddrData";
   private route = inject(ActivatedRoute);
-  private service = inject(SddrUserService);
-  private errorHandler = inject(ErrorHandlerService);
-  private builder = inject(FormBuilder);
-  sddrId: number | null = null;
-  user: SddrUserModel | null = null;
-  lookupId = this.builder.nonNullable.control('');
-  busy = false;
-  message = '';
-  form = this.builder.nonNullable.group({
-    lastName: ['', Validators.required],
-    firstName: ['', Validators.required],
-    cni: ['', Validators.required],
-    mainMobilePhone: ['', Validators.required]
-  });
+  private sddrModel!: SddrModel;
+
+  constructor() {
+    this.loadingStatus$ = this.loadingService.loadingStatusSub.asObservable();
+  }
 
   ngOnInit(): void {
-    this.sddrId = this.route.parent?.snapshot.data['sddrData']?.id ?? null;
+    this.sddrModel = this.route.snapshot.data[this.routeDataName];
+    this.criteria.sddrId = this.sddrModel.id;
+    this.dataSource = new TableDatasourceModel<SddrUserModel>(
+      this.internalUserService,
+      this.errorHandler,
+      this.loadingService,
+      null,
+      (args: void | any[]): Observable<PageResponse<SddrUserModel>> => {
+        if (args) {
+          return this.internalUserService.searchUsers(args[0], args[1]);
+        } else {
+          throw new Error('Wrong number of arguments');
+        }
+      },
+    );
+    this.criteria.profileCode = null;
+    this.loadDataSource();
   }
 
-  reset(): void {
-    this.user = null;
-    this.form.reset();
-    this.message = '';
+  ngAfterViewInit(): void {
+    this.subscriptions.push(this.sort.sortChange.subscribe(
+      (): number => (this.queryParams.pageIndex = this.paginator.pageIndex = 0)
+    ));
+    this.subscriptions.push(
+      this.paginator.page.subscribe((value: PageEvent): void => {
+        this.queryParams.pageSize = value.pageSize;
+        this.queryParams.pageIndex = value.pageIndex;
+        this.loadDataSource();
+      }),
+    );
   }
 
-  async lookup(): Promise<void> {
-    const id = this.lookupId.value.trim();
-    if (this.sddrId == null || !id || this.busy) return;
-    this.reset();
-    this.busy = true;
-    try {
-      const user = await this.service.getAdmin(this.sddrId, id);
-      if (!user || user.userId !== id) {
-        this.message = 'app.sddr-user.not-found';
-        return;
-      }
-      this.user = user;
-      this.form.patchValue({lastName: user.lastName ?? '', firstName: user.firstName ?? '',
-        cni: user.cni ?? '', mainMobilePhone: user.contact?.mainMobilePhone ?? ''});
-    } catch (error) {
-      this.errorHandler.handle(error);
-    } finally {
-      this.busy = false;
+  ngOnDestroy(): void {
+    this.subscriptions.forEach(subscription => subscription.unsubscribe());
+  }
+
+  sortChangeEvent(sort: Sort): void {
+    if (!sort.active || sort.direction === '') {
+      return;
     }
+    this.queryParams.order = sort.direction === 'asc' ? OrderEnum.ASC : OrderEnum.DESC;
+    this.queryParams.sortColumn = sort.active as DirectionUserColumnEnum;
+    this.loadDataSource();
   }
 
-  async save(): Promise<void> {
-    if (this.sddrId == null || this.busy) return;
-    this.form.markAllAsTouched();
-    if (this.form.invalid) return;
-    this.busy = true;
-    this.message = '';
-    const values = this.form.getRawValue();
-    const user = Object.assign(new SddrUserModel(), this.user, values, {
-      sddrId: this.sddrId,
-      contact: Object.assign(new Contact(), this.user?.contact, {mainMobilePhone: values.mainMobilePhone})
-    });
-    try {
-      if (this.user) await this.service.updateAdmin(user);
-      else await this.service.createAdmin(user);
-      this.reset();
-      this.message = 'app.sddr-user.saved';
-    } catch (error) {
-      this.errorHandler.handle(error);
-    } finally {
-      this.busy = false;
-    }
+  onRowClicked(row: SddrUserModel) {
+    openSddrUserDetailModal(this.dialog, Object.assign(new SddrUserModel(), row, {sddrId: this.sddrModel.id}))
+      .subscribe((value) => {
+        if (value) {
+          this.notificationService.sendNotification(this._form_success, NotificationEnum.SUCCESS);
+          this.loadDataSource();
+        }
+      });
+  }
+
+  onAddSddrser() {
+    const sddrUser = new SddrUserModel();
+    sddrUser.sddrId = this.sddrModel.id;
+    openSddrUserDetailModal(this.dialog, sddrUser)
+      .subscribe(() => {
+        this.loadDataSource();
+      });
+  }
+
+  onProfileCodeChange() {
+    this.criteria.profileCode = this.profileCode === '' ? null : this.profileCode;
+    this.queryParams.pageIndex = this.paginator.pageIndex = 0;
+    this.loadDataSource();
+  }
+
+  private loadDataSource(): void {
+    this.dataSource.load([this.queryParams, this.criteria]);
   }
 }

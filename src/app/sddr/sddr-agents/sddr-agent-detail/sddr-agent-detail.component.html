@@ -1,0 +1,85 @@
+<div class="direction-agent-detail-container">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>{{ 'app.agent.form.title' | translate }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-dialog-content>
+        <app-loading-container [loadingStatus$]="loadingStatus$" [templateRef]="content"/>
+        <ng-template #content>
+          @if (errors.length != 0) {
+            <app-form-global-errors class="adi-global-error" [errors]="errors"/>
+          }
+        </ng-template>
+        <form [formGroup]="form">
+          <div class="direction-agent-detail-form-fields">
+            <mat-form-field appearance="fill">
+              <mat-label>{{ 'app.agent.form.label.agentType' | translate }}</mat-label>
+              <mat-select formControlName="agentType">
+                @for (type of agentTypes; track type) {
+                  <mat-option [value]="type.id">{{ type.name }}</mat-option>
+                }
+              </mat-select>
+              <mat-error>
+                <app-form-control-errors [control]="agentType"></app-form-control-errors>
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>{{ 'app.agent.form.label.lastName' | translate }}</mat-label>
+              <input matInput formControlName="lastName"/>
+              <mat-error>
+                <app-form-control-errors [control]="lastName"></app-form-control-errors>
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>{{ 'app.agent.form.label.firstName'| translate }}</mat-label>
+              <input matInput formControlName="firstName"/>
+              <mat-error>
+                <app-form-control-errors [control]="firstName"></app-form-control-errors>
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>{{ 'app.agent.form.label.cni'| translate }}</mat-label>
+              <input matInput
+                     mask="0-AAA-AAAA-AAAAA"
+                     [dropSpecialCharacters]="false"
+                     formControlName="cni"
+                     (input)="onInputUppercase()"/>
+              <mat-error>
+                <app-form-control-errors [control]="cni"></app-form-control-errors>
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>{{ 'app.agent.form.label.mainPhone' | translate }}</mat-label>
+              <input type="tel"
+                     matInput
+                     mask="00-000-00-00"
+                     prefix="(+221) "
+                     [dropSpecialCharacters]="false"
+                     formControlName="mainMobilePhone"/>
+              <mat-error>
+                <app-form-control-errors [control]="mainMobilePhone"></app-form-control-errors>
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </form>
+      </mat-dialog-content>
+
+    </mat-card-content>
+    <mat-card-actions>
+      <mat-dialog-actions>
+        <button mat-raised-button color="basic"
+                (click)="onCancel()">{{ 'app.agent.form.action.button.cancel' | translate }}
+        </button>
+        <button mat-raised-button color="primary" [disabled]="agentUnavailable"
+                (click)="save()">{{ 'app.agent.form.action.button.save' | translate }}
+        </button>
+        @if (showDisableUserAccount) {
+          <button mat-raised-button color="warn"
+                  (click)="updateUserAccount()">{{ handleUserAccount| translate }}
+          </button>
+        }
+      </mat-dialog-actions>
+    </mat-card-actions>
+  </mat-card>
+</div>

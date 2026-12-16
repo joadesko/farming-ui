@@ -1,84 +1,71 @@
 import {TestBed} from '@angular/core/testing';
 import {ActivatedRoute} from '@angular/router';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material/dialog';
+import {of} from 'rxjs';
 import {SddrUserComponent} from './sddr-user.component';
+import {SddrUserDetailComponent} from './sddr-user-detail.component';
 import {SddrUserService} from '../../shared/services/sddr/sddr-user.service';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
 import {SddrUserModel} from '../../models/sddr/sddr-user.model';
-import {TranslateModule, TranslateService} from '@ngx-translate/core';
-import {provideNoopAnimations} from '@angular/platform-browser/animations';
-import french from '../../../assets/i18n/app_fr.json';
-import english from '../../../assets/i18n/app_en.json';
+import {UserProfileEnum} from '../../models/enums/user-profile.enum';
 
 describe('SddrUserComponent', () => {
   let component: SddrUserComponent;
   let service: jasmine.SpyObj<SddrUserService>;
-
+  let dialog: jasmine.SpyObj<MatDialog>;
   beforeEach(() => {
-    service = jasmine.createSpyObj('SddrUserService', ['getAdmin', 'createAdmin', 'updateAdmin']);
+    service = jasmine.createSpyObj('SddrUserService', ['searchUsers']);
+    service.searchUsers.and.returnValue(of({totalElements: 0, results: []}));
+    dialog = jasmine.createSpyObj('MatDialog', ['open']);
+    dialog.open.and.returnValue({afterClosed: () => of(false)} as any);
     TestBed.configureTestingModule({providers: [
       {provide: ActivatedRoute, useValue: {parent: {snapshot: {data: {sddrData: {id: 12}}}}}},
-      {provide: SddrUserService, useValue: service},
+      {provide: SddrUserService, useValue: service}, {provide: MatDialog, useValue: dialog},
       {provide: ErrorHandlerService, useValue: {handle: jasmine.createSpy('handle')}}
     ]});
     component = TestBed.runInInjectionContext(() => new SddrUserComponent());
     component.ngOnInit();
   });
-
-  it('does not save without a SDDR or valid form', async () => {
-    await component.save();
-    component.sddrId = null;
-    component.form.setValue({firstName: 'A', lastName: 'B', cni: 'C', mainMobilePhone: '1'});
-    await component.save();
-    expect(service.createAdmin).not.toHaveBeenCalled();
+  it('filters, sorts and pages the server list', () => {
+    component.profileCode = 'SDDR_ADMIN'; component.filterChanged();
+    expect(service.searchUsers).toHaveBeenCalledWith(12, component.queryParams, 'SDDR_ADMIN');
+    component.pageChanged({pageIndex: 2, pageSize: 5, length: 20});
+    expect(component.queryParams.pageIndex).toBe(2);
+    component.sortChanged({active: 'FIRST_NAME', direction: 'desc'});
+    expect(component.queryParams).toEqual(jasmine.objectContaining({pageIndex: 0, pageSize: 5, sortColumn: 'FIRST_NAME', order: 'desc'}));
   });
-
-  it('loads and updates an administrator without discarding other fields', async () => {
-    const user = new SddrUserModel(12, 'id', 'A', 'B');
-    user.placeOfBirth = 'Dakar';
-    service.getAdmin.and.resolveTo(user);
-    service.updateAdmin.and.resolveTo(user);
-    component.lookupId.setValue('id');
-    await component.lookup();
-    component.form.patchValue({cni: 'C', mainMobilePhone: '1'});
-    await component.save();
-    expect(service.getAdmin).toHaveBeenCalledWith(12, 'id');
-    expect(service.updateAdmin).toHaveBeenCalledWith(jasmine.objectContaining({sddrId: 12, userId: 'id', placeOfBirth: 'Dakar'}));
-  });
-
-  it('does not retain an earlier administrator after an unsuccessful lookup', async () => {
-    component.user = new SddrUserModel(12, 'old');
-    service.getAdmin.and.resolveTo(null);
-    component.lookupId.setValue('missing');
-    await component.lookup();
-    expect(component.user).toBeNull();
-    expect(component.message).toBe('app.sddr-user.not-found');
+  it('only opens existing administrators', () => {
+    const user = new SddrUserModel(12, 'id');
+    user.profileCode = UserProfileEnum.SDDR_USER; component.openUser(user);
+    expect(dialog.open).not.toHaveBeenCalled();
+    user.profileCode = UserProfileEnum.SDDR_ADMIN; component.openUser(user);
+    expect(dialog.open).toHaveBeenCalled();
   });
 });
 
-describe('SddrUserComponent translations', () => {
-  it('renders the list limitation and status in both languages', async () => {
-    await TestBed.configureTestingModule({
-      imports: [SddrUserComponent, TranslateModule.forRoot()],
-      providers: [
-        provideNoopAnimations(),
-        {provide: ActivatedRoute, useValue: {parent: {snapshot: {data: {sddrData: {id: 12}}}}}},
-        {provide: SddrUserService, useValue: {}},
-        {provide: ErrorHandlerService, useValue: {handle: () => {}}}
-      ]
-    }).compileComponents();
-    const translate = TestBed.inject(TranslateService);
-    translate.setTranslation('fr', french);
-    translate.setTranslation('en', english);
-    translate.use('fr');
-    const fixture = TestBed.createComponent(SddrUserComponent);
-    fixture.componentInstance.message = 'app.sddr-user.not-found';
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('La liste complète des utilisateurs est indisponible');
-    expect(fixture.nativeElement.textContent).toContain('Administrateur introuvable');
-    translate.use('en');
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('The complete user list is unavailable');
-    expect(fixture.nativeElement.textContent).toContain('Administrator not found');
-    expect(fixture.nativeElement.textContent).toContain('Create administrator');
+describe('SddrUserDetailComponent', () => {
+  let component: SddrUserDetailComponent;
+  let service: jasmine.SpyObj<SddrUserService>;
+  beforeEach(() => {
+    service = jasmine.createSpyObj('SddrUserService', ['getUser', 'updateUser', 'createUser']);
+    TestBed.configureTestingModule({providers: [
+      {provide: MAT_DIALOG_DATA, useValue: {sddrId: 12, userId: 'id'}},
+      {provide: MatDialogRef, useValue: {close: jasmine.createSpy('close')}},
+      {provide: SddrUserService, useValue: service},
+      {provide: ErrorHandlerService, useValue: {handle: jasmine.createSpy('handle')}}
+    ]});
+    component = TestBed.runInInjectionContext(() => new SddrUserDetailComponent());
+  });
+  it('preserves hidden data and user id on update', async () => {
+    const user = new SddrUserModel(12, 'id', 'A', 'B');
+    user.profileCode = UserProfileEnum.SDDR_ADMIN; user.placeOfBirth = 'Dakar';
+    service.getUser.and.resolveTo(user); service.updateUser.and.resolveTo(user);
+    await component.ngOnInit(); component.form.patchValue({cni: 'C', mainMobilePhone: '1'}); await component.save();
+    expect(service.updateUser).toHaveBeenCalledWith(jasmine.objectContaining({userId: 'id', placeOfBirth: 'Dakar'}));
+  });
+  it('blocks saving if the individual fetch fails', async () => {
+    service.getUser.and.rejectWith('error'); await component.ngOnInit();
+    component.form.setValue({firstName: 'A', lastName: 'B', cni: 'C', mainMobilePhone: '1'});
+    await component.save(); expect(service.updateUser).not.toHaveBeenCalled(); expect(service.createUser).not.toHaveBeenCalled();
   });
 });

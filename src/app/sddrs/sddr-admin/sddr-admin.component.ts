@@ -185,15 +185,15 @@ export class SddrAdminComponent implements OnInit {
 
   private convertFormToModel() {
     const user = new SddrUserModel(
-      this.sddrData.id,
       this.userId.value,
       this.firstName.value,
       this.lastName.value,
       this.cni.value,
-      this.buildContactData(),
-      this.createdBy,
-      this.updatedBy,
+      this.buildContactData()
     );
+    user.sddrId = this.sddrData.id;
+    user.createdBy = this.createdBy;
+    user.updatedBy = this.updatedBy;
     if (this.existingAdmin) {
       user.dateOfBirth = this.existingAdmin.dateOfBirth;
       user.placeOfBirth = this.existingAdmin.placeOfBirth;

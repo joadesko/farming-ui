@@ -2,6 +2,45 @@
   "app": {
     "title": "Agriculture - Application",
     "sddr-user": {
+      "page": {
+        "profile": "Profil",
+        "title": "Liste des Utilisateurs",
+        "add": "Ajouter un utilisateur",
+        "table": {
+          "column": {
+            "lastName": "Nom",
+            "firstName": "Prénom(s)",
+            "contact": "Contact"
+          }
+        }
+      },
+      "form": {
+        "title": "Création / Modification de l'utilisateur",
+        "label": {
+          "lastName": "Nom",
+          "firstName": "Prénom(s)",
+          "cni": "Numéro de la carte d'identité nationale",
+          "mainPhone": "Numéro de téléphone principal",
+          "handlePermission": "Gestion des permissions",
+          "selectedAll": "Tout Sélectionner",
+          "deselectedAll": "Tout Déselectionner",
+          "role": {
+            "CREATE_AGENT": "Créer Agent",
+            "CREATE_SUPPLIER_COMPANY": "Créer Fournisseurs",
+            "CREATE_CAMPAIGN": "Créer Campagne",
+            "PUBLISH_CAMPAIGN": "Publier Campagne",
+            "ALLOCATE_FERTILIZER": "Affecter des quotas d'engrais",
+            "VALIDATE_FERTILIZER_REQUEST": "Valider les demandes d'engrais",
+            "VIEW_STATISTICS": "Voir les statistiques"
+          }
+        },
+        "action": {
+          "button": {
+            "cancel": "Annuler",
+            "save": "Enregistrer"
+          }
+        }
+      },
       "menu": "Utilisateurs",
       "title": "Utilisateurs SDDR",
       "list-unavailable": "La liste complète des utilisateurs est indisponible : le serveur ne la fournit pas. Vous pouvez créer un administrateur ou le rechercher par identifiant.",

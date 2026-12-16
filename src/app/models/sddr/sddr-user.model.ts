@@ -9,7 +9,7 @@ export class SddrUserModel extends UserModel {
   public sddrId: number | null;
 
 
-  constructor(sddrId: number  | null = null, userId: string | null = null, firstName: string | null = null, lastName: string | null = null, cni: string | null = null, contact: Contact | null = null, createdBy: string | null = null, updatedBy: string | null = null, profileCode: UserProfileEnum | null = null, roles: FeatureEnum[] | null = null) {
+  constructor(userId: string | null = null, firstName: string | null = null, lastName: string | null = null, cni: string | null = null, contact: Contact | null = null, profileCode: UserProfileEnum | null = null, roles: FeatureEnum[] | null = null, createdBy: string | null = null, updatedBy: string | null = null,  sddrId: number  | null = null) {
    super(userId, firstName, lastName,cni, contact, createdBy, updatedBy)
     this.profileCode = profileCode;
     this.roles = roles;

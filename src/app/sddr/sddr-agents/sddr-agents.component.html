@@ -1,81 +1,54 @@
 <div class="agents-container">
-<mat-card appearance="outlined">
-  @if (!failed) {
+  <mat-card appearance="outlined">
     <mat-card-header>
       <div class="agent-type-container">
         <mat-form-field appearance="outline">
-          <mat-label>{{ 'app.agent.page.agentType' | translate }}</mat-label>
-          <mat-select [(ngModel)]="agentTypeId" (selectionChange)="filter()">
-            <mat-option [value]="null">{{ 'app.agent.sddr.all' | translate }}</mat-option>
-            @for (type of types; track type.id) { <mat-option [value]="type.id">{{ type.name }}</mat-option> }
+          <mat-label>{{'app.agent.page.agentType'| translate}}</mat-label>
+          <mat-select [(ngModel)]="agentTypeId" (selectionChange)="onAgentTypeChange()">
+            @for (option of agentTypes; track option) {
+              <mat-option [value]="option.id">{{ option.name }}</mat-option>
+            }
           </mat-select>
         </mat-form-field>
       </div>
       <div class="add-agent-container">
-        <button mat-fab color="primary" (click)="add()" [disabled]="saving"
-                [matTooltip]="'app.agent.page.add' | translate" [attr.aria-label]="'app.agent.page.add' | translate">
+        <button matTooltip="{{'app.agent.page.add'| translate}}"  color="primary" mat-fab (click)="onAddAgent()">
           <mat-icon>add</mat-icon>
         </button>
       </div>
     </mat-card-header>
-  }
-  <mat-card-content>
-    @if (failed) {
-      <p role="alert">{{ 'app.agent.sddr.loadError' | translate }}</p>
-      <button mat-button (click)="load()">{{ 'app.agent.sddr.retry' | translate }}</button>
-    } @else {
-      @if (typesFailed) {
-        <p role="alert">{{ 'app.agent.sddr.typesError' | translate }}</p>
-        <button mat-button (click)="loadTypes()">{{ 'app.agent.sddr.retry' | translate }}</button>
-      }
-      <mat-card-title role="heading" class="table-title">{{ 'app.agent.page.table.title' | translate }}</mat-card-title>
-      @if (loading) { <p role="status">{{ 'app.agent.sddr.loading' | translate }}</p> }
-      <mat-table [dataSource]="agents" class="mat-elevation-z8" matSort [matSortActive]="query.sortColumn" [matSortDirection]="query.order" matSortDisableClear (matSortChange)="sort($event)">
-        <ng-container matColumnDef="LAST_NAME"><mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'app.agent.page.table.column.lastName' | translate }}</mat-header-cell><mat-cell *matCellDef="let agent">{{ agent.lastName }}</mat-cell></ng-container>
-        <ng-container matColumnDef="FIRST_NAME"><mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'app.agent.page.table.column.firstName' | translate }}</mat-header-cell><mat-cell *matCellDef="let agent">{{ agent.firstName }}</mat-cell></ng-container>
-        <ng-container matColumnDef="CONTACT"><mat-header-cell *matHeaderCellDef>{{ 'app.agent.page.table.column.contact' | translate }}</mat-header-cell><mat-cell *matCellDef="let agent">{{ agent.contact?.mainMobilePhone }}</mat-cell></ng-container>
-        <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns" class="selectable-row" tabindex="0" role="button"
-                 [attr.aria-label]="('app.agent.sddr.edit' | translate) + ' ' + row.firstName + ' ' + row.lastName"
-                 (click)="!saving && edit(row)" (keydown.enter)="!saving && edit(row)" (keydown.space)="$event.preventDefault(); !saving && edit(row)"></mat-row>
-        <tr *matNoDataRow><td [attr.colspan]="displayedColumns.length" class="empty-row">@if (!loading) { {{ 'common.table.empty' | translate }} }</td></tr>
+    <mat-card-content>
+      <mat-card-title role="heading" class="table-title">{{'app.agent.page.table.title'| translate}}</mat-card-title>
+      <mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort (matSortChange)="sortChangeEvent($event)" matSortActive="{{queryParams.sortColumn}}" [matSortDirection]="queryParams.order">
+        <ng-container matColumnDef="LAST_NAME">
+          <mat-header-cell  mat-sort-header *matHeaderCellDef>{{'app.agent.page.table.column.lastName'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.lastName}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="FIRST_NAME">
+          <mat-header-cell mat-sort-header *matHeaderCellDef>{{'app.agent.page.table.column.firstName'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.firstName}} </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="MOBILE_PHONE">
+          <mat-header-cell *matHeaderCellDef>{{'app.agent.page.table.column.contact'| translate}}</mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.contact?.mainMobilePhone}} </mat-cell>
+        </ng-container>
+        <tr *matNoDataRow>
+          <app-loading-container [loadingStatus$]="loadingStatus$">
+            <td  [attr.colspan]="displayedColumns.length" class="center-text">
+                {{'common.table.empty'| translate}}
+            </td>
+          </app-loading-container>
+        </tr>
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns" (click)="onRowClicked(row)" class="selectable-row"></mat-row>
       </mat-table>
-    }
-  </mat-card-content>
-  @if (!failed) {
+    </mat-card-content>
     <mat-card-footer>
-      <mat-paginator [length]="total" [pageIndex]="query.pageIndex" [pageSize]="query.pageSize"
-                     [pageSizeOptions]="[5, 10, 15, 20, 25, 30, 50, 100]" [showFirstLastButtons]="true" (page)="page($event)" />
+      <mat-paginator [length]="dataSource.totalElements"
+                     [pageSize]="queryParams.pageSize"
+                     [pageSizeOptions]="pageSizeOptions"
+                     [showFirstLastButtons]="showFirstLastButton"></mat-paginator>
     </mat-card-footer>
-  }
-</mat-card>
+  </mat-card>
 </div>
 
-<ng-template #agentDialog>
-  <mat-card appearance="outlined" class="agent-dialog">
-    <mat-card-header><mat-card-title>{{ 'app.agent.form.title' | translate }}</mat-card-title></mat-card-header>
-    <mat-card-content>
-      <mat-dialog-content>
-      <form id="sddr-agent-form" [formGroup]="form" (ngSubmit)="save()">
-        @if (detailLoading && !formError) { <p role="status">{{ 'app.agent.sddr.loading' | translate }}</p> }
-        @if (formError) { <p role="alert">{{ formError | translate }}</p> }
-        <mat-form-field><mat-label>{{ 'app.agent.form.label.agentType' | translate }}</mat-label>
-          <mat-select formControlName="agentTypeId">
-            @for (type of types; track type.id) { <mat-option [value]="type.id">{{ type.name }}</mat-option> }
-          </mat-select><mat-error><app-form-control-errors [control]="form.controls.agentTypeId"/></mat-error></mat-form-field>
-        <mat-form-field><mat-label>{{ 'app.agent.form.label.lastName' | translate }}</mat-label><input matInput formControlName="lastName" required><mat-error><app-form-control-errors [control]="form.controls.lastName"/></mat-error></mat-form-field>
-        <mat-form-field><mat-label>{{ 'app.agent.form.label.firstName' | translate }}</mat-label><input matInput formControlName="firstName" required><mat-error><app-form-control-errors [control]="form.controls.firstName"/></mat-error></mat-form-field>
-        <mat-form-field><mat-label>{{ 'app.agent.form.label.cni' | translate }}</mat-label><input matInput formControlName="cni" mask="0-AAA-AAAA-AAAAA" [dropSpecialCharacters]="false" (input)="form.controls.cni.setValue((form.controls.cni.value || '').toUpperCase(), {emitEvent: false})" required><mat-error><app-form-control-errors [control]="form.controls.cni"/></mat-error></mat-form-field>
-        <mat-form-field><mat-label>{{ 'app.agent.form.label.mainPhone' | translate }}</mat-label><input matInput type="tel" formControlName="mainMobilePhone" mask="00-000-00-00" prefix="(+221) " [dropSpecialCharacters]="false" required><mat-error><app-form-control-errors [control]="form.controls.mainMobilePhone"/></mat-error></mat-form-field>
-      </form>
-      </mat-dialog-content>
-    </mat-card-content>
-    <mat-card-actions><mat-dialog-actions>
-      <button mat-raised-button type="button" (click)="cancel()" [disabled]="saving">{{ 'app.agent.form.action.button.cancel' | translate }}</button>
-      <button mat-raised-button color="primary" type="submit" form="sddr-agent-form" [disabled]="detailLoading || saving || typesFailed || typesLoading">{{ 'app.agent.form.action.button.save' | translate }}</button>
-      @if (accountLocked !== null) {
-        <button mat-raised-button color="warn" type="button" (click)="updateUserAccount()" [disabled]="saving || detailLoading">{{ (accountLocked ? 'app.agent.form.action.button.enableUserAccount' : 'app.agent.form.action.button.disableUserAccount') | translate }}</button>
-      }
-    </mat-dialog-actions></mat-card-actions>
-  </mat-card>
-</ng-template>

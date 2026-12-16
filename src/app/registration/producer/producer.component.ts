@@ -1,7 +1,6 @@
 import {AfterViewInit, Component, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {ErrorHandlerService} from '../../shared/services/errorHandler/errorHandler.service';
 import {Router} from '@angular/router';
-import {AgentColumnEnum, AgentParamsModel} from '../../models/agent/agent-params-model';
 import {TableDatasourceModel} from '../../models/tableDatasource/table-datasource.model';
 import {Observable, Subscription} from 'rxjs';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
@@ -26,7 +25,6 @@ import {LoadingService} from '../../shared/services/loading/loading.service';
 import {LoadingStatusEnum} from '../../shared/enum/loadingStatus.enum';
 import {LoadingContainerComponent} from '../../shared/loading-container/loading-container/loading-container.component';
 import {TranslateModule} from '@ngx-translate/core';
-import {ProducerModel} from '../../models/producer/producer.model';
 import {ProducerService} from '../../shared/services/producer/producer.service';
 import {ProducerPageModel} from '../../models/producer/producer-page.model';
 import {ProducerColumnEnum, ProducerParamsModel} from '../../models/producer/producer-params-model';

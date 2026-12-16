@@ -1,5 +1,4 @@
 import {Contact} from '../contact.model';
-import {Address} from '../address.model';
 import {UserModel} from '../user/user.model';
 
 export class DirectionAgentModel extends UserModel {
